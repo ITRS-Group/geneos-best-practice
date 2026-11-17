@@ -55,6 +55,10 @@ This feature is very useful for creating a read-only base configuration in one i
 
 The process of merging include files, and the content of configuration groups above, is unrelated to the process of inheritance in the configuration. Merging happens first and then specific configuration items located in a hierarchy of groups will inherit settings from their parent groups. This is a separate process and should not be confused with merging.
 
+---
+
+**TODO BELOW HERE**
+
 ## Categories of Include Files
 
 There are five kinds of include files:
