@@ -35,7 +35,7 @@ If `geneos` is not installed then please follow the instructions on [GitHub](htt
 
 ## Common Command Usage
 
-Like many modern CLI programs `geneos` follows a common structure of sub-commands with additional flags and arguments depending on the command being run. For `geneos` there are two core command types:
+Like many modern command-line tools, the `geneos` command follows a common structure of subcommands with additional flags and arguments. It has two core command types:
 
 1. `geneos COMMAND [flags|arguments...]`
 

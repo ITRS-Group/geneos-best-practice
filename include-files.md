@@ -4,8 +4,9 @@ Gateway include files should be used in all but the most trivial Geneos set-ups.
 
 Include files allow the partitioning of gateway configurations into a prioritised and mergeable form which can then be shared and synchronised across multiple gateways. This not only saves time in the long run, it also ensures the configurations are consistent and easier to maintain.
 
+<a id="bp-inc-1"></a>
 >[!TIP]
->BP-1: Always use include files to partition gateway configurations into manageable, reusable, and synchronizable components across multiple gateways.
+>BP-INC-1: Always use include files to partition gateway configurations into manageable, reusable, and synchronizable components across multiple gateways.
 
 In this document we will describe best practices for Geneos include files, including how to use them, how to structure them, and how to share them across multiple gateways.
 
@@ -23,8 +24,9 @@ Main `gateway.setup.xml`, priority 1 (highest)
 - 📄 Include file `include-example2.300.xml`, priority 300
 ```
 
+<a id="bp-inc-2"></a>
 >[!TIP]
->BP-2: Use a consistent priority scheme across all gateways, and use the same priority for the same include file across all gateways. This will make it easier to manage and maintain your configurations.
+>BP-INC-2: Use a consistent priority scheme across all gateways, and use the same priority for the same include file across all gateways. This will make it easier to manage and maintain your configurations.
 
 ### Merging and then Validating
 
@@ -71,9 +73,9 @@ A functional include file is designed to encapsulate specific monitoring functio
 
 * Read-only
 * Upgradeable
-* Infra, Basic App, Geneos self-monitoring
+* Infrastructure, Core Technologies, Geneos self-monitoring
 * Specific tech solutions
-* Naming: ORG.LEVEL.PURPOSE.xml
+* Naming: ORG.LAYER.PURPOSE.xml
 * Located in `../../includes/...`
 
 ### Shared configuration
@@ -123,7 +125,7 @@ All paths should be relative where possible to allow moving of configuration fil
 
 Priorities:
 
-Priorities should be grouped by monitoring level (e.g. 1000, 2000), all includes that do NOT override others (e.g. local overrides) should be high end of the group.
+Priorities should be grouped by monitoring layer (e.g. 1000, 2000), all includes that do NOT override others (e.g. local overrides) should be high end of the group.
 
 Authentication/Access:
 
@@ -145,7 +147,7 @@ Writing Includes / main setup:
 * Use (matching) groups to categorise different items, base on Entity hierarchies where appropriate
 * Design for overriding or variables but not both
 * Use comments to explain set-up, especially for templates
-* Sampler Includes should be used for the 4 common plugins to consolidate monitored data, for each level and function
+* Sampler Includes should be used for the 4 common plugins to consolidate monitored data, for each layer and function
 * Don't create lots of small files for the sake of it. Create units of functionality
 * Use include merging rules to build empty group hierarchies like Entities that can be used as templates in config includes
 
@@ -224,7 +226,7 @@ There are three common styles of Geneos Gateway include files:
     * Rule Threads N
 * Exported Samplers
 
-### Level 0 ?
+### Layer 0 ?
 
 * Monitor-the-monitor
 * Geneos Performance
@@ -233,13 +235,13 @@ There are three common styles of Geneos Gateway include files:
     * Load
     * Rules
 
-### Level 1
+### Layer 1
 
 * Infrastructure
     * Hardware
     * Networks
 
-### Level 2
+### Layer 2
 
 * Processes
 * Files

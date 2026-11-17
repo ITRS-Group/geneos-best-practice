@@ -1,6 +1,6 @@
-# Geneos Best Practice Guide - Self Monitoring
+# Geneos Best Practice Guide - Monitoring Health
 
-MOTM - Monitor the monitoring
+Monitoring Health (previously Monitor-Of-The-Monitors, or MOTM) monitors the health of the monitoring estate, starting with Geneos.
 
 Performance
 

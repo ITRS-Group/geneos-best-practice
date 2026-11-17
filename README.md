@@ -13,12 +13,12 @@ While it is not critical that you have Geneos experience, it would be better if 
 
 * [Getting Started](./getting-started.md)
 * [Installation](./installing.md)
-* [Monitoring Maturity](./monitoring-maturity.md)
+* [Monitoring Layers](./monitoring-layers.md)
 * [Configuration](./configuration.md)
 * [Entity Attributes](./entity-attributes.md)
 * [Include Files](./include-files.md)
 * [Operations and Maintenance](./operations-and-maintenance.md)
-* [Self Monitoring](./self-monitoring.md)
+* [Monitoring Health](./self-monitoring.md)
 
 ## Document History
 

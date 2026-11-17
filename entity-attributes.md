@@ -3,26 +3,26 @@
 Attributes are fixed name/value pairs that are used with, and only apply to, Managed Entities ("entities") to label, group and filter those entities quickly and efficiently. Setting and using attributes should _always_ be preferred over using wildcard matching of entity names. Ensuring their consistent use across your organisation's monitored estate is crucial to making the best use of Geneos.
 
 >[!TIP]
->BP-1: Always use attributes to label, group, and filter Managed Entities instead of relying on wildcard matching of entity names.
+>BP-ATTR-1: Always use attributes to label, group, and filter Managed Entities instead of relying on wildcard matching of entity names.
 
 Attributes can be set on Managed Entity Groups and on individual Managed Entities. They can also be set on Dynamic Mapping Groups and Dynamic Mappings, which are used to create Dynamic Entities. Attributes are inherited from the Managed Entity Group to the Managed Entity and from the Dynamic Mapping Groups to Dynamic Mappings and then to each Dynamic Entity created.
 
 >[!TIP]
->BP-2: Set attributes at the highest level possible (Managed Entity Groups or Dynamic Mapping Groups) to ensure consistency and reduce repetitive configuration.
+>BP-ATTR-2: Set attributes at the highest level possible (Managed Entity Groups or Dynamic Mapping Groups) to ensure consistency and reduce repetitive configuration.
 
 ## Attribute Basics
 
 Don't be tempted to overload an entity with too many attributes, as this can make it difficult to manage and maintain your gateways. Use only those attributes that are relevant to the way you want to label, group and filter your entities. Use Annotations for any additional values that are for passing contextual information to Actions and Effects and not for grouping and filtering.
 
 >[!TIP]
->BP-3: Avoid overloading entities with too many attributes; use only those that are relevant for labeling, grouping, and filtering. Use Annotations for additional name/value pairs needed for Actions and Effects.
+>BP-ATTR-3: Avoid overloading entities with too many attributes; use only those that are relevant for labeling, grouping, and filtering. Use Annotations for additional name/value pairs needed for Actions and Effects.
 
 Both attribute names and values are case-sensitive and you need to keep this in mind to ensure the consistency required across your growing Geneos estate.
 
 Attributes are also exported outside of Geneos (see [Uses](#Uses) below) and so names should be kept to all **CAPITALS** and make minimal use of non-alphanumeric characters, even if a wider character set is allowed by the Gateway Setup Editor. If you use dashes or underscores in any names then you should only use one or the other for all other cases too. The values of each attribute can be more general but should be consistent across your estate, e.g. avoid mixing case like `London` and `LONDON` or using different word separators, e.g. `Data Center 1` and `Data-Center-1`. The values should have a clear meaning and this must be enforced though a policy of consistent definition and use.
 
 >[!TIP]
->BP-4: Keep attribute names in all **CAPITALS** and use minimal non-alphanumeric characters to ensure consistency and ease of use across your Geneos estate.
+>BP-ATTR-4: Keep attribute names in all **CAPITALS** and use minimal non-alphanumeric characters to ensure consistency and ease of use across your Geneos estate.
 
 To get you going, you should aim to use the attributes below, starting with the primary list and then, as required, the secondary and tertiary ones. A more extensive list of suggested names and their uses follows in the next section.
 
@@ -37,7 +37,7 @@ To get you going, you should aim to use the attributes below, starting with the 
 Remember that the values should be pertinent to your specific environment and use cases, but using consistent attribute names will make it easier to manage and understand your Geneos estate.
 
 >[!TIP]
->BP-5: Always use `ENVIRONMENT`, `LOCATION`, and `CATEGORY` attributes for all entities to ensure consistent classification and easier management across your Geneos estate.
+>BP-ATTR-5: Always use `ENVIRONMENT`, `LOCATION`, and `CATEGORY` attributes for all entities to ensure consistent classification and easier management across your Geneos estate.
 
 ### Secondary
 
@@ -48,7 +48,7 @@ Remember that the values should be pertinent to your specific environment and us
 | `COMPONENT`   | DB Server, Web Server, etc.                                                       | The specific component of the application or infrastructure  |
 
 >[!TIP]
->BP-6: Consider using `SUBCATEGORY`, `APPLICATION`, and `COMPONENT` attributes to provide more detailed classification of your entities, which helps in organizing and filtering them effectively, if they convey meaningful distinctions within your environment.
+>BP-ATTR-6: Consider using `SUBCATEGORY`, `APPLICATION`, and `COMPONENT` attributes to provide more detailed classification of your entities, which helps in organizing and filtering them effectively, if they convey meaningful distinctions within your environment.
 
 ### Tertiary
 
@@ -57,7 +57,7 @@ Remember that the values should be pertinent to your specific environment and us
 | `OS_FAMILY` | Windows, Linux, Solaris, etc.               | The operating system family of the entity                   |
 | `DASHBOARD` | Dashboard filter name for synthesised views | The name of the dashboard filter used for synthesised views |
 
-## Uses
+## Uses of Entity Attributes
 
 Attributes have a number of uses:
 
@@ -216,8 +216,9 @@ Attributes that represent the technology being monitored are less likely to be h
 
 1. Functional Attributes
 
-    | Attribute  | Alternatives | Examples | Description                                                           |
-    | ---------- | ------------ | -------- | --------------------------------------------------------------------- |
-    | `INCIDENT` |              | `True`   | Should an incident be created if a critical is raised on this entity? |
-    | `SLA`      |              | `2h`     |                                                                       |
-
+    | Attribute        | Alternatives | Examples | Description                                                           |
+    | ---------------- | ------------ | -------- | --------------------------------------------------------------------- |
+    | `INCIDENT`       |              | `True`   | Should an incident be created if a critical is raised on this entity? |
+    | `SLA`            |              | `2h`     | Service Level Agreement for the entity                                |
+    | `MAINTENANCE`    |              | `True`   | Indicates if the entity is currently under maintenance                |
+    | `DECOMMISSIONED` |              | `True`   | Indicates if the entity has been decommissioned                       |

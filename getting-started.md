@@ -1,14 +1,14 @@
 # Geneos Best Practice Guide - Getting Started
 
-Geneos consists of a set of components that work together to provide comprehensive monitoring and management capabilities for your IT infrastructure. The main components include the Active Console, Gateways, and Netprobes. To manage these components, especially in traditional Linux server environments, use the `geneos` command-line utility provided in the `cordial` archive.
+Geneos consists of a set of components that work together to provide comprehensive monitoring and management capabilities for your IT infrastructure. The main components include the Active Console, Gateways, and Netprobes. To manage these components, especially in traditional Linux server environments, use the `geneos` command provided in the `cordial` archive.
 
 >[!TIP]
->BP-1: Use the `geneos` command-line utility provided in the `cordial` archive to manage Geneos components on traditional Linux server environments.
+>BP-START-1: Use the `geneos` command provided in the `cordial` archive to manage Geneos components on traditional Linux server environments.
 
-To get started with Geneos we will first show you how to install the `geneos` command-line utility from the `cordial` archive and then use that to install the various Geneos components on your system. If you already have a running installation you may have other tools provided for your Geneos environment. You will have to adapt the instructions accordingly.
+To get started with Geneos we will first show you how to install the `geneos` command from the `cordial` archive and then use it to install the various Geneos components on your system. If you already have a running installation you may have other tools provided for your Geneos environment. You will have to adapt the instructions accordingly.
 
 >[!NOTE]
->If you use existing command line tools that are named `gatewayctl`, `netprobectl`, etc. then these can be migrated to use the `geneos` command-line utility instead. See **LINK** for more information.
+>If you use existing commands such as `gatewayctl` or `netprobectl`, these can be migrated to use the `geneos` command instead. See **LINK** for more information.
 
 ## Permissions and Access
 
@@ -27,7 +27,7 @@ The various Geneos components all have their own prerequisites and these are lis
 
 ### From ITRS Download Site
 
-You can download the complete `cordial` achive from our download site at <https://resources.itrsgroup.com> under the Utilties section. The direct link to the latest release is <https://resources.itrsgroup.com/download/latest/Cordial+-+Geneos+Utilities>.
+You can download the complete `cordial` archive from our download site at <https://resources.itrsgroup.com> under the Utilties section. The direct link to the latest release is <https://resources.itrsgroup.com/download/latest/Cordial+-+Geneos+Utilities>.
 
 Once you have downloaded the archive, extract the `geneos` binary and place it in a directory that is in your `PATH` or create a new directory and add it to your `PATH`.
 

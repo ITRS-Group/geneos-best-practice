@@ -172,7 +172,7 @@ There are three main elements to an Attribute structure:
 * **Environment Attributes** that define the environment for the monitored values
 * **Descriptive Attributes** that indicate the nature of the monitored values
 
-It is up to the client to decide how many Attributes they use, but these should always be in line with any requirements they have (including future requirements) for their agreed level of Monitoring Maturity.
+It is up to the client to decide how many Attributes they use, but these should always be in line with any requirements they have (including future requirements) for the monitoring layers they have agreed to cover.
 
 #### Location Attributes
 
