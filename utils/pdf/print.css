@@ -18,6 +18,8 @@
 
 .markdown-body img {
   max-width: 100%;
+  max-height: 170mm;
+  break-inside: avoid;
 }
 
 .markdown-body img.emoji-img.emoji {

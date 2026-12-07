@@ -60,17 +60,16 @@ A cell starts as `undefined`, because no rule has set a severity yet. The route 
 Geneos runs the rule when the cell is updated. The rule has no memory other than the severity that it reads. That is what makes it simple: the severity is the state, and the rule only has to ask a few questions.
 
 ```mermaid
-%%{init: {"theme": "neutral", "flowchart": {"curve": "basis"}}}%%
-flowchart TD
-  S["Rule runs for the cell"] --> E{"Value empty?"}
-  E -->|"yes"| U["Set undefined"]
-  E -->|"no"| B{"Value bad?"}
-  B -->|"no"| OK["Set ok"]
-  B -->|"yes"| W{"Severity is<br/>warning?"}
-  W -->|"yes"| C["Wait M samples,<br/>then set critical"]
-  W -->|"no"| X{"Severity is<br/>critical?"}
-  X -->|"yes"| N["Do nothing"]
-  X -->|"no"| D["Wait N samples,<br/>then set warning"]
+%%{init: {"theme": "neutral", "flowchart": {"curve": "basis", "nodeSpacing": 20, "rankSpacing": 25}}}%%
+flowchart LR
+  S["Rule runs"] --> E{"Empty?"}
+  E -->|"yes"| U["undefined"]
+  E -->|"no"| B{"Bad?"}
+  B -->|"no"| OK["ok"]
+  B -->|"yes"| W{"Severity?"}
+  W -->|"warning"| C["wait M,<br/>then critical"]
+  W -->|"critical"| N["no change"]
+  W -->|"other"| D["wait N,<br/>then warning"]
 ```
 
 Each "wait, then set" is a Geneos transaction with a `delay`. If the rule runs again before the delay ends and takes a different path, for example because the value is now good, the transaction is cancelled and the update never happens. This is how a short problem disappears without any alert.
