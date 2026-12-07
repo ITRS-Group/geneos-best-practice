@@ -1,5 +1,8 @@
 # Geneos Best Practices - Gateway Configuration - Include Files
 
+>[!NOTE]
+>**Audience:** Monitoring Engineers, who own the content of include files, and Geneos Administrators, who distribute them to Gateways. See [Roles and Responsibilities](../overview/roles-and-responsibilities.md).
+
 Gateway include files should be used in all but the most trivial Geneos set-ups.
 
 Include files allow the partitioning of gateway configurations into a prioritised and mergeable form which can then be shared and synchronised across multiple gateways. This not only saves time in the long run, it also ensures the configurations are consistent and easier to maintain.
@@ -7,6 +10,10 @@ Include files allow the partitioning of gateway configurations into a prioritise
 <a id="bp-inc-1"></a>
 >[!TIP]
 >BP-INC-1: Always use include files to partition gateway configurations into manageable, reusable, and synchronizable components across multiple gateways.
+
+>[!NOTE]
+>**The city comparison.** Building regulations are a useful comparison. Every building follows the same shared rules, so each architect does not have to work them out again, and local variations are recorded alongside them. Include files do the same job for Gateway configuration.
+
 
 In this document we will describe best practices for Geneos include files, including how to use them, how to structure them, and how to share them across multiple gateways.
 
@@ -77,7 +84,7 @@ A functional include file is designed to encapsulate specific monitoring functio
 
 * Read-only
 * Upgradeable
-* Infrastructure, Core Technologies, Geneos self-monitoring
+* Infrastructure, Application Baseline, Geneos self-monitoring
 * Specific tech solutions
 * Naming: ORG.LAYER.PURPOSE.xml
 * Located in `../../includes/...`

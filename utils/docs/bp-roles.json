@@ -1,0 +1,93 @@
+{
+  "roles": [
+    "System Administrator",
+    "Geneos Administrator",
+    "Monitoring Engineer",
+    "Operator",
+    "Viewer"
+  ],
+  "statements": {
+    "BP-START-1": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-ATTR-1": [
+      "Monitoring Engineer",
+      "Geneos Administrator"
+    ],
+    "BP-ATTR-2": [
+      "Monitoring Engineer"
+    ],
+    "BP-ATTR-3": [
+      "Monitoring Engineer"
+    ],
+    "BP-ATTR-4": [
+      "Monitoring Engineer",
+      "Geneos Administrator"
+    ],
+    "BP-ATTR-5": [
+      "Monitoring Engineer",
+      "Geneos Administrator"
+    ],
+    "BP-ATTR-6": [
+      "Monitoring Engineer"
+    ],
+    "BP-INC-1": [
+      "Monitoring Engineer",
+      "Geneos Administrator"
+    ],
+    "BP-INC-2": [
+      "Monitoring Engineer",
+      "Geneos Administrator"
+    ],
+    "BP-ENDP-1": [
+      "System Administrator",
+      "Geneos Administrator"
+    ],
+    "BP-ENDP-2": [
+      "System Administrator",
+      "Monitoring Engineer",
+      "Geneos Administrator"
+    ],
+    "BP-ENDP-3": [
+      "System Administrator",
+      "Geneos Administrator"
+    ],
+    "BP-ENDP-4": [
+      "System Administrator",
+      "Geneos Administrator"
+    ],
+    "BP-ENDP-5": [
+      "System Administrator"
+    ],
+    "BP-ENDP-6": [
+      "System Administrator",
+      "Geneos Administrator"
+    ],
+    "BP-REPO-1": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-REPO-2": [
+      "Geneos Administrator"
+    ],
+    "BP-TLS-1": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-TLS-2": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-TLS-3": [
+      "Geneos Administrator"
+    ],
+    "BP-TLS-4": [
+      "Geneos Administrator"
+    ],
+    "BP-TLS-5": [
+      "Geneos Administrator",
+      "System Administrator"
+    ]
+  }
+}
