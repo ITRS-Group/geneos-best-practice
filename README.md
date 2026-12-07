@@ -52,6 +52,8 @@ While it is not critical that you have Geneos experience, it would be better if 
 
   * [Active Times](./configuration/active-times.md)
 
+  * [Rules](./configuration/rules.md)
+
   * [Authentication and Security](./security/authentication-and-security.md)
 
 * Operate and Upgrade
