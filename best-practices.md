@@ -54,7 +54,7 @@ This index lists every numbered best practice statement in the guides, grouped b
 
 ## Severities
 
-1. Define one meaning and one expected response for each severity across your whole estate, write it down, and apply it identically in every Include File. ([BP-SEV-1](./planning/severities.md#bp-sev-1))
+1. Define one meaning and one expected response for each severity across your whole estate, write it down, and apply it identically in every Include file. ([BP-SEV-1](./planning/severities.md#bp-sev-1))
 
    _Roles: Monitoring Engineer, Geneos Administrator_
 
@@ -88,11 +88,15 @@ This index lists every numbered best practice statement in the guides, grouped b
 
 ## Include Files
 
-1. Always use Include Files to partition gateway configurations into manageable, reusable, and synchronizable components across multiple gateways. ([BP-INC-1](./configuration/include-files.md#bp-inc-1))
+1. Always use Include files to partition gateway configurations into manageable, reusable, and synchronizable components across multiple gateways. ([BP-INC-1](./configuration/include-files.md#bp-inc-1))
 
    _Roles: Monitoring Engineer, Geneos Administrator_
 
-2. Use a consistent priority scheme across all gateways, and use the same priority for the same Include File across all gateways. This will make it easier to manage and maintain your configurations. ([BP-INC-2](./configuration/include-files.md#bp-inc-2))
+2. Use a consistent priority scheme across all gateways, and use the same priority for the same Include file across all gateways. This will make it easier to manage and maintain your configurations. ([BP-INC-2](./configuration/include-files.md#bp-inc-2))
+
+   _Roles: Monitoring Engineer, Geneos Administrator_
+
+3. Decide as early as possible how applications are grouped into Include files. Group related applications in one Include file to keep the number of files manageable, and weigh the added complexity and risk of misconfiguration before using a few large Include files. ([BP-INC-3](./configuration/include-files.md#bp-inc-3))
 
    _Roles: Monitoring Engineer, Geneos Administrator_
 

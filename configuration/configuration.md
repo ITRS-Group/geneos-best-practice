@@ -21,7 +21,7 @@ See [Attributes](../planning/entity-attributes.md), in particular [Aligning the 
 
 [Include files](../overview/glossary.md#include-file) allow you to divide your configuration into reusable parts. 
 
-Classes of Include File:
+Classes of Include file:
 
 * Remote, read-only
 * Local, shared

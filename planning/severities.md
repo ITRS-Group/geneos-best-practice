@@ -3,7 +3,7 @@
 >[!NOTE]
 >**Audience:** Monitoring Engineers, and Geneos Administrators who define the severity policy. Operators work with the results. See [Roles and Responsibilities](../overview/roles-and-responsibilities.md).
 
-Severity is the signal that Operators act on. Every Dataview cell has one, [Rules](../configuration/rules.md) set it, and it is what Operators see, what Actions and notifications act on, and what rolls up to the [Managed Entity](../overview/glossary.md#managed-entity). If a severity means different things on different Gateways, in different Include Files or to different teams, Operators lose trust in it, notifications become noise and incidents are raised for the wrong things.
+Severity is the signal that Operators act on. Every Dataview cell has one, [Rules](../configuration/rules.md) set it, and it is what Operators see, what Actions and notifications act on, and what rolls up to the [Managed Entity](../overview/glossary.md#managed-entity). If a severity means different things on different Gateways, in different Include files or to different teams, Operators lose trust in it, notifications become noise and incidents are raised for the wrong things.
 
 Geneos is used to monitor by exception: Operators react when monitoring raises an exception, and all exceptions of the same severity should be treated in the same way. That only works if the severities mean the same everywhere.
 
@@ -22,7 +22,7 @@ This guide recommends one meaning for each severity. Your organization may choos
 
 <a id="bp-sev-1"></a>
 >[!TIP]
->BP-SEV-1: Define one meaning and one expected response for each severity across your whole estate, write it down, and apply it identically in every Include File.
+>BP-SEV-1: Define one meaning and one expected response for each severity across your whole estate, write it down, and apply it identically in every Include file.
 
 <a id="bp-sev-2"></a>
 >[!TIP]
@@ -94,7 +94,7 @@ Both leave the cell without a color, which is why they are easy to confuse. To k
 
 * Never let `undefined` hide a check that has stopped working. Where silence would be a failure, monitor for that explicitly, for example with a Rule on the sampler's own status or on how old the data is, so that a broken check shows as a real `warning` or `critical`, not as an absence.
 
-* Record which Dataviews are intended to leave cells `undefined`, for example in the documentation of the Include File that contains the Rules, so that the next engineer does not take it for a gap.
+* Record which Dataviews are intended to leave cells `undefined`, for example in the documentation of the Include file that contains the Rules, so that the next engineer does not take it for a gap.
 
 Both `undefined` and `ok` rank below `warning` and `critical`, so neither raises the severity that rolls up to the Managed Entity.
 

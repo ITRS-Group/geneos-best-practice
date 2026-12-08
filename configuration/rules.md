@@ -1,12 +1,12 @@
 # Geneos Best Practice Guide - Rules
 
 >[!NOTE]
->**Audience:** Monitoring Engineers, who write and change rules. Geneos Administrators should read it to understand the rules in the Cordial Include Files. See [Roles and Responsibilities](../overview/roles-and-responsibilities.md).
+>**Audience:** Monitoring Engineers, who write and change rules. Geneos Administrators should read it to understand the rules in the Cordial Include files. See [Roles and Responsibilities](../overview/roles-and-responsibilities.md).
 
 Rules turn the values that [samplers](../overview/glossary.md#sampler) collect into severities. A Dataview cell can be `undefined`, `ok`, `warning` or `critical`, and the severity is what Operators see, what Actions and notifications act on, and what rolls up to the [Managed Entity](../overview/glossary.md#managed-entity). What each severity should mean is described in [Severities](../planning/severities.md). This guide describes the rule patterns used in the Cordial [include files](../overview/glossary.md#include-file), so that you can use them as they are or copy the pattern for your own rules. It starts with the escalating rule. More patterns will be added.
 
 >[!NOTE]
->The examples come from `itrs.layer0.foundation.xml`. The Cordial includes are described in the [Include Files](./include-files.md) guide. Do not edit the ITRS Include Files. To change a rule, define your own in a site Include File that has a higher priority. See [Include Files](./include-files.md).
+>The examples come from `itrs.layer0.foundation.xml`. The Cordial includes are described in the [Include Files](./include-files.md) guide. Do not edit the ITRS Include files. To change a rule, define your own in a site Include file that has a higher priority. See [Include Files](./include-files.md).
 
 ## The Escalating Rule
 
@@ -76,7 +76,7 @@ Each "wait, then set" is a Geneos transaction with a `delay`. If the rule runs a
 
 ### Timing
 
-Delays in the Include Files are counted in samples, not seconds, so the time depends on the Sampler interval. At the default sample interval of 20 seconds:
+Delays in the Include files are counted in samples, not seconds, so the time depends on the Sampler interval. At the default sample interval of 20 seconds:
 
 | Delay | Samples | Time |
 | ----- | :-----: | ---- |
@@ -97,7 +97,7 @@ A Sampler with a 60 second interval takes three times as long. If a rule must ac
 | any other text, for 15 samples | `warning` |
 | any other text, for 30 more samples | `critical` |
 
-The rule in the Include File, reduced to the part that matters:
+The rule in the Include file, reduced to the part that matters:
 
 ```xml
 <rule name="databaseConnectionStatus">
@@ -237,7 +237,7 @@ Do not add a rate test when every unit of the count matters. `probesDown` has no
 
 ## Writing Your Own Escalating Rule
 
-Start from the example that is closest to what you need, in a site Include File, and change only these parts:
+Start from the example that is closest to what you need, in a site Include file, and change only these parts:
 
 * the target path, which selects the cells that the rule applies to
 

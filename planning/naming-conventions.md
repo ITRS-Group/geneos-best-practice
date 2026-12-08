@@ -36,8 +36,8 @@ Things in Geneos that should have clear, sensible and (generally) unique names:
 
   Types represent related collections of Samplers and their names should reflect the overall objective of that monitoring. Sampler names must be unique on a particular Gateway but more than one instance of a Sampler can be used in a Managed Entity as long as you use Types to distinguish them. This is however rare.
 
-  Both Types and Samplers are often shared between Gateways through [Include Files](../overview/glossary.md#include-file) and because of this their names should be clear and meaningful given the context of the monitoring distributed over those Gateways.
+  Both Types and Samplers are often shared between Gateways through [Include files](../overview/glossary.md#include-file) and because of this their names should be clear and meaningful given the context of the monitoring distributed over those Gateways.
 
 ## Grouping and Hierarchies
 
-Name [Managed Entity Groups](../overview/glossary.md#managed-entity-group) after the value of the primary attribute that the group sets, and keep the group names identical wherever the same group appears in more than one Include File, as they are merged by name. See [Aligning the group hierarchy with the View Path](./entity-attributes.md#aligning-the-group-hierarchy-with-the-view-path). Names of groups, entities and other configuration items must use plain ASCII characters only (see [Spelling and language](./entity-attributes.md#spelling-and-language)).
+Name [Managed Entity Groups](../overview/glossary.md#managed-entity-group) after the value of the primary attribute that the group sets, and keep the group names identical wherever the same group appears in more than one Include file, as they are merged by name. See [Aligning the group hierarchy with the View Path](./entity-attributes.md#aligning-the-group-hierarchy-with-the-view-path). Names of groups, entities and other configuration items must use plain ASCII characters only (see [Spelling and language](./entity-attributes.md#spelling-and-language)).

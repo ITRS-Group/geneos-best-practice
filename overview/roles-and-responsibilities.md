@@ -17,13 +17,13 @@ In some organizations the System Administrator also installs the core Geneos com
 
 ### Geneos Administrator
 
-Runs the Geneos platform, mostly from the command line using the `geneos` program or equivalent tools. This includes installing, upgrading, starting and stopping components, managing TLS certificates, daily health checks, and the configuration that lives on disk, such as YAML files, templates and [include files](./glossary.md#include-file) stored on the filesystem. They distribute Include Files to Gateways but do not normally decide what the monitoring should be.
+Runs the Geneos platform, mostly from the command line using the `geneos` program or equivalent tools. This includes installing, upgrading, starting and stopping components, managing TLS certificates, daily health checks, and the configuration that lives on disk, such as YAML files, templates and [include files](./glossary.md#include-file) stored on the filesystem. They distribute Include files to Gateways but do not normally decide what the monitoring should be.
 
 In some organizations the Geneos Administrator also installs the core Geneos components on dedicated servers.
 
 ### Monitoring Engineer
 
-Decides what is monitored and how, and makes those changes in Gateway configuration, normally using the [Gateway Setup Editor](./glossary.md#gateway-setup-editor). This includes [Managed Entities](./glossary.md#managed-entity) and attributes, Rules, Dataviews, Actions, [Active Times](./glossary.md#active-time) and the content of Include Files.
+Decides what is monitored and how, and makes those changes in Gateway configuration, normally using the [Gateway Setup Editor](./glossary.md#gateway-setup-editor). This includes [Managed Entities](./glossary.md#managed-entity) and attributes, Rules, Dataviews, Actions, [Active Times](./glossary.md#active-time) and the content of Include files.
 
 This role covers the people who would otherwise be called "power users". They need configuration access but are not responsible for running the platform.
 
@@ -75,8 +75,8 @@ The matrix uses these codes:
 | Install core components (Gateways, Licence Daemon, Web Dashboard) | \* | \* | | | |
 | Install endpoint agents (Netprobes) | A | C | | | |
 | **Configure** | | | | | |
-| Gateway configuration and Include File content | | C | A | I | |
-| Distribute Include Files to Gateways | | A | C | | |
+| Gateway configuration and Include file content | | C | A | I | |
+| Distribute Include files to Gateways | | A | C | | |
 | On-disk configuration (YAML, templates) | | A | I | | |
 | Gateway user accounts and permissions | C | A | I | | |
 | **Operate** | | | | | |
@@ -117,9 +117,9 @@ Some activities cannot be assigned to a single role. These are the ones to agree
 
 * System Administrators should start with the guides for installation and TLS.
 
-* Geneos Administrators should read all of the guides, in particular installation, operations and maintenance, and Include Files.
+* Geneos Administrators should read all of the guides, in particular installation, operations and maintenance, and Include files.
 
-* Monitoring Engineers should start with configuration, entity attributes and Include Files.
+* Monitoring Engineers should start with configuration, entity attributes and Include files.
 
 * Operators and Viewers should not need these guides. Their access and training will normally be provided by the Geneos Administrator.
 

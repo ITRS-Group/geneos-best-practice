@@ -171,7 +171,7 @@ An entity that has not been given a `LOCATION` will then appear as:
 | `web01` | `OK`      |          |
 | `db01`  | `Missing` | LOCATION |
 
-Define the variable once, in the Include File that is shared by every Gateway, so that all of them check the same policy. See [Include Files](../configuration/include-files.md) and [Variables and Environments](../configuration/variables-and-environments.md) for where to put it and how priorities decide which definition wins.
+Define the variable once, in the Include file that is shared by every Gateway, so that all of them check the same policy. See [Include Files](../configuration/include-files.md) and [Variables and Environments](../configuration/variables-and-environments.md) for where to put it and how priorities decide which definition wins.
 
 ### Rolling it out
 
@@ -300,7 +300,7 @@ In this example `lon-web01-trading` ends up with `ENVIRONMENT=Production`, `LOCA
 
 Where the same host is monitored for more than one purpose, use a separate Managed Entity for each purpose (infrastructure, and each application) so that each carries its own attributes, rather than giving one entity a mixture.
 
-This also works well with Include Files. Because groups with the same name at the same position are merged (see [Include Files](../configuration/include-files.md)), each application's Include File can repeat the path from the top (`Production` > `London` > `Application` > `Trading`) and add only its own groups and entities, and the Gateway merges them into the single hierarchy above. That only works if the group names are exact, which is another reason to name groups after the attribute value and nothing else.
+This also works well with Include files. Because groups with the same name at the same position are merged (see [Include Files](../configuration/include-files.md)), each application's Include file can repeat the path from the top (`Production` > `London` > `Application` > `Trading`) and add only its own groups and entities, and the Gateway merges them into the single hierarchy above. That only works if the group names are exact, which is another reason to name groups after the attribute value and nothing else. Plan early how many Include files you will end up with, as one per application may become unmanageable (see [BP-INC-3](../configuration/include-files.md#bp-inc-3)).
 
 The same approach applies to Dynamic Mapping Groups for Dynamic Entities, setting the same attributes as Local Attributes at the corresponding levels.
 
