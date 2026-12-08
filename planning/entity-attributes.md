@@ -430,11 +430,11 @@ Attributes that represent the technology being monitored are less likely to be h
 
 1. Functional Attributes
 
-    | Attribute        | Examples | Description                                                           |
-    | ---------------- | -------- | --------------------------------------------------------------------- |
-    | `INCIDENT`       | `True`   | Should an incident be created if a critical is raised on this entity? |
-    | `SLA`            | `2h`     | Service Level Agreement for the entity                                |
-    | `MAINTENANCE`    | `True`   | Indicates if the entity is currently under maintenance                |
-    | `DECOMMISSIONED` | `True`   | Indicates if the entity has been decommissioned                       |
-    | `DASHBOARD`      | `PROD`   | The name of the dashboard filter used for synthesized views           |
-    | `GATEWAY`        | `Prod 1` | The Gateway that the entity reports to                                |
+    | Attribute        | Examples | Description                                                                                             |
+    | ---------------- | -------- | ------------------------------------------------------------------------------------------------------- |
+    | `INCIDENT`       | `True`   | Should an incident be created if a critical is raised on this entity? See [Severities](./severities.md) |
+    | `SLA`            | `2h`     | Service Level Agreement for the entity                                                                  |
+    | `MAINTENANCE`    | `True`   | Indicates if the entity is currently under maintenance                                                  |
+    | `DECOMMISSIONED` | `True`   | Indicates if the entity has been decommissioned                                                         |
+    | `DASHBOARD`      | `PROD`   | The name of the dashboard filter used for synthesized views                                             |
+    | `GATEWAY`        | `Prod 1` | The Gateway that the entity reports to                                                                  |

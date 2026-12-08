@@ -149,6 +149,22 @@ A [Netprobe](#netprobe) ("SAN") that connects to a Gateway and declares its own 
 
 * In this guide: [Self-Announcing Netprobe configuration](../planning/entity-attributes.md#self-announcing-netprobe-configuration)
 
+## Severity
+
+The state of a Dataview cell, set by [Rules](#rule): `undefined`, `ok`, `warning` or `critical`. It is what Operators see, what [Actions](#action) and notifications act on, and what rolls up to the [Managed Entity](#managed-entity).
+
+* Official documentation: the Rules sections of [Gateway Rules, Actions, and Alerts](https://docs.itrsgroup.com/docs/geneos/current/processing/monitoring-and-alerts/geneos_rulesactionsalerts_tr/index.html)
+
+* In this guide: [Severities](../planning/severities.md)
+
+## Snooze
+
+A Gateway function that temporarily takes a data item (a cell, Dataview, Managed Entity and so on) out of attention, for a time period, until its severity changes, until a cell's value changes, or until the first of several conditions is met. A snoozed item does not propagate its severity to its parents, and does not run Actions or alerts.
+
+* Official documentation: the _Snooze commands_ section of [Gateway Commands](https://docs.itrsgroup.com/docs/geneos/current/processing/monitoring-and-alerts/geneos_commands_tr/index.html) and the FAQ [Why are severity changes on snoozed cells not reported on the Event Ticker](https://docs.itrsgroup.com/docs/faq/geneos/360019832457-geneos-active-console-why-are-severity-changes-on-snoozed-cells-not-reported-on-the-event-ticker/index.html)
+
+* In this guide: [Snooze](../planning/severities.md#snooze)
+
 ## State Tree
 
 The Active Console window that shows the monitored estate. In _logical_ mode it uses the [View Path](#view-path) to group [Managed Entities](#managed-entity) by their [attributes](#attribute). With no View Path it is a flat, ordered list of Managed Entities, and it never shows [Managed Entity Groups](#managed-entity-group). In _physical_ mode it is organised by Gateway.

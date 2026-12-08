@@ -42,6 +42,35 @@
     "BP-ATTR-9": [
       "Monitoring Engineer"
     ],
+    "BP-SEV-1": [
+      "Monitoring Engineer",
+      "Geneos Administrator"
+    ],
+    "BP-SEV-2": [
+      "Monitoring Engineer"
+    ],
+    "BP-SEV-3": [
+      "Monitoring Engineer",
+      "Operator"
+    ],
+    "BP-SEV-4": [
+      "Operator",
+      "Monitoring Engineer"
+    ],
+    "BP-SEV-5": [
+      "Monitoring Engineer"
+    ],
+    "BP-SEV-6": [
+      "Monitoring Engineer"
+    ],
+    "BP-SEV-7": [
+      "Monitoring Engineer",
+      "Geneos Administrator"
+    ],
+    "BP-SEV-8": [
+      "Monitoring Engineer",
+      "Geneos Administrator"
+    ],
     "BP-INC-1": [
       "Monitoring Engineer",
       "Geneos Administrator"

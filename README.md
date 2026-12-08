@@ -30,6 +30,8 @@ While it is not critical that you have Geneos experience, it would be better if 
 
   * [Entity Attributes](./planning/entity-attributes.md)
 
+  * [Severities](./planning/severities.md)
+
 * Install and Set Up
 
   * [Host Preparation](./installation/host-preparation.md)

@@ -52,6 +52,40 @@ This index lists every numbered best practice statement in the guides, grouped b
 
    _Roles: Monitoring Engineer_
 
+## Severities
+
+1. Define one meaning and one expected response for each severity across your whole estate, write it down, and apply it identically in every Include File. ([BP-SEV-1](./planning/severities.md#bp-sev-1))
+
+   _Roles: Monitoring Engineer, Geneos Administrator_
+
+2. Only set `critical` for a condition that the person who receives it can and must act on. Use `warning` for anything that is worth knowing but does not need immediate action. ([BP-SEV-2](./planning/severities.md#bp-sev-2))
+
+   _Roles: Monitoring Engineer_
+
+3. Aim for an all green or grey view in normal operations. Treat every `critical` or `warning` that is not being actioned as a defect to fix, tune, remove or snooze, never as normal. ([BP-SEV-3](./planning/severities.md#bp-sev-3))
+
+   _Roles: Monitoring Engineer, Operator_
+
+4. Use snooze, with a time limit or a condition chosen to match the reason, for anything that must be ignored for a period or until something changes. Record why and who snoozed it, and review snoozes regularly so that they are not used to hide problems. ([BP-SEV-4](./planning/severities.md#bp-sev-4))
+
+   _Roles: Operator, Monitoring Engineer_
+
+5. Decide for each Dataview whether positive confirmation is needed. Set `ok` where it is, leave cells `undefined` where only exceptions matter, and monitor explicitly for checks that could fail silently so that `undefined` never hides a failure. ([BP-SEV-5](./planning/severities.md#bp-sev-5))
+
+   _Roles: Monitoring Engineer_
+
+6. Escalate in steps with delays, from `warning` to `critical`, for conditions that can clear on their own, and go straight to `critical` only for conditions that are a failure when first seen. ([BP-SEV-6](./planning/severities.md#bp-sev-6))
+
+   _Roles: Monitoring Engineer_
+
+7. Keep severity independent of business priority, and use attributes or Annotations to carry how important the entity is. ([BP-SEV-7](./planning/severities.md#bp-sev-7))
+
+   _Roles: Monitoring Engineer, Geneos Administrator_
+
+8. Do not map Geneos severities directly to ITIL priorities. Pass the severity and the entity's attributes to your ITSM tool and let it derive impact, urgency and priority. ([BP-SEV-8](./planning/severities.md#bp-sev-8))
+
+   _Roles: Monitoring Engineer, Geneos Administrator_
+
 ## Include Files
 
 1. Always use Include Files to partition gateway configurations into manageable, reusable, and synchronizable components across multiple gateways. ([BP-INC-1](./configuration/include-files.md#bp-inc-1))

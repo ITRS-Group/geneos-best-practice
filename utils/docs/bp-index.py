@@ -16,6 +16,7 @@ import sys
 AREAS = {
     "START": "Getting Started",
     "ATTR": "Attributes",
+    "SEV": "Severities",
     "INC": "Include Files",
     "TLS": "TLS Certificates",
     "REPO": "Software Archives",
