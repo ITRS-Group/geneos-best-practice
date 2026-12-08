@@ -21,7 +21,7 @@ sudo useradd -m geneos
 
 ## Choosing the Geneos Directory
 
-All the Geneos software, configuration and any persistent files are stored in a unified directory tree. The choice of this location will be influenced by you organisation's policies and standards. Typical locations may be `/opt/itrs`, `/opt/geneos` or `/home/geneos`. We will use the last one throughout this guide.
+All the Geneos software, configuration and any persistent files are stored in a unified directory tree. The choice of this location will be influenced by you organization's policies and standards. Typical locations may be `/opt/itrs`, `/opt/geneos` or `/home/geneos`. We will use the last one throughout this guide.
 
 The typical Geneos installation will contain a `packages` directory for the downloaded software, one directory for each component type and if you are using Secure Communications, as recommended, a `tls` directory. It may start with a layout like this:
 

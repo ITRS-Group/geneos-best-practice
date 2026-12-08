@@ -3,7 +3,7 @@
 >[!NOTE]
 >**Audience:** Monitoring Engineers and Geneos Administrators planning what to monitor. See [Roles and Responsibilities](../overview/roles-and-responsibilities.md).
 
-Monitoring Layers describe the scope and depth of monitoring in your organisation, from the monitoring platform and infrastructure through applications to end-to-end services and business activity. Each layer focuses on a different aspect of the systems and activities being monitored. These Good Practice guidelines concentrate on Layers 1 and 2 and introduce Layer 0 for the Geneos platform itself.
+Monitoring Layers describe the scope and depth of monitoring in your organization, from the monitoring platform and infrastructure through applications to end-to-end services and business activity. Each layer focuses on a different aspect of the systems and activities being monitored. These Good Practice guidelines concentrate on Layers 1 and 2 and introduce Layer 0 for the Geneos platform itself.
 
 >[!NOTE]
 >**The city comparison.** In city terms, Layer 1 is the utilities and Layer 2 is the services every building is expected to have whatever it is used for, such as fire alarms, heating and lifts. Layer 3 is what is specific to a particular building, for example what a hospital ward needs compared with an office floor. Layer 4 follows something that crosses many buildings, such as a delivery getting from a warehouse to a front door.

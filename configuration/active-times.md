@@ -38,6 +38,6 @@ It is probably a good idea to put all holiday calendar Active Times in their own
 
 A holiday Active Time should normally only contain specific Dates with the Override checkbox selected.
 
-Create yourself (or your team) a calendar entry in your wider organisation's chosen Calendar application to update the holiday Active Times once each quarter or annually.
+Create yourself (or your team) a calendar entry in your wider organization's chosen Calendar application to update the holiday Active Times once each quarter or annually.
 
 **Create standard calendar includes**

@@ -10,13 +10,15 @@ In this guide we show you how we recommend you install, configure, operate and m
 
 [Geneos](https://www.itrsgroup.com/products/geneos) is a powerful, complex and mature monitoring product for the _Always-On Enterprise_ with a particular focus on financial services.
 
-While it is not critical that you have Geneos experience, it would be better if you take some time to familiarise yourself with the architecture of the software. To find out more about Geneos as an enterprise monitoring platform, please take a look around the online documentation, starting with [Geneos Architecture](https://docs.itrsgroup.com/docs/geneos/current/getting-started/architecture/index.html).
+While it is not critical that you have Geneos experience, it would be better if you take some time to familiarize yourself with the architecture of the software. To find out more about Geneos as an enterprise monitoring platform, please take a look around the online documentation, starting with [Geneos Architecture](https://docs.itrsgroup.com/docs/geneos/current/getting-started/architecture/index.html).
 
 ## Contents
 
 * Start
 
   * [Roles and Responsibilities](./overview/roles-and-responsibilities.md)
+
+  * [Glossary](./overview/glossary.md)
 
   * [Getting Started](./overview/getting-started.md)
 

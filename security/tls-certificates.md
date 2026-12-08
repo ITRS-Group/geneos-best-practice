@@ -3,7 +3,7 @@
 >[!NOTE]
 >**Audience:** Geneos Administrators. System Administrators, and any security or IAM team that owns the certificate policy, are consulted. See [Roles and Responsibilities](../overview/roles-and-responsibilities.md).
 
-Geneos components use TLS to encrypt the traffic between them, and to prove who they are. This guide explains how the `geneos` command manages certificates, how trust works, and how to import, export, renew and inspect certificates. It also covers the cases where you use certificates from your own organisation's certificate authority.
+Geneos components use TLS to encrypt the traffic between them, and to prove who they are. This guide explains how the `geneos` command manages certificates, how trust works, and how to import, export, renew and inspect certificates. It also covers the cases where you use certificates from your own organization's certificate authority.
 
 >[!NOTE]
 >**The city comparison.** A certificate is like a photo identity badge that a trusted office issued. A building accepts the badge because it trusts the office that issued it, not because it knows the holder. The trust bundle is the list of offices that the building accepts.
@@ -20,7 +20,7 @@ The `geneos` command can run a private certificate authority for your Geneos env
 
 * **An instance certificate and key for each component.** The certificate file contains the instance certificate followed by the signing certificate. It does not contain the root certificate. A client does not need the root certificate in the file, because the client already has it in its trust bundle.
 
-* **A trust bundle.** The file `ca-bundle.pem` holds every CA certificate that the environment trusts. It always includes the root certificate that `geneos` created. It can also include your organisation's CAs and any other CA that your components must trust. The file `ca-bundle.db` is a Java truststore that `geneos` builds from it for the Java components.
+* **A trust bundle.** The file `ca-bundle.pem` holds every CA certificate that the environment trusts. It always includes the root certificate that `geneos` created. It can also include your organization's CAs and any other CA that your components must trust. The file `ca-bundle.db` is a Java truststore that `geneos` builds from it for the Java components.
 
 ```mermaid
 %%{ init: { 'theme': 'neutral', 'flowchart': { 'curve': 'basis' } } }%%
@@ -66,7 +66,7 @@ ${GENEOS_HOME}/gateway/gateways/NAME
 
 <a id="bp-tls-1"></a>
 >[!TIP]
->BP-TLS-1: Use certificates that follow your organisation's certificate policy. Use your organisation's CA if one is available, and the private CA of `geneos` if it is not. Do not use a mixture without a record of which instances use which.
+>BP-TLS-1: Use certificates that follow your organization's certificate policy. Use your organization's CA if one is available, and the private CA of `geneos` if it is not. Do not use a mixture without a record of which instances use which.
 
 <a id="bp-tls-2"></a>
 >[!TIP]
@@ -78,7 +78,7 @@ There are two ways to get certificates, and you can use both in one environment:
 
 * **The private CA of `geneos`.** `geneos` creates the root, the signing certificate and the instance certificates. This is the simplest method and is suitable when you do not have a certificate policy that requires another source. See [`geneos tls init`](#geneos-tls-init) and [`geneos tls new`](#geneos-tls-new-and-geneos-tls-renew).
 
-* **Your organisation's CA.** Your security team issues the certificates. You import them with `geneos tls import`. There are two ways to do this. If your CA issues you a signing certificate, import it as a signer bundle, and `geneos` issues instance certificates from it. If your CA issues each instance certificate, import each one as an instance bundle. See [`geneos tls import`](#geneos-tls-import).
+* **Your organization's CA.** Your security team issues the certificates. You import them with `geneos tls import`. There are two ways to do this. If your CA issues you a signing certificate, import it as a signer bundle, and `geneos` issues instance certificates from it. If your CA issues each instance certificate, import each one as an instance bundle. See [`geneos tls import`](#geneos-tls-import).
 
 In both cases, every client must trust the CA that issued the certificates that it checks. Add each required root certificate to the trust bundle. See [The Trust Bundle](#the-trust-bundle).
 
@@ -244,7 +244,7 @@ geneos backup --tls --shared all
 
 Use `geneos tls import` to bring certificates and keys into an installation. What the command does depends on the arguments.
 
-**A signing bundle.** With no component type or instance names, the command imports a signing bundle: the signing private key, the signing certificate and the root certificate. After this, `geneos` issues instance certificates from the imported signing certificate. Use this to run `geneos` on more than one server with one signing certificate, or to use a signing certificate from your organisation's CA.
+**A signing bundle.** With no component type or instance names, the command imports a signing bundle: the signing private key, the signing certificate and the root certificate. After this, `geneos` issues instance certificates from the imported signing certificate. Use this to run `geneos` on more than one server with one signing certificate, or to use a signing certificate from your organization's CA.
 
 ```bash
 geneos tls import --file /path/to/signer.pem

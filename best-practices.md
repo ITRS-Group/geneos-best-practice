@@ -28,7 +28,7 @@ This index lists every numbered best practice statement in the guides, grouped b
 
    _Roles: Monitoring Engineer_
 
-4. Keep attribute names in all **CAPITALS** and use minimal non-alphanumeric characters to ensure consistency and ease of use across your Geneos estate. ([BP-ATTR-4](./planning/entity-attributes.md#bp-attr-4))
+4. Keep attribute names in all **CAPITALS**, using only plain ASCII letters, digits and underscores (never dashes or spaces), to ensure consistency and ease of use across your Geneos estate. ([BP-ATTR-4](./planning/entity-attributes.md#bp-attr-4))
 
    _Roles: Monitoring Engineer, Geneos Administrator_
 
@@ -36,7 +36,19 @@ This index lists every numbered best practice statement in the guides, grouped b
 
    _Roles: Monitoring Engineer, Geneos Administrator_
 
-6. Consider using `SUBCATEGORY`, `APPLICATION`, and `COMPONENT` attributes to provide more detailed classification of your entities, which helps in organizing and filtering them effectively, if they convey meaningful distinctions within your environment. ([BP-ATTR-6](./planning/entity-attributes.md#bp-attr-6))
+6. Consider using `SUBCATEGORY`, `APPLICATION`, `COMPONENT` and `SUBCOMPONENT` attributes to provide more detailed classification of your entities, which helps in organizing and filtering them effectively, if they convey meaningful distinctions within your environment. Do not leave gaps between levels, other than the absence of `APPLICATION` for infrastructure. ([BP-ATTR-6](./planning/entity-attributes.md#bp-attr-6))
+
+   _Roles: Monitoring Engineer_
+
+7. Set `APPLICATION` for every entity that monitors a specific program or service (Layer 2 and above) and leave it unset for infrastructure entities; do not invent placeholder values. ([BP-ATTR-7](./planning/entity-attributes.md#bp-attr-7))
+
+   _Roles: Monitoring Engineer_
+
+8. Set the `requiredAttributes` variable to the minimum attribute set your policy requires, and act on the Attribute Validation results so that every entity conforms. ([BP-ATTR-8](./planning/entity-attributes.md#bp-attr-8))
+
+   _Roles: Geneos Administrator, Monitoring Engineer_
+
+9. Build the Managed Entity Group hierarchy to mirror your View Path, one attribute level per group level in a fixed order, naming each group after the value of its primary attribute, setting attributes as high as possible, and giving all sibling groups the same attribute names. ([BP-ATTR-9](./planning/entity-attributes.md#bp-attr-9))
 
    _Roles: Monitoring Engineer_
 
@@ -52,7 +64,7 @@ This index lists every numbered best practice statement in the guides, grouped b
 
 ## TLS Certificates
 
-1. Use certificates that follow your organisation's certificate policy. Use your organisation's CA if one is available, and the private CA of `geneos` if it is not. Do not use a mixture without a record of which instances use which. ([BP-TLS-1](./security/tls-certificates.md#bp-tls-1))
+1. Use certificates that follow your organization's certificate policy. Use your organization's CA if one is available, and the private CA of `geneos` if it is not. Do not use a mixture without a record of which instances use which. ([BP-TLS-1](./security/tls-certificates.md#bp-tls-1))
 
    _Roles: Geneos Administrator, System Administrator_
 

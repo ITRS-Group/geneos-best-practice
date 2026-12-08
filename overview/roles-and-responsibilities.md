@@ -3,9 +3,9 @@
 >[!NOTE]
 >**Audience:** Everyone. See [Roles and Responsibilities](./roles-and-responsibilities.md).
 
-Running Geneos well involves several groups of people, from the teams who provide servers and network access to the people who only look at dashboards. This guide defines the roles used throughout the best practice guides, describes who is normally responsible for what, and shows where responsibilities overlap or vary between organisations.
+Running Geneos well involves several groups of people, from the teams who provide servers and network access to the people who only look at dashboards. This guide defines the roles used throughout the best practice guides, describes who is normally responsible for what, and shows where responsibilities overlap or vary between organizations.
 
-Roles describe what someone does, not their job title. In a small organisation one person may hold every role. In a large one each role may be a separate team, or be split across several.
+Roles describe what someone does, not their job title. In a small organization one person may hold every role. In a large one each role may be a separate team, or be split across several.
 
 ## Roles
 
@@ -13,13 +13,13 @@ Roles describe what someone does, not their job title. In a small organisation o
 
 Provides and looks after the hosts and platform services that Geneos runs on. This includes the work done by other teams on their behalf, such as identity and access management (IAM), desktop, and network and firewall teams, who are usually asked to do something rather than doing Geneos tasks themselves, for example opening a port, creating a service account or issuing a certificate.
 
-In some organisations the System Administrator also installs the core Geneos components on dedicated servers. In most they install endpoint agents on the servers being monitored.
+In some organizations the System Administrator also installs the core Geneos components on dedicated servers. In most they install endpoint agents on the servers being monitored.
 
 ### Geneos Administrator
 
 Runs the Geneos platform, mostly from the command line using the `geneos` program or equivalent tools. This includes installing, upgrading, starting and stopping components, managing TLS certificates, daily health checks, and the configuration that lives on disk, such as YAML files, templates and include files stored on the filesystem. They distribute include files to Gateways but do not normally decide what the monitoring should be.
 
-In some organisations the Geneos Administrator also installs the core Geneos components on dedicated servers.
+In some organizations the Geneos Administrator also installs the core Geneos components on dedicated servers.
 
 ### Monitoring Engineer
 
@@ -60,7 +60,7 @@ The matrix uses these codes:
 
 * **I**: Informed. Told after the work is done.
 
-* **\***: Varies by organisation. See [Variations](#variations-between-organisations).
+* **\***: Varies by organization. See [Variations](#variations-between-organizations).
 
 | Activity | System Administrator | Geneos Administrator | Monitoring Engineer | Operator | Viewer |
 | -------- | :------------------: | :------------------: | :-----------------: | :------: | :----: |
@@ -93,7 +93,7 @@ The matrix uses these codes:
 
 ## Overlaps
 
-Some activities cannot be assigned to a single role. These are the ones to agree explicitly in your organisation.
+Some activities cannot be assigned to a single role. These are the ones to agree explicitly in your organization.
 
 * **Include files.** The Monitoring Engineer owns what is in them and the Geneos Administrator owns how they reach the Gateways. A change to content should be reviewed by both, and the Geneos Administrator should have a way to see what is deployed.
 
@@ -103,15 +103,15 @@ Some activities cannot be assigned to a single role. These are the ones to agree
 
 * **Alert handling.** Operators act on alerts but the Monitoring Engineer owns whether an alert is meaningful. Repeated noisy alerts should come back to the Monitoring Engineer, not be acknowledged away.
 
-## Variations Between Organisations
+## Variations Between Organizations
 
 * **Who installs core components.** The System Administrator installs them where hosts are tightly controlled, and the Geneos Administrator does where they have the access to do it. Whoever does it, the Geneos Administrator should be consulted on layout and versions, and the System Administrator on the host.
 
-* **Who is the Monitoring Engineer.** In smaller organisations this is the Geneos Administrator. In larger ones it may be a central team, or application teams who are given access to a limited part of the configuration.
+* **Who is the Monitoring Engineer.** In smaller organizations this is the Geneos Administrator. In larger ones it may be a central team, or application teams who are given access to a limited part of the configuration.
 
-* **Change control.** Some organisations require formal approval and records for every change, and others rely on peer review. See the guide on change management for how to apply best practice in each case.
+* **Change control.** Some organizations require formal approval and records for every change, and others rely on peer review. See the guide on change management for how to apply best practice in each case.
 
-* **Use of the `cordial` tools.** The guides describe how to do things with `geneos`, `dv2email`, `servicenow2`, `ims-gateway` and `libemail.so`. Each topic also explains what must be achieved, so that organisations that do not use these tools can meet the same aim another way.
+* **Use of the `cordial` tools.** The guides describe how to do things with `geneos`, `dv2email`, `servicenow2`, `ims-gateway` and `libemail.so`. Each topic also explains what must be achieved, so that organizations that do not use these tools can meet the same aim another way.
 
 ## Starting Points
 

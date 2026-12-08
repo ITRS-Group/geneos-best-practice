@@ -54,6 +54,8 @@ Include file `include.xml`, priority 2
 
 After merging, the resulting `Entity` will have attributes `A=1, B=2, C=3, D=4` - `B` retains the value from the higher priority main setup file, while `D` is added from the lower priority include file. `C` comes from the entity itself.
 
+This is also how a Managed Entity Group hierarchy that mirrors your attributes can be built from many include files. Each file repeats the group path from the top, using group names that exactly match the attribute values, and adds only its own groups and entities. See [Aligning the group hierarchy with the View Path](../planning/entity-attributes.md#aligning-the-group-hierarchy-with-the-view-path).
+
 This does not apply to non-group/non-folder configuration items, such as samplers, which are not merged but instead the higher priority definition is used and the lower priority definition is ignored.
 
 This feature is very useful for creating a read-only base configuration in one include file and then allowing overriding of specific settings in another (higher priority) file, but it can also lead to unexpected results if the merging process is not well understood. We will use this later in this guide.
@@ -71,7 +73,7 @@ The process of merging include files, and the content of configuration groups ab
 There are five kinds of include files:
 
 1. Functional - Redistributable common functionality, read-only, versioned and upgradeable
-2. Shared configuration - Common settings for your organisation spanning multiple gateways, editable but should be versioned
+2. Shared configuration - Common settings for your organization spanning multiple gateways, editable but should be versioned
 3. Local configuration - Custom settings for a single gateway or gateway server, editable
 4. Templates - Examples and starting points for new functionality, read-only and copyable
 5. Metadata - Normally externally generated information about the configuration and structure of your Geneos environment, read-only

@@ -15,7 +15,7 @@
 
 ### Attributes
 
-See [Attributes](../planning/entity-attributes.md)
+See [Attributes](../planning/entity-attributes.md), in particular [Aligning the group hierarchy with the View Path](../planning/entity-attributes.md#aligning-the-group-hierarchy-with-the-view-path) for how to structure Managed Entity Groups and [Enforcing the policy with Attribute Validation](../planning/entity-attributes.md#enforcing-the-policy-with-attribute-validation) for how to check them.
 
 ## Include Files
 

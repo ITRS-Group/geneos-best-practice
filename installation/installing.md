@@ -27,7 +27,7 @@ Before installing on a server, make sure it is ready; see [Host Preparation](./h
 
 ## Planning and Preparation
 
-Once you have familiarised yourself with the basic functionality of Geneos through the demo system above, it's time to plan and install Geneos for real. For this you will need to plan where the various components will be installed, the connectivity between them and also have a valid licence file.
+Once you have familiarized yourself with the basic functionality of Geneos through the demo system above, it's time to plan and install Geneos for real. For this you will need to plan where the various components will be installed, the connectivity between them and also have a valid licence file.
 
 Checklist:
 

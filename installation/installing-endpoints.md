@@ -10,15 +10,15 @@ Endpoint agents are the components that you install on the systems that you want
 
 ## Choosing How to Install
 
-You can install a Netprobe in more than one way. Choose the method that follows your organisation's standards for installing and running software.
+You can install a Netprobe in more than one way. Choose the method that follows your organization's standards for installing and running software.
 
 | Method | Platform | Use when |
 | ------ | -------- | -------- |
 | `geneos` command | Linux | You want a repeatable deployment with one command. You can also deploy to remote servers over SSH. |
-| RPM or `tar.gz` package, run as a `systemd` service | Linux | Your organisation requires that standard operating system tools install software. Or the Netprobe must follow existing service and file-layout standards. |
+| RPM or `tar.gz` package, run as a `systemd` service | Linux | Your organization requires that standard operating system tools install software. Or the Netprobe must follow existing service and file-layout standards. |
 | Windows installer, run as a Windows service | Windows | Always, for Windows servers. |
 
-Most organisations install most endpoints with the second or third method and follow the product documentation. This guide describes the correct practice for these methods. The `geneos` command is the quickest method on Linux. Many Geneos Administrators use it for the servers that they manage directly. It has its own section.
+Most organizations install most endpoints with the second or third method and follow the product documentation. This guide describes the correct practice for these methods. The `geneos` command is the quickest method on Linux. Many Geneos Administrators use it for the servers that they manage directly. It has its own section.
 
 <a id="bp-endp-1"></a>
 >[!TIP]
@@ -150,11 +150,11 @@ Because `geneos start` ignores running and disabled instances, this is safe to r
 You can use the same method for other regular tasks. For example, run `geneos clean` from `cron` to remove old files from the instance working directories.
 
 >[!NOTE]
->`geneos` is an option, not a requirement. If your organisation does not use it, or if it is not permitted on an endpoint, use standard tools. The next sections describe how.
+>`geneos` is an option, not a requirement. If your organization does not use it, or if it is not permitted on an endpoint, use standard tools. The next sections describe how.
 
 ## Installing on Linux Without `geneos`
 
-ITRS supplies the Linux Netprobe as an RPM package and as a `tar.gz` package. Both packages contain the same Netprobe. Use the RPM package if your standards permit it. The operating system package database then records the installed version. Use the `tar.gz` package if your organisation does not permit third-party RPM packages.
+ITRS supplies the Linux Netprobe as an RPM package and as a `tar.gz` package. Both packages contain the same Netprobe. Use the RPM package if your standards permit it. The operating system package database then records the installed version. Use the `tar.gz` package if your organization does not permit third-party RPM packages.
 
 ITRS supplies one generic package for 64-bit Linux. From Geneos 7.11.2, this package also covers RHEL 8. Do not rename a package to make it fit a different release.
 

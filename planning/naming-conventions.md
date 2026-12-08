@@ -20,7 +20,7 @@ Webserver / Webslinger follows Gateway + port
 
 ## Naming Configuration Items
 
-Your organisation may already have internal standards on naming components of your IT estate. Follow those where possible to ensure that Geneos integrates cleanly and any alerts and other interactions have meaning outside your immediate team. You may have a Configuration Management Database (CMDB) that drives this.
+Your organization may already have internal standards on naming components of your IT estate. Follow those where possible to ensure that Geneos integrates cleanly and any alerts and other interactions have meaning outside your immediate team. You may have a Configuration Management Database (CMDB) that drives this.
 
 Things in Geneos that should have clear, sensible and (generally) unique names:
 
@@ -39,3 +39,5 @@ Things in Geneos that should have clear, sensible and (generally) unique names:
   Both Types and Samplers are often shared between Gateways through Include Files and because of this their names should be clear and meaningful given the context of the monitoring distributed over those Gateways.
 
 ## Grouping and Hierarchies
+
+Name Managed Entity Groups after the value of the primary attribute that the group sets, and keep the group names identical wherever the same group appears in more than one include file, as they are merged by name. See [Aligning the group hierarchy with the View Path](./entity-attributes.md#aligning-the-group-hierarchy-with-the-view-path). Names of groups, entities and other configuration items must use plain ASCII characters only (see [Spelling and language](./entity-attributes.md#spelling-and-language)).
