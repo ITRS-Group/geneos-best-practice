@@ -25,7 +25,7 @@ add_sources() {
 list=$staging/list
 : > "$list"
 add_sources "$sources" top-level >> "$list"
-for directory in overview planning installation security configuration operations; do
+for directory in 01-overview 02-installation 03-security 04-planning 05-configuration 06-operations; do
     add_sources "$sources/$directory" >> "$list"
 done
 
