@@ -5,6 +5,8 @@
 
 Severity is the signal that Operators act on. Every Dataview cell has one, [Rules](../configuration/rules.md) set it, and it is what Operators see, what Actions and notifications act on, and what rolls up to the [Managed Entity](../overview/glossary.md#managed-entity). If a severity means different things on different Gateways, in different Include Files or to different teams, Operators lose trust in it, notifications become noise and incidents are raised for the wrong things.
 
+Geneos is used to monitor by exception: Operators react when monitoring raises an exception, and all exceptions of the same severity should be treated in the same way. That only works if the severities mean the same everywhere.
+
 This guide recommends one meaning for each severity. Your organization may choose different meanings, which is a local policy decision, but whatever you choose should be written down and applied the same way everywhere.
 
 ## The Severities
@@ -35,6 +37,8 @@ Operators are people, and the way they respond to a screen is shaped by what it 
 * **Desensitization.** When Operators see the same `critical` day after day and nothing happens, they learn that red is normal. The lesson does not stay with that one item. They start to treat all red, and then all amber, as background, and respond more slowly and less seriously, including to the items that matter. A count of warnings that is never zero has the same effect.
 
 * **Hidden new issues.** Even a conscientious Operator cannot easily see a new `critical` on a view that already has many. The view does not change in a way that stands out, the Event Ticker is already busy, and nothing says that this one is different. The new, important problem is hidden by the old, ignored ones, and this happens without anyone stopping paying attention.
+
+Severity also propagates. A Dataview, a Managed Entity and every item above them, all the way up to the Gateway, takes the highest severity of what it contains. One ignored `critical` therefore keeps every item above it red, and stops those items from showing anything new that happens beneath them.
 
 Both effects build up slowly and are not visible until an important issue is missed. They are not a fact of life to put up with, but a sign that the monitoring is not working as intended.
 
