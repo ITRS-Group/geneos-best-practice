@@ -157,3 +157,7 @@ This index lists every numbered best practice statement in the guides, grouped b
 3. Decide as early as possible how applications are grouped into Include files. Group related applications in one Include file to keep the number of files manageable, and weigh the added complexity and risk of misconfiguration before using a few large Include files. ([BP-INC-3](./05-configuration/02-include-files.md#bp-inc-3))
 
    _Roles: Monitoring Engineer, Geneos Administrator_
+
+4. When you distribute an Include file, keep the defaults of every variable in a read-only functional file, in an Environment named after the Type with `Defaults` added. Provide a writable site file that holds a stub Managed Entity Group and an empty override Environment, so users change behavior without editing the functional file. ([BP-INC-4](./05-configuration/06-writing-include-files.md#bp-inc-4))
+
+   _Roles: Monitoring Engineer, Geneos Administrator_

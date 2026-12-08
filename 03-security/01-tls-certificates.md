@@ -72,6 +72,16 @@ ${GENEOS_HOME}/gateway/gateways/NAME
 >[!TIP]
 >BP-TLS-2: Protect private keys. Give access to a key only to the account that runs the component. Protect every backup and export that contains a key.
 
+## Key Terms
+
+These terms are used throughout this guide, in the Geneos context.
+
+* **Certificate file.** An X.509 document that binds a public key to a component. It is stored in PEM format, usually with a `.pem` or `.crt` extension.
+
+* **Private key file.** The private key that matches the public key in a certificate. It proves the identity of the component, so anyone who has it can impersonate the component. Keep it secret (see BP-TLS-2).
+
+* **Trust anchor file.** The collection of CA certificates that a component trusts when it checks the certificates that others show. In Geneos this is the trust bundle (see [The Trust Bundle](#the-trust-bundle)).
+
 ## Choosing Your Certificate Authority
 
 There are two ways to get certificates, and you can use both in one environment:
@@ -345,6 +355,14 @@ When verification is off, the connection is still encrypted, but the client does
 <a id="bp-tls-5"></a>
 >[!TIP]
 >BP-TLS-5: Keep certificate verification on. If you must switch it off, do it for single instances, as a recorded and temporary exception.
+
+## Java Truststores
+
+Some components are Java programs. They can use the Java default truststore, `cacerts`, instead of the file `ca-bundle.db` that `geneos tls sync` builds. If such a component must trust an internal CA, for example when it connects to a single sign-on (SSO) provider to refresh a token, check which truststore it uses and add the CA there as well. Plan how you update and distribute `cacerts`, because a Java update can replace it.
+
+## Further Reading
+
+The UK National Cyber Security Centre has a clear guide to [building and managing an in-house public key infrastructure](https://www.ncsc.gov.uk/collection/in-house-public-key-infrastructure). Start with its introduction to PKI if you are new to certificates.
 
 ## Document Control
 

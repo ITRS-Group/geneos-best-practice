@@ -58,6 +58,8 @@ While it is not critical that you have Geneos experience, it would be better if 
 
   * [Rules](./05-configuration/05-rules.md)
 
+  * [Writing Include Files for Distribution](./05-configuration/06-writing-include-files.md)
+
   * [Authentication and Security](./03-security/02-authentication-and-security.md)
 
 * Operate and Upgrade
@@ -71,6 +73,8 @@ While it is not critical that you have Geneos experience, it would be better if 
 * Reference
 
   * [Best Practice Index](./best-practices.md)
+
+  * [Author's Guide](./utils/docs/AUTHORS-GUIDE.md)
 
 ## Document History
 
