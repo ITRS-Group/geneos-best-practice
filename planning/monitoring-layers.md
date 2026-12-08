@@ -122,13 +122,16 @@ The Applications Layer focuses on monitoring individual applications, capturing 
 
 This layer is where most of your own configuration is. A good pattern for each application is:
 
-1. One Include File for the application, so that it can be shared by the Gateways that need it, versioned and removed cleanly.
+1. One Include File for the application (but see the note below about grouping applications), so that it can be shared by the Gateways that need it, versioned and removed cleanly.
 
 1. A Type, or Types, that extend the Layer 2 baseline with the application's own log files and processes, and add any plugins that are specific to the technology.
 
 1. Rules and thresholds that suit the application, using the escalation patterns in [Rules](../configuration/rules.md).
 
 1. Managed Entity Groups, under the application's `APPLICATION` value, that set the [attributes](./entity-attributes.md) once for every entity of the application.
+
+>[!IMPORTANT]
+>One Include File per application does not scale without planning. As the number of applications grows, the number of Include Files can become unmanageable, with more files to version, distribute, prioritize and keep consistent across your Gateways. Decide how to group applications as early in the deployment of Geneos as you can, so that you do not have to restructure later. Group related applications in one Include File, for example those that belong to the same team, service or technology. In limited cases, one large Include File may be right. Every step towards fewer, larger Include Files brings its own complexity, such as more content that changes together, a bigger effect from a single mistake and more opportunity for misconfiguration, so weigh these against the number of files. Whatever you choose, apply it consistently, along with your priority scheme (see [BP-INC-2](../configuration/include-files.md#bp-inc-2)).
 
 The supplied `itrs.layer3.geneos.xml` is an example of this pattern, for Geneos itself. It has Types to monitor the Geneos installation on a host, each Geneos component, Gateway load and Gateway information, built on the Layer 2 baseline. It contains no Managed Entity hierarchy, and a matching site template shows an example.
 
