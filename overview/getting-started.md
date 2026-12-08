@@ -3,7 +3,7 @@
 >[!NOTE]
 >**Audience:** Geneos Administrators and System Administrators. See [Roles and Responsibilities](./roles-and-responsibilities.md).
 
-Geneos consists of a set of components that work together to provide comprehensive monitoring and management capabilities for your IT infrastructure. The main components include the Active Console, Gateways, and Netprobes. To manage these components, especially in traditional Linux server environments, use the `geneos` command provided in the `cordial` archive.
+Geneos consists of a set of components that work together to provide comprehensive monitoring and management capabilities for your IT infrastructure. The main components include the [Active Console](./glossary.md#active-console), Gateways, and [Netprobes](./glossary.md#netprobe). To manage these components, especially in traditional Linux server environments, use the `geneos` command provided in the `cordial` archive.
 
 <a id="bp-start-1"></a>
 >[!TIP]
@@ -21,7 +21,7 @@ To get started with Geneos we will first show you how to install the `geneos` co
 >
 >The infrastructure, meaning servers, networks and storage, is like the city's utilities: water, power and roads. Little attention is paid to them while they work, and everything else depends on them when they do not. The monitoring agents are like the sensors fitted in buildings, such as thermostats, smoke detectors and meters. Each one is simple and measures one thing, but together they tell you what is happening across the city. The Gateway is like the control room that collects the readings, decides which of them are abnormal and raises the alarm.
 >
->Buildings differ in how closely they are watched. A hospital or a large office is fitted with sensors when it is built, they are wired to the control room and a sensor that stops reporting is treated as a problem in itself. Homes are different. They are numerous, they come and go, and nobody surveys each one in advance, so when one is occupied it registers itself and starts reporting. In Geneos terms, the first group are servers with Netprobes installed and configured in advance, and the second group, such as desktop PCs, are monitored using Self-Announcing Netprobes.
+>Buildings differ in how closely they are watched. A hospital or a large office is fitted with sensors when it is built, they are wired to the control room and a sensor that stops reporting is treated as a problem in itself. Homes are different. They are numerous, they come and go, and nobody surveys each one in advance, so when one is occupied it registers itself and starts reporting. In Geneos terms, the first group are servers with Netprobes installed and configured in advance, and the second group, such as desktop PCs, are monitored using [Self-Announcing Netprobes](./glossary.md#self-announcing-netprobe).
 
 The arrows below show which component opens each connection:
 

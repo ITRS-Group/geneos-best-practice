@@ -158,7 +158,7 @@ While there are a variety of options to these commands, it is probably worth men
 
 * The `--log` / `-l` flag to `geneos start` and `geneos restart` will start watching the log files of all the instances that have been started and will continue to do so until you interrupt it using CTRL-C (which will not affect the running instances).
 
-* The `--all` / `-a` flag to `geneos restart` tells the command to start all matching instances, even if they were already stopped. This is useful when you have a set of instances, e.g. all netprobes, that you need to start but also stop any running instances first.
+* The `--all` / `-a` flag to `geneos restart` tells the command to start all matching instances, even if they were already stopped. This is useful when you have a set of instances, e.g. all Netprobes, that you need to start but also stop any running instances first.
 
 * The `--force` / `-F` flag tells the command to override protection labels - see below.
 
@@ -209,7 +209,7 @@ A command that you will not use very often is the `geneos delete` command.
 
 ### `geneos rebuild`
 
-Certain Geneos components use configuration files; the Gateway and Self-Announcing / Floating Netprobes. When you create a new instance of these types they also have default configuration files created for them. These files are built from templates and have the details filled in depending on the instance configuration, for example the name and port numbers.
+Certain Geneos components use configuration files; the Gateway and Self-Announcing / Floating [Netprobes](../overview/glossary.md#netprobe). When you create a new instance of these types they also have default configuration files created for them. These files are built from templates and have the details filled in depending on the instance configuration, for example the name and port numbers.
 
 If you change any instance settings then you may need to rebuild the configuration files to reflect these changes.
 

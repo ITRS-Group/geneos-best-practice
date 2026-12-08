@@ -1,16 +1,16 @@
 # Geneos Best Practice Guide - Rules
 
 >[!NOTE]
->**Audience:** Monitoring Engineers, who write and change rules. Geneos Administrators should read it to understand the rules in the Cordial include files. See [Roles and Responsibilities](../overview/roles-and-responsibilities.md).
+>**Audience:** Monitoring Engineers, who write and change rules. Geneos Administrators should read it to understand the rules in the Cordial Include Files. See [Roles and Responsibilities](../overview/roles-and-responsibilities.md).
 
-Rules turn the values that samplers collect into severities. A Dataview cell can be `undefined`, `ok`, `warning` or `critical`, and the severity is what Operators see, what Actions and notifications act on, and what rolls up to the Managed Entity. This guide describes the rule patterns used in the Cordial include files, so that you can use them as they are or copy the pattern for your own rules. It starts with the escalating rule. More patterns will be added.
+Rules turn the values that [samplers](../overview/glossary.md#sampler) collect into severities. A Dataview cell can be `undefined`, `ok`, `warning` or `critical`, and the severity is what Operators see, what Actions and notifications act on, and what rolls up to the [Managed Entity](../overview/glossary.md#managed-entity). This guide describes the rule patterns used in the Cordial [include files](../overview/glossary.md#include-file), so that you can use them as they are or copy the pattern for your own rules. It starts with the escalating rule. More patterns will be added.
 
 >[!NOTE]
->The examples come from `itrs.layer0.foundation.xml`. The Cordial includes are described in the [Include Files](./include-files.md) guide. Do not edit the ITRS include files. To change a rule, define your own in a site include file that has a higher priority. See [Include Files](./include-files.md).
+>The examples come from `itrs.layer0.foundation.xml`. The Cordial includes are described in the [Include Files](./include-files.md) guide. Do not edit the ITRS Include Files. To change a rule, define your own in a site Include File that has a higher priority. See [Include Files](./include-files.md).
 
 ## The Escalating Rule
 
-A value is often wrong for a short time without it being a problem. A Netprobe reconnects, a cache is busy for one sample, a status changes and changes back. If a rule sets `critical` on the first bad sample, Operators see alerts that go away on their own, and they learn to ignore them.
+A value is often wrong for a short time without it being a problem. A [Netprobe](../overview/glossary.md#netprobe) reconnects, a cache is busy for one sample, a status changes and changes back. If a rule sets `critical` on the first bad sample, Operators see alerts that go away on their own, and they learn to ignore them.
 
 An escalating rule gives a problem time to clear. It raises the severity in steps, and each step happens only if the problem is still there:
 
@@ -76,7 +76,7 @@ Each "wait, then set" is a Geneos transaction with a `delay`. If the rule runs a
 
 ### Timing
 
-Delays in the include files are counted in samples, not seconds, so the time depends on the sampler interval. At the default sample interval of 20 seconds:
+Delays in the Include Files are counted in samples, not seconds, so the time depends on the Sampler interval. At the default sample interval of 20 seconds:
 
 | Delay | Samples | Time |
 | ----- | :-----: | ---- |
@@ -84,7 +84,7 @@ Delays in the include files are counted in samples, not seconds, so the time dep
 | Wait before `critical` | 30 | 10 minutes |
 | Total before `critical` | 45 | 15 minutes |
 
-A sampler with a 60 second interval takes three times as long. If a rule must act after a fixed time, whatever the interval, use a delay in seconds (`<delay>60</delay>`, with no `unit`) instead. The `maxDataAge` rule in the foundation include does this for its step to `critical`, because the samples themselves can be late when data is old. The comment in that rule says the behaviour is not confirmed, so test it before you rely on it.
+A Sampler with a 60 second interval takes three times as long. If a rule must act after a fixed time, whatever the interval, use a delay in seconds (`<delay>60</delay>`, with no `unit`) instead. The `maxDataAge` rule in the foundation include does this for its step to `critical`, because the samples themselves can be late when data is old. The comment in that rule says the behaviour is not confirmed, so test it before you rely on it.
 
 ### Example: Textual Condition
 
@@ -97,7 +97,7 @@ A sampler with a 60 second interval takes three times as long. If a rule must ac
 | any other text, for 15 samples | `warning` |
 | any other text, for 30 more samples | `critical` |
 
-The rule in the include file, reduced to the part that matters:
+The rule in the Include File, reduced to the part that matters:
 
 ```xml
 <rule name="databaseConnectionStatus">
@@ -237,23 +237,23 @@ Do not add a rate test when every unit of the count matters. `probesDown` has no
 
 ## Writing Your Own Escalating Rule
 
-Start from the example that is closest to what you need, in a site include file, and change only these parts:
+Start from the example that is closest to what you need, in a site Include File, and change only these parts:
 
 * the target path, which selects the cells that the rule applies to
 
 * the bad test: `<notEqual>` or `<like>` for text, `<gt>`, `<lt>` or `<gte>` for numbers
 
-* the delays, if the defaults of 15 and 30 samples do not suit the sampler interval
+* the delays, if the defaults of 15 and 30 samples do not suit the Sampler interval
 
 * the values that give `undefined`, and whether the first bad sample from `undefined` goes straight to `warning`
 
-Keep the structure the same, because the layers of the Cordial includes depend on rules that behave in the same way. Two limits apply in the Gateway Setup Editor:
+Keep the structure the same, because the layers of the Cordial includes depend on rules that behave in the same way. Two limits apply in the [Gateway Setup Editor](../overview/glossary.md#gateway-setup-editor):
 
 * Do not put a `<block>` that holds only one child inside a rule. The Setup Editor cannot show it in the `geneos` text view. Put the child directly in the branch. The top-level `<block>` of a rule is fine.
 
 * A `<delay>` has an effect only inside a `<transaction>` that also has an `<update>`.
 
-After a change, test the rule on a sampler that you can control, for example a Toolkit sampler that prints a value from a file, and change the value to check each step. Check that the severity returns to `ok` when the value is good, and that a short problem does not leave `ok`.
+After a change, test the rule on a Sampler that you can control, for example a Toolkit Sampler that prints a value from a file, and change the value to check each step. Check that the severity returns to `ok` when the value is good, and that a short problem does not leave `ok`.
 
 ## Document Control
 

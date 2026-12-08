@@ -54,11 +54,11 @@ This index lists every numbered best practice statement in the guides, grouped b
 
 ## Include Files
 
-1. Always use include files to partition gateway configurations into manageable, reusable, and synchronizable components across multiple gateways. ([BP-INC-1](./configuration/include-files.md#bp-inc-1))
+1. Always use Include Files to partition gateway configurations into manageable, reusable, and synchronizable components across multiple gateways. ([BP-INC-1](./configuration/include-files.md#bp-inc-1))
 
    _Roles: Monitoring Engineer, Geneos Administrator_
 
-2. Use a consistent priority scheme across all gateways, and use the same priority for the same include file across all gateways. This will make it easier to manage and maintain your configurations. ([BP-INC-2](./configuration/include-files.md#bp-inc-2))
+2. Use a consistent priority scheme across all gateways, and use the same priority for the same Include File across all gateways. This will make it easier to manage and maintain your configurations. ([BP-INC-2](./configuration/include-files.md#bp-inc-2))
 
    _Roles: Monitoring Engineer, Geneos Administrator_
 
@@ -100,7 +100,7 @@ This index lists every numbered best practice statement in the guides, grouped b
 
    _Roles: System Administrator, Geneos Administrator_
 
-2. Before installation, agree the access that the Netprobe service account needs for the samplers that will run on the host. Give the account that access and no more. ([BP-ENDP-2](./installation/installing-endpoints.md#bp-endp-2))
+2. Before installation, agree the access that the Netprobe service account needs for the Samplers that will run on the host. Give the account that access and no more. ([BP-ENDP-2](./installation/installing-endpoints.md#bp-endp-2))
 
    _Roles: System Administrator, Monitoring Engineer, Geneos Administrator_
 

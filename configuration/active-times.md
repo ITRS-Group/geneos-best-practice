@@ -10,7 +10,7 @@ Active Times allow you control your monitoring across the working day and over w
 
 ## When NOT To Use Active Times
 
-* File-content based samplers
+* File-content based [samplers](../overview/glossary.md#sampler)
 
     File-content based samplers (such as FKM, Statetracker, FIX Analyser 2 and Message Tracker) should not have Active Times applied at the Sampler level. Where possible Active Times should be applied to plugin-specific settings. When a Sampler is outside it's Active Time is is not turned-off but instead it is suspended - effectively each sampler is skipped - so none of the work of advancing the read position in a file is done. When the sampler is reactivated the file is read from the previous location, and will almost certainly result in activity being processed that shouldn't be.
 

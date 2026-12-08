@@ -3,13 +3,13 @@
 >[!NOTE]
 >**Audience:** Monitoring Engineers, and Geneos Administrators who define the attribute taxonomy. See [Roles and Responsibilities](../overview/roles-and-responsibilities.md).
 
-Attributes are fixed name/value pairs (see the [Glossary](../overview/glossary.md) for the Geneos terms used in this guide) that are used with, and only apply to, Managed Entities ("entities") to label, group and filter those entities quickly and efficiently. Setting and using attributes should _always_ be preferred over using wildcard matching of entity names. Ensuring their consistent use across your organization's monitored estate is crucial to making the best use of Geneos.
+Attributes are fixed name/value pairs (see the [Glossary](../overview/glossary.md) for the Geneos terms used in this guide) that are used with, and only apply to, [Managed Entities](../overview/glossary.md#managed-entity) ("entities") to label, group and filter those entities quickly and efficiently. Setting and using attributes should _always_ be preferred over using wildcard matching of entity names. Ensuring their consistent use across your organization's monitored estate is crucial to making the best use of Geneos.
 
 <a id="bp-attr-1"></a>
 >[!TIP]
 >BP-ATTR-1: Always use attributes to label, group, and filter Managed Entities instead of relying on wildcard matching of entity names.
 
-Attributes can be set on Managed Entity Groups and on individual Managed Entities. They can also be set on Dynamic Mapping Groups and Dynamic Mappings, which are used to create Dynamic Entities. Attributes are inherited from the Managed Entity Group to the Managed Entity and from the Dynamic Mapping Groups to Dynamic Mappings and then to each Dynamic Entity created.
+Attributes can be set on [Managed Entity Groups](../overview/glossary.md#managed-entity-group) and on individual Managed Entities. They can also be set on Dynamic Mapping Groups and Dynamic Mappings, which are used to create [Dynamic Entities](../overview/glossary.md#dynamic-entity). Attributes are inherited from the Managed Entity Group to the Managed Entity and from the Dynamic Mapping Groups to Dynamic Mappings and then to each Dynamic Entity created.
 
 <a id="bp-attr-2"></a>
 >[!TIP]
@@ -27,7 +27,7 @@ Both attribute names and values are case-sensitive and you need to keep this in 
 
 ### Names
 
-Attributes are also exported outside of Geneos (see [Uses](#uses-of-entity-attributes) below). Every attribute is passed to scripts run by Actions and Effects as an environment variable of the form `NAME=VALUE`, and is sent to ITRS Analytics as an `ENTITY_ATTRIBUTE` metric, even if a wider character set is allowed by the Gateway Setup Editor. A name must therefore be usable as an environment variable name, which is why dashes and spaces are not allowed. Names should be:
+Attributes are also exported outside of Geneos (see [Uses](#uses-of-entity-attributes) below). Every attribute is passed to scripts run by Actions and Effects as an environment variable of the form `NAME=VALUE`, and is sent to ITRS Analytics as an `ENTITY_ATTRIBUTE` metric, even if a wider character set is allowed by the [Gateway Setup Editor](../overview/glossary.md#gateway-setup-editor). A name must therefore be usable as an environment variable name, which is why dashes and spaces are not allowed. Names should be:
 
 * all **CAPITALS**
 
@@ -60,7 +60,7 @@ The exception is the name of a Geneos product, component or feature, which shoul
 
 The values of each attribute can be more general than the names but must be consistent across your estate. Avoid mixing case like `London` and `LONDON`, mixing abbreviations and full names like `PROD` and `Production`, or using different word separators, e.g. `Data Center 1` and `Data-Center-1`. The values should have a clear meaning and this must be enforced through a policy of consistent definition and use, backed by the [Attribute Validation](#enforcing-the-policy-with-attribute-validation) check described below.
 
-Values that name a group of like things and so appear as nodes in the Active Console State Tree when used in a View Path, which in practice means `COMPONENT` and `SUBCOMPONENT`, should be plural, e.g. `Gateways`, `Netprobes`, `Web Servers`. Attributes that identify one specific item, e.g. `GATEWAY` or `NETPROBE`, are singular and hold that item's name.
+Values that name a group of like things and so appear as nodes in the [Active Console](../overview/glossary.md#active-console) State Tree when used in a [View Path](../overview/glossary.md#view-path), which in practice means `COMPONENT` and `SUBCOMPONENT`, should be plural, e.g. `Gateways`, `Netprobes`, `Web Servers`. Attributes that identify one specific item, e.g. `GATEWAY` or `NETPROBE`, are singular and hold that item's name.
 
 Boolean-style values (for example `INCIDENT` and `MAINTENANCE`) should use one agreed pair, such as `True` and `False`, and nothing else.
 
@@ -140,7 +140,7 @@ The rule is therefore: `APPLICATION` is required whenever `CATEGORY` is anything
 
 ## Enforcing the policy with Attribute Validation
 
-A taxonomy is only useful if it is applied, and the easiest way to apply it is to check it. The Layer 0 Foundation include (`itrs.layer0.foundation.xml`, see the [Foundation include documentation](https://github.com/ITRS-Group/cordial/blob/main/pkg/includes/_docs/itrs.layer0.foundation.md#attribute-validation)) includes an _Attribute Validation_ sampler in the _Gateway Validation Tools_ group. It reads the attributes of every Managed Entity on the Gateway and produces one row per entity with these columns:
+A taxonomy is only useful if it is applied, and the easiest way to apply it is to check it. The Layer 0 Foundation include (`itrs.layer0.foundation.xml`, see the [Foundation include documentation](https://github.com/ITRS-Group/cordial/blob/main/pkg/includes/_docs/itrs.layer0.foundation.md#attribute-validation)) includes an _Attribute Validation_ [sampler](../overview/glossary.md#sampler) in the _Gateway Validation Tools_ group. It reads the attributes of every Managed Entity on the Gateway and produces one row per entity with these columns:
 
 | Column    | Meaning                                                          |
 | --------- | ---------------------------------------------------------------- |
@@ -148,13 +148,13 @@ A taxonomy is only useful if it is applied, and the easiest way to apply it is t
 | `status`  | `OK` if all required attributes are present, otherwise `Missing` |
 | `missing` | The names of the missing attributes, comma separated             |
 
-An entity that is missing an attribute also ends up in the wrong place in the State Tree, as described above, so the check protects the View Path as well as your policy. The sampler only checks that each required attribute exists. It does not check values, so value consistency still depends on your naming policy.
+An entity that is missing an attribute also ends up in the wrong place in the State Tree, as described above, so the check protects the View Path as well as your policy. The Sampler only checks that each required attribute exists. It does not check values, so value consistency still depends on your naming policy.
 
-The list of required attributes comes from a variable called `requiredAttributes` in the global Operating Environment. It is an _external config file_ variable and is empty by default, which means every entity shows `OK` until you set it.
+The list of required attributes comes from a variable called `requiredAttributes` in the global [Operating Environment](../overview/glossary.md#operating-environment). It is an _external config file_ variable and is empty by default, which means every entity shows `OK` until you set it.
 
 ### Example: a minimal working set
 
-Suppose your policy says that every entity must carry the three primary attributes. In your own site include file (or the main setup file), override the `requiredAttributes` variable so that its content is one attribute name per line:
+Suppose your policy says that every entity must carry the three primary attributes. In your own site [include file](../overview/glossary.md#include-file) (or the main setup file), override the `requiredAttributes` variable so that its content is one attribute name per line:
 
 ```text
 ENVIRONMENT
@@ -171,7 +171,7 @@ An entity that has not been given a `LOCATION` will then appear as:
 | `web01` | `OK`      |          |
 | `db01`  | `Missing` | LOCATION |
 
-Define the variable once, in the include file that is shared by every Gateway, so that all of them check the same policy. See [Include Files](../configuration/include-files.md) and [Variables and Environments](../configuration/variables-and-environments.md) for where to put it and how priorities decide which definition wins.
+Define the variable once, in the Include File that is shared by every Gateway, so that all of them check the same policy. See [Include Files](../configuration/include-files.md) and [Variables and Environments](../configuration/variables-and-environments.md) for where to put it and how priorities decide which definition wins.
 
 ### Rolling it out
 
@@ -201,9 +201,9 @@ Attributes have a number of uses:
 
 ### State Tree Hierarchy in Active Console via the View Path setting
 
-The View Path in the Active Console allows the user to build their own hierarchy of entities in the State Tree window. Attribute names are used to identify the levels and their order, while the values are the names of the nodes that appear in the State Tree. Without a View Path the State Tree does not show the Managed Entity Groups or any other hierarchy; it is a flat, ordered list of Managed Entities. The attributes are what create the hierarchy, and the group structure in the Gateway configuration is never visible to operators. Because the Active Console can connect to and aggregate the data from multiple gateways at once, the use of the view path becomes the principal way to merge the entities from all of the connected gateways in a meaningful way.
+The View Path in the Active Console allows the user to build their own hierarchy of entities in the State Tree window. Attribute names are used to identify the levels and their order, while the values are the names of the nodes that appear in the State Tree. Without a View Path the State Tree does not show the Managed Entity Groups or any other hierarchy; it is a flat, ordered list of Managed Entities. The attributes are what create the hierarchy, and the group structure in the Gateway configuration is never visible to operators. Because the Active Console can connect to and aggregate the data from multiple gateways at once, the use of the View Path becomes the principal way to merge the entities from all of the connected gateways in a meaningful way.
 
-Each entity is placed by working through the View Path in order and matching each level to the entity's attribute of that name. The [official documentation](https://docs.itrsgroup.com/docs/geneos/current/visualization/active-console/view-customization/state-tree-dockable/index.html) describes an entity that has no value for a View Path attribute as being inserted at the same level in the State Tree as the unique values for that attribute. In practice, where a View Path level has no matching attribute on an entity, the entity is not placed under that level, and:
+Each entity is placed by working through the View Path in order and matching each level to the entity's attribute of that name. The official documentation (linked from the [State Tree](../overview/glossary.md#state-tree) glossary entry) describes an entity that has no value for a View Path attribute as being inserted at the same level in the State Tree as the unique values for that attribute. In practice, where a View Path level has no matching attribute on an entity, the entity is not placed under that level, and:
 
 * entities that match none of the levels are shown after the folders built from the entities that do match, in alphabetical order
 
@@ -234,7 +234,7 @@ When the gateway runs either an action from a rule, or an effect as the result o
 
 ### Sent to ITRS Analytics
 
-When the Gateway sends data to ITRS Analytics ("IAX"), the attributes set on Managed Entities are sent as `ENTITY_ATTRIBUTE` metrics on the matching ITRS Analytics entity (see [Connect Geneos to ITRS Analytics](https://docs.itrsgroup.com/docs/geneos/current/processing/data-access-and-publishing/connect-geneos-to-itrs-analytics/index.html)), so they can be used there to group and filter the data. Consistent attribute names and values matter just as much in ITRS Analytics as in the Active Console.
+When the Gateway sends data to ITRS Analytics ("IAX"), the attributes set on Managed Entities are sent as `ENTITY_ATTRIBUTE` metrics on the matching ITRS Analytics entity (see [ITRS Analytics](../overview/glossary.md#itrs-analytics)), so they can be used there to group and filter the data. Consistent attribute names and values matter just as much in ITRS Analytics as in the Active Console.
 
 ## Sources
 
@@ -300,7 +300,7 @@ In this example `lon-web01-trading` ends up with `ENVIRONMENT=Production`, `LOCA
 
 Where the same host is monitored for more than one purpose, use a separate Managed Entity for each purpose (infrastructure, and each application) so that each carries its own attributes, rather than giving one entity a mixture.
 
-This also works well with include files. Because groups with the same name at the same position are merged (see [Include Files](../configuration/include-files.md)), each application's include file can repeat the path from the top (`Production` > `London` > `Application` > `Trading`) and add only its own groups and entities, and the Gateway merges them into the single hierarchy above. That only works if the group names are exact, which is another reason to name groups after the attribute value and nothing else.
+This also works well with Include Files. Because groups with the same name at the same position are merged (see [Include Files](../configuration/include-files.md)), each application's Include File can repeat the path from the top (`Production` > `London` > `Application` > `Trading`) and add only its own groups and entities, and the Gateway merges them into the single hierarchy above. That only works if the group names are exact, which is another reason to name groups after the attribute value and nothing else.
 
 The same approach applies to Dynamic Mapping Groups for Dynamic Entities, setting the same attributes as Local Attributes at the corresponding levels.
 
@@ -310,7 +310,7 @@ The same approach applies to Dynamic Mapping Groups for Dynamic Entities, settin
 
 ### Self-Announcing Netprobe configuration
 
-A Self-Announcing Netprobe ("SAN") can declare its own entities and set attributes on them, so the SAN configuration must follow the same naming and value policy as the Gateway configuration. The attributes are set on each entity defined in the SAN's configuration, and a SAN can also be told which Types to apply.
+A Self-Announcing [Netprobe](../overview/glossary.md#netprobe) ("SAN") can declare its own entities and set attributes on them, so the SAN configuration must follow the same naming and value policy as the Gateway configuration. The attributes are set on each entity defined in the SAN's configuration, and a SAN can also be told which Types to apply.
 
 The `geneos` command's `deploy` and profile support builds SAN configurations for you, and supports repeating `--attribute NAME=VALUE` to add your policy attributes, such as `ENVIRONMENT` and `LOCATION`, to every entity it creates. See the profile documentation in the [cordial repository](https://github.com/ITRS-Group/cordial/blob/main/tools/geneos/internal/component/profile/profile.md).
 

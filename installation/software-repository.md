@@ -25,7 +25,7 @@ Use the one you can maintain. A single, well-known location is better than sever
 
 * The `geneos` program, from the cordial release page, for each version you have approved. See [Getting Started](../overview/getting-started.md).
 
-* Each Geneos component archive that you install, for each version you have approved: Gateway, Netprobe, Licence Daemon, Web Server and the others you use. Keep both the version in use and the previous version, so that you can roll back.
+* Each Geneos component archive that you install, for each version you have approved: Gateway, [Netprobe](../overview/glossary.md#netprobe), [Licence Daemon](../overview/glossary.md#licence-daemon), Web Server and the others you use. Keep both the version in use and the previous version, so that you can roll back.
 
 * A checksum for every archive, and a note of where and when it was downloaded.
 

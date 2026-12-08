@@ -3,10 +3,10 @@
 >[!NOTE]
 >**Audience:** System Administrators, and Geneos Administrators who configure what the agents report. See [Roles and Responsibilities](../overview/roles-and-responsibilities.md).
 
-Endpoint agents are the components that you install on the systems that you want to monitor. They include Netprobes and Collection Agents. They run on Linux, on Windows and on other platforms. This guide describes the Netprobe, because almost every endpoint needs one.
+Endpoint agents are the components that you install on the systems that you want to monitor. They include [Netprobes](../overview/glossary.md#netprobe) and Collection Agents. They run on Linux, on Windows and on other platforms. This guide describes the Netprobe, because almost every endpoint needs one.
 
 >[!NOTE]
->**The city comparison.** The way that you introduce an endpoint to the Gateway is important. If you configure a server in advance, by name, the Gateway knows about it. If its Netprobe stops reporting, the Gateway shows this and you can raise an alert. A Self-Announcing Netprobe appears when it first connects. The Gateway has no record of it before that time, so the Gateway cannot tell you that one is missing. Configure servers in advance if they must always be monitored. Use Self-Announcing Netprobes where machines are numerous, are temporary, or are managed by other teams.
+>**The city comparison.** The way that you introduce an endpoint to the Gateway is important. If you configure a server in advance, by name, the Gateway knows about it. If its Netprobe stops reporting, the Gateway shows this and you can raise an alert. A [Self-Announcing Netprobe](../overview/glossary.md#self-announcing-netprobe) appears when it first connects. The Gateway has no record of it before that time, so the Gateway cannot tell you that one is missing. Configure servers in advance if they must always be monitored. Use Self-Announcing Netprobes where machines are numerous, are temporary, or are managed by other teams.
 
 ## Choosing How to Install
 
@@ -52,7 +52,7 @@ The Netprobe can read and run only the files and programs that its service accou
 
 * Read access to each log file that the Netprobe monitors. On Linux, only root can read some system logs by default. Give the service account access in a way that continues after log rotation. For example, apply an ACL in the rotation configuration.
 
-* Execute access to the scripts that Toolkit samplers run, and to the application commands that these scripts call.
+* Execute access to the scripts that Toolkit [samplers](../overview/glossary.md#sampler) run, and to the application commands that these scripts call.
 
 * Access to Java processes, if you use `jstat`. The `jstat` tool reports only on Java processes that the same user owns. If the applications run under another account, decide how `jstat` runs against them.
 
@@ -62,7 +62,7 @@ The Netprobe can read and run only the files and programs that its service accou
 
 <a id="bp-endp-2"></a>
 >[!TIP]
->BP-ENDP-2: Before installation, agree the access that the Netprobe service account needs for the samplers that will run on the host. Give the account that access and no more.
+>BP-ENDP-2: Before installation, agree the access that the Netprobe service account needs for the Samplers that will run on the host. Give the account that access and no more.
 
 ## Using `geneos` on Linux
 
@@ -107,7 +107,7 @@ Each command applies to every instance in the environment, unless you give a com
 
 `geneos` does not start instances when the server starts. It also does not restart an instance that stops after a failure. Choose how your environment does these tasks.
 
-**Production: a `systemd` unit file that runs `geneos`.** Create one unit file for the whole environment. It starts the instances when the server starts, and stops them in order when the server shuts down. The same unit file works for any environment that `geneos` manages, including the Gateways, Licence Daemon and Web Dashboard on a dedicated core server. The System Administrator must install it once. Replace `geneos` in `User` and `Group` with the role account that owns the environment, and check the path to the `geneos` program:
+**Production: a `systemd` unit file that runs `geneos`.** Create one unit file for the whole environment. It starts the instances when the server starts, and stops them in order when the server shuts down. The same unit file works for any environment that `geneos` manages, including the Gateways, [Licence Daemon](../overview/glossary.md#licence-daemon) and Web Dashboard on a dedicated core server. The System Administrator must install it once. Replace `geneos` in `User` and `Group` with the role account that owns the environment, and check the path to the `geneos` program:
 
 ```ini
 [Unit]
@@ -252,7 +252,7 @@ Each setting does this:
 | `Restart=on-failure`, `RestartSec=10` | Restarts the Netprobe 10 seconds after an unexpected exit. It does not restart the Netprobe after `systemctl stop`. |
 | `TimeoutStartSec=60` | Allows for the 30-second start delay. |
 | `TimeoutStopSec=30`, `KillMode=mixed` | On a stop, sends the `SIGTERM` signal to the Netprobe. Then `systemd` stops any process that remains in the service, for example a Toolkit script. A stop never takes more than 30 seconds. |
-| `LimitNOFILE=65535` | Increases the open-file limit. A Netprobe with many samplers needs more open files than the default limit permits. |
+| `LimitNOFILE=65535` | Increases the open-file limit. A Netprobe with many Samplers needs more open files than the default limit permits. |
 
 With `Type=simple`, `systemd` reports the service as started when the process starts. It does not wait for the port. Always check that the port is open and that the Netprobe writes to its log file.
 
@@ -403,11 +403,11 @@ Before you release the endpoint for use, make sure that these statements are cor
 
 * The service is running and listening on the correct port. The service starts when the server starts.
 
-* Both Gateways can connect. To check, run `openssl s_client -connect HOST:PORT` from each Gateway host. The Active Console shows the Netprobe as connected, and the samplers return data.
+* Both Gateways can connect. To check, run `openssl s_client -connect HOST:PORT` from each Gateway host. The [Active Console](../overview/glossary.md#active-console) shows the Netprobe as connected, and the Samplers return data.
 
 * Automatic restart operates correctly. Force the Netprobe process to stop, and make sure that the service starts it again without help.
 
-* No sampler reports a permission error.
+* No Sampler reports a permission error.
 
 * The Netprobe writes to its log file. The name of the log file includes the port number. The log retention method operates correctly.
 

@@ -31,7 +31,7 @@ A named schedule that switches Gateway features, such as [rules](#rule), [action
 
 ## Annotation
 
-A name/value pair defined in the Gateway setup and targeted, using [XPaths](#xpath), at particular data items. The values are available to [Actions](#action) and [Effects](#effect) (and so to scripts and email templates) wherever a standard parameter can be used, but are not used for grouping or filtering. Use an annotation, not an [attribute](#attribute), for values that only need to be passed to Actions and Effects.
+A name/value pair defined in the Gateway setup and targeted, using [XPaths](#xpath), at particular data items. The values are available to [Actions](#action) and [Effects](#effect) (and so to scripts and email templates) wherever a standard parameter can be used, but are not used for grouping or filtering. Use an Annotation, not an [attribute](#attribute), for values that only need to be passed to Actions and Effects.
 
 * Official documentation: the _Annotations_ section of [Gateway Rules, Actions, and Alerts](https://docs.itrsgroup.com/docs/geneos/current/processing/monitoring-and-alerts/geneos_rulesactionsalerts_tr/index.html)
 

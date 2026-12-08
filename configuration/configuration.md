@@ -15,13 +15,13 @@
 
 ### Attributes
 
-See [Attributes](../planning/entity-attributes.md), in particular [Aligning the group hierarchy with the View Path](../planning/entity-attributes.md#aligning-the-group-hierarchy-with-the-view-path) for how to structure Managed Entity Groups and [Enforcing the policy with Attribute Validation](../planning/entity-attributes.md#enforcing-the-policy-with-attribute-validation) for how to check them.
+See [Attributes](../planning/entity-attributes.md), in particular [Aligning the group hierarchy with the View Path](../planning/entity-attributes.md#aligning-the-group-hierarchy-with-the-view-path) for how to structure [Managed Entity Groups](../overview/glossary.md#managed-entity-group) and [Enforcing the policy with Attribute Validation](../planning/entity-attributes.md#enforcing-the-policy-with-attribute-validation) for how to check them.
 
 ## Include Files
 
-Include files allow you to divide your configuration into reusable parts. 
+[Include files](../overview/glossary.md#include-file) allow you to divide your configuration into reusable parts. 
 
-Classes of include file:
+Classes of Include File:
 
 * Remote, read-only
 * Local, shared

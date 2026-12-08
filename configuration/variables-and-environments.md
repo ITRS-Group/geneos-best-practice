@@ -5,7 +5,7 @@
 
 Variables can be use in many set-up fields as an interpolated part of a larger string or, for other fields, as an alternative to a static value.
 
-If you are creating new sampler configurations then don't expose every setting as a variable, but be mindful of how you can re-use your work again later on. Select common settings that may need alternative values, such as the Sample Interval, file paths and Active Times.
+If you are creating new [sampler](../overview/glossary.md#sampler) configurations then don't expose every setting as a variable, but be mindful of how you can re-use your work again later on. Select common settings that may need alternative values, such as the Sample Interval, file paths and [Active Times](../overview/glossary.md#active-time).
 
 Thresholds for generic rules
 
@@ -15,7 +15,7 @@ Variables should almost always be used for encrypted passwords. The environments
 
 Environments are collections of variables.
 
-Environments can be attached to Types or to a Managed Entity (but not a group) or an instance of a Type on a Managed Entity or Group.
+Environments can be attached to Types or to a [Managed Entity](../overview/glossary.md#managed-entity) (but not a group) or an instance of a Type on a Managed Entity or Group.
 
 ## Using Defaults
 

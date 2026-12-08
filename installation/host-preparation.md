@@ -13,7 +13,7 @@ This account should be available across all systems that Geneos will monitor wit
 
 We will use the account name `geneos` throughout this guide in directory listings etc.
 
-If you are deploying Netprobes on Windows systems then you should review the requirements for access before implementing any new account for the Windows Service which normally runs as `Local System`.
+If you are deploying [Netprobes](../overview/glossary.md#netprobe) on Windows systems then you should review the requirements for access before implementing any new account for the Windows Service which normally runs as `Local System`.
 
 ```bash
 sudo useradd -m geneos
@@ -55,9 +55,9 @@ Geneos components communicate using TCP/IP (IPv4 only). By default all component
 | &nbsp;           | 8443     | Default secure port (?) |
 | Active Console   | 7040     | Default diagnostic port |
 
-[^1]: Self-Announcing Netprobes require a port number to be configured for identity purposes in the Gateway, but can be set to not open a listening port.
+[^1]: [Self-Announcing Netprobes](../overview/glossary.md#self-announcing-netprobe) require a port number to be configured for identity purposes in the Gateway, but can be set to not open a listening port.
 
 These ports, or whichever you choose to use, should be opened for access through any server or network firewall to the systems that will host each component type.
 
 >{!NOTE]
->If you plan to use Database Logging then you must also ensure that both your Gateways and all user's Active Consoles have direct access to the database server. Database queries from the Active Console are made directly and not via the Gateway.
+>If you plan to use Database Logging then you must also ensure that both your Gateways and all user's Active Consoles have direct access to the database server. Database queries from the [Active Console](../overview/glossary.md#active-console) are made directly and not via the Gateway.

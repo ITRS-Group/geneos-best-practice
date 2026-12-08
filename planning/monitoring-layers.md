@@ -28,7 +28,7 @@ flowchart BT
 
   The Infrastructure Layer provides the core monitoring for the underlying infrastructure, including servers, network devices, and storage systems. It ensures that the foundational components of your IT environment are functioning correctly.
 
-  Include files available:
+  [Include files](../overview/glossary.md#include-file) available:
 
   * `itrs.layer1.server-health.xml` - CPU, disk, hardware and network interfaces on servers.
 
@@ -36,7 +36,7 @@ flowchart BT
 
   The Application Baseline Layer covers monitoring shared across technology types, rather than monitoring specific to one application. These include application logs and processes, as well as database services.
 
-  Include file available:
+  Include File available:
 
   * `itrs.layer2.programs-and-logs.xml`
 

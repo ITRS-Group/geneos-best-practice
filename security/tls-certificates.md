@@ -10,7 +10,7 @@ Geneos components use TLS to encrypt the traffic between them, and to prove who 
 
 ## How Geneos Uses Certificates
 
-A TLS connection has a server and a client. The server shows its certificate. The client checks the certificate against the certificate authorities (CAs) that it trusts. For example, a Gateway is the client when it connects to a Netprobe, and the Netprobe is the server.
+A TLS connection has a server and a client. The server shows its certificate. The client checks the certificate against the certificate authorities (CAs) that it trusts. For example, a Gateway is the client when it connects to a [Netprobe](../overview/glossary.md#netprobe), and the Netprobe is the server.
 
 The `geneos` command can run a private certificate authority for your Geneos environment. It creates these items:
 
@@ -208,7 +208,7 @@ geneos tls info --connect gateway1.example.com:7038 --connect gateway2.example.c
 
 The `Status` column shows whether each certificate chains to a trusted root and has not expired. The command does not check the host name. The command uses the system roots and the `ca-bundle.pem` file of the environment. Use `--roots` to add other root certificates for the check.
 
-To monitor expiry in Geneos, run the command from a Toolkit sampler with the `toolkit` output format. The headlines show the number of certificates, how many are verified, how many have expired, and how many expire within 30 days:
+To monitor expiry in Geneos, run the command from a Toolkit [sampler](../overview/glossary.md#sampler) with the `toolkit` output format. The headlines show the number of certificates, how many are verified, how many have expired, and how many expire within 30 days:
 
 ```text
 /usr/local/bin/geneos tls info --format toolkit --connect-file ./endpoints.txt --long --leaf-only

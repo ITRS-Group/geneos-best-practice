@@ -1,29 +1,29 @@
 # Geneos Best Practices - Gateway Configuration - Include Files
 
 >[!NOTE]
->**Audience:** Monitoring Engineers, who own the content of include files, and Geneos Administrators, who distribute them to Gateways. See [Roles and Responsibilities](../overview/roles-and-responsibilities.md).
+>**Audience:** Monitoring Engineers, who own the content of Include Files, and Geneos Administrators, who distribute them to Gateways. See [Roles and Responsibilities](../overview/roles-and-responsibilities.md).
 
-Gateway include files should be used in all but the most trivial Geneos set-ups.
+Gateway Include Files should be used in all but the most trivial Geneos set-ups.
 
-Include files allow the partitioning of gateway configurations into a prioritised and mergeable form which can then be shared and synchronised across multiple gateways. This not only saves time in the long run, it also ensures the configurations are consistent and easier to maintain.
+Include Files allow the partitioning of gateway configurations into a prioritised and mergeable form which can then be shared and synchronised across multiple gateways. This not only saves time in the long run, it also ensures the configurations are consistent and easier to maintain.
 
 <a id="bp-inc-1"></a>
 >[!TIP]
->BP-INC-1: Always use include files to partition gateway configurations into manageable, reusable, and synchronizable components across multiple gateways.
+>BP-INC-1: Always use Include Files to partition gateway configurations into manageable, reusable, and synchronizable components across multiple gateways.
 
 >[!NOTE]
->**The city comparison.** Building regulations are a useful comparison. Every building follows the same shared rules, so each architect does not have to work them out again, and local variations are recorded alongside them. Include files do the same job for Gateway configuration.
+>**The city comparison.** Building regulations are a useful comparison. Every building follows the same shared rules, so each architect does not have to work them out again, and local variations are recorded alongside them. Include Files do the same job for Gateway configuration.
 
 
-In this document we will describe best practices for Geneos include files, including how to use them, how to structure them, and how to share them across multiple gateways.
+In this document we will describe best practices for Geneos Include Files, including how to use them, how to structure them, and how to share them across multiple gateways.
 
 ## How Include Files Work
 
-While we don't intend to duplicate the Geneos documentation, it is worth briefly establishing how some of the key features of include files work, especially around the process of merging configurations.
+While we don't intend to duplicate the Geneos documentation, it is worth briefly establishing how some of the key features of Include Files work, especially around the process of merging configurations.
 
 ### Priorities
 
-To reemphasise the documentation, every include file must, and the main setup file, have a unique priority value. The numeric priority is lower-number, higher-priority and the lowest value is 1. The main setup file has the default priority of 1, but this can be changed, and each include you add must have it's own value. The priority value can, in theory, be different for different gateways but this is not common and we would advise against this. In some circumstances the priority could be encoded in the file name, but the value still must be set in the configuration.
+To reemphasise the documentation, every Include File must, and the main setup file, have a unique priority value. The numeric priority is lower-number, higher-priority and the lowest value is 1. The main setup file has the default priority of 1, but this can be changed, and each include you add must have it's own value. The priority value can, in theory, be different for different gateways but this is not common and we would advise against this. In some circumstances the priority could be encoded in the file name, but the value still must be set in the configuration.
 
 ```
 Main `gateway.setup.xml`, priority 1 (highest)
@@ -33,15 +33,15 @@ Main `gateway.setup.xml`, priority 1 (highest)
 
 <a id="bp-inc-2"></a>
 >[!TIP]
->BP-INC-2: Use a consistent priority scheme across all gateways, and use the same priority for the same include file across all gateways. This will make it easier to manage and maintain your configurations.
+>BP-INC-2: Use a consistent priority scheme across all gateways, and use the same priority for the same Include File across all gateways. This will make it easier to manage and maintain your configurations.
 
 ### Merging and then Validating
 
-The gateway first merges the main setup file and all the enabled include files based on priority and then loads, validates and applies the resulting configuration. Understanding the order of this process is important because if some configuration items have the same name, e.g. samplers, but have been created in different files and in a different folder hierarchy they will generate errors about conflicting names during validation. This is because the merge process does not check the validity of items, it simply merges the files based on priority.
+The gateway first merges the main setup file and all the enabled Include Files based on priority and then loads, validates and applies the resulting configuration. Understanding the order of this process is important because if some configuration items have the same name, e.g. [samplers](../overview/glossary.md#sampler), but have been created in different files and in a different folder hierarchy they will generate errors about conflicting names during validation. This is because the merge process does not check the validity of items, it simply merges the files based on priority.
 
 ### Merging at the Configuration Item Level
 
-The merging process also works at the level of configuration item folders. For example, if a _Managed Entity Group_ is defined in two include files (or one include and the main setup file) the resulting configuration will be the sum of the two settings with conflicting parts resolved based on priority - so, for example, if one definition included attributes `A` and `B` and the other had `B` and `C`, the resulting group will have attributes `A`, `B` and `C`. Where both define attribute `B` with different values, the value from the include file with the higher priority will be used. For example:
+The merging process also works at the level of configuration item folders. For example, if a _Managed Entity Group_ is defined in two Include Files (or one include and the main setup file) the resulting configuration will be the sum of the two settings with conflicting parts resolved based on priority - so, for example, if one definition included attributes `A` and `B` and the other had `B` and `C`, the resulting group will have attributes `A`, `B` and `C`. Where both define attribute `B` with different values, the value from the Include File with the higher priority will be used. For example:
 
 ```
 Main `gateway.setup.xml`, priority 1 (highest)
@@ -52,17 +52,17 @@ Include file `include.xml`, priority 2
 - 📁 Example Group: Attributes: B=3, D=4
 ```
 
-After merging, the resulting `Entity` will have attributes `A=1, B=2, C=3, D=4` - `B` retains the value from the higher priority main setup file, while `D` is added from the lower priority include file. `C` comes from the entity itself.
+After merging, the resulting `Entity` will have attributes `A=1, B=2, C=3, D=4` - `B` retains the value from the higher priority main setup file, while `D` is added from the lower priority Include File. `C` comes from the entity itself.
 
-This is also how a Managed Entity Group hierarchy that mirrors your attributes can be built from many include files. Each file repeats the group path from the top, using group names that exactly match the attribute values, and adds only its own groups and entities. See [Aligning the group hierarchy with the View Path](../planning/entity-attributes.md#aligning-the-group-hierarchy-with-the-view-path).
+This is also how a [Managed Entity Group](../overview/glossary.md#managed-entity-group) hierarchy that mirrors your attributes can be built from many Include Files. Each file repeats the group path from the top, using group names that exactly match the attribute values, and adds only its own groups and entities. See [Aligning the group hierarchy with the View Path](../planning/entity-attributes.md#aligning-the-group-hierarchy-with-the-view-path).
 
-This does not apply to non-group/non-folder configuration items, such as samplers, which are not merged but instead the higher priority definition is used and the lower priority definition is ignored.
+This does not apply to non-group/non-folder configuration items, such as Samplers, which are not merged but instead the higher priority definition is used and the lower priority definition is ignored.
 
-This feature is very useful for creating a read-only base configuration in one include file and then allowing overriding of specific settings in another (higher priority) file, but it can also lead to unexpected results if the merging process is not well understood. We will use this later in this guide.
+This feature is very useful for creating a read-only base configuration in one Include File and then allowing overriding of specific settings in another (higher priority) file, but it can also lead to unexpected results if the merging process is not well understood. We will use this later in this guide.
 
 ### Merging is not inheritance
 
-The process of merging include files, and the content of configuration groups above, is unrelated to the process of inheritance in the configuration. Merging happens first and then specific configuration items located in a hierarchy of groups will inherit settings from their parent groups. This is a separate process and should not be confused with merging.
+The process of merging Include Files, and the content of configuration groups above, is unrelated to the process of inheritance in the configuration. Merging happens first and then specific configuration items located in a hierarchy of groups will inherit settings from their parent groups. This is a separate process and should not be confused with merging.
 
 ---
 
@@ -70,7 +70,7 @@ The process of merging include files, and the content of configuration groups ab
 
 ## Categories of Include Files
 
-There are five kinds of include files:
+There are five kinds of Include Files:
 
 1. Functional - Redistributable common functionality, read-only, versioned and upgradeable
 2. Shared configuration - Common settings for your organization spanning multiple gateways, editable but should be versioned
@@ -82,7 +82,7 @@ The main gateway setup file, which loads the includes, doesn't fall directly int
 
 ### Functional
 
-A functional include file is designed to encapsulate specific monitoring functionality and can be shared across multiple Gateways. These include files are typically read-only and upgradeable, allowing for consistent monitoring across your environment.
+A functional Include File is designed to encapsulate specific monitoring functionality and can be shared across multiple Gateways. These Include Files are typically read-only and upgradeable, allowing for consistent monitoring across your environment.
 
 * Read-only
 * Upgradeable
@@ -93,7 +93,7 @@ A functional include file is designed to encapsulate specific monitoring functio
 
 ### Shared configuration
 
-Shared configuration include files are intended to provide common settings and configurations that can be used across multiple Gateways. These files are editable and reloadable, allowing for easy updates and changes.
+Shared configuration Include Files are intended to provide common settings and configurations that can be used across multiple Gateways. These files are editable and reloadable, allowing for easy updates and changes.
 
 * Editable
 * Shared, reloadable
@@ -102,7 +102,7 @@ Shared configuration include files are intended to provide common settings and c
 
 ### Local configuration
 
-Local configuration include files are specific to a single Gateway and are used to provide custom settings and configurations that are unique to that Gateway. These files are editable and can be reloaded as needed.
+Local configuration Include Files are specific to a single Gateway and are used to provide custom settings and configurations that are unique to that Gateway. These files are editable and can be reloaded as needed.
 
 * Editable
 * Separate file(s) for auth access and partitioning functionality
@@ -110,7 +110,7 @@ Local configuration include files are specific to a single Gateway and are used 
 
 ### Templates
 
-Template include files are intended to provide examples and starting points for creating new monitoring functionality. These files are typically read-only and can be copied and modified to create new include files.
+Template Include Files are intended to provide examples and starting points for creating new monitoring functionality. These files are typically read-only and can be copied and modified to create new Include Files.
 
 * Examples
 * To be copied before editing
@@ -119,7 +119,7 @@ Template include files are intended to provide examples and starting points for 
 
 ### Metadata
 
-Metadata include files provide information about the configuration and structure of your Geneos environment. These files are typically read-only and can be used to document your configuration and provide context for other users.
+Metadata Include Files provide information about the configuration and structure of your Geneos environment. These files are typically read-only and can be used to document your configuration and provide context for other users.
 
 * Read-only
 * Generated, reloadable
@@ -144,13 +144,13 @@ Authentication/Access:
 
 Auth settings should protect read-only files from all but Administrators or specific local user types.
 
-Reloading: On but with Active Times advised for production
+Reloading: On but with [Active Times](../overview/glossary.md#active-time) advised for production
 
 General Rules:
 
 * Probes and Entities should only appear in main or local include, except virtual probes - but even then beware uniqueness constraints
 * Use built-in features, like self-monitoring, where possible and configure in main or local include
-* Names that appear in XPaths or Action/Effect env variables should be meaningful (e.g. probes, samplers, type etc.) and consistent
+* Names that appear in [XPaths](../overview/glossary.md#xpath) or Action/Effect env variables should be meaningful (e.g. probes, Samplers, type etc.) and consistent
 * Variables should in Environments where possible
 * Variables should NOT be used to control all settings, just key ones
 * All "macro" variables will be predefined in generated includes like instance.setup.xml
@@ -167,13 +167,13 @@ Writing Includes / main setup:
 Sharing / Publishing
 
 * All functional includes should also create shared datasets with consistent names
-* Disable publishing for samplers that aggregate data, e.g. dashboard views
+* Disable publishing for Samplers that aggregate data, e.g. dashboard views
 
 Editing and Hot Standby Sync
 
 * All non-local includes should be edited in only one gateway and this should also be the only gateway that syncs files, unless the sync is done through VCS or URLs
 
-There are three common styles of Geneos Gateway include files:
+There are three common styles of Geneos Gateway Include Files:
 
 1. **Monitoring Modules**
 

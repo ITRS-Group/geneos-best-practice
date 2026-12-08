@@ -3,7 +3,7 @@
 >[!NOTE]
 >**Audience:** Anyone evaluating Geneos, normally a Geneos Administrator. See [Roles and Responsibilities](../overview/roles-and-responsibilities.md).
 
-The most basic Geneos system - typically running on a Linux server or VM or even in a WSL session, consists of a Gateway, a Netprobe to collect data and an Active Console to view the state of the system. You can install a "demo" system without a licence file and be up and running in minutes. For this you do not need to create a special user account or locate an installation directory - the default is to use your account and create a `geneos` directory in your home area.
+The most basic Geneos system - typically running on a Linux server or VM or even in a WSL session, consists of a Gateway, a [Netprobe](../overview/glossary.md#netprobe) to collect data and an [Active Console](../overview/glossary.md#active-console) to view the state of the system. You can install a "demo" system without a licence file and be up and running in minutes. For this you do not need to create a special user account or locate an installation directory - the default is to use your account and create a `geneos` directory in your home area.
 
 First, download and install the `geneos` utility, like this:
 

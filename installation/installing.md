@@ -11,13 +11,13 @@ There are a smaller number of typical installation scenarios:
 
 * Demo System
 
-  To experiment and learn about Geneos you can install a "demo" system on a single Linux server, VM or docker container. This will give you a Gateway, a Netprobe and a Web Dashboard server. See [Demo System](./installing-demo.md).
+  To experiment and learn about Geneos you can install a "demo" system on a single Linux server, VM or docker container. This will give you a Gateway, a [Netprobe](../overview/glossary.md#netprobe) and a Web Dashboard server. See [Demo System](./installing-demo.md).
 
-  If you are running on Windows then you can also install a demo system using WSL2 and the Active Console to connect to it. You can also install the Active Console on Linux or MacOS and connect to a demo system.
+  If you are running on Windows then you can also install a demo system using WSL2 and the [Active Console](../overview/glossary.md#active-console) to connect to it. You can also install the Active Console on Linux or MacOS and connect to a demo system.
 
 * Core Components
 
-  The Gateways, the local Netprobes they use, the Licence Daemon and the Web Dashboard server, normally on dedicated servers. This guide covers installing these.
+  The Gateways, the local Netprobes they use, the [Licence Daemon](../overview/glossary.md#licence-daemon) and the Web Dashboard server, normally on dedicated servers. This guide covers installing these.
 
 * Monitored Endpoints
 

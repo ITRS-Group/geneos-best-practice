@@ -6,7 +6,7 @@
 In this guide we show you how we recommend you install, configure, operate and maintain Geneos. This guide has been written largely by the ITRS Professional Services team who have, between them, many decades of experience with Geneos.
 
 >[!IMPORTANT]
->These guides do not show you how to use the Active Console and are intended for those who will be managing the Geneos environment.
+>These guides do not show you how to use the [Active Console](./overview/glossary.md#active-console) and are intended for those who will be managing the Geneos environment.
 
 [Geneos](https://www.itrsgroup.com/products/geneos) is a powerful, complex and mature monitoring product for the _Always-On Enterprise_ with a particular focus on financial services.
 
