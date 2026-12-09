@@ -216,6 +216,16 @@ This index lists every numbered best practice statement in the guides, grouped b
 
    _Roles: Monitoring Engineer, Geneos Administrator_
 
+## Active Times
+
+1. Use the supplied holiday calendars from the Cordial repository. Install them as a separate include set, add only the regional files that your Gateway needs, and refer to a named calendar in your own Active Times. Avoid writing your own copy of public holidays. ([BP-AT-1](../guide/05-configuration/04-active-times.md#bp-at-1))
+
+   _Roles: Monitoring Engineer_
+
+2. Check every holiday calendar before use. Copy any calendar that is disabled, or that you must change, to your own Include file under a different name. Never edit the supplied files. ([BP-AT-2](../guide/05-configuration/04-active-times.md#bp-at-2))
+
+   _Roles: Monitoring Engineer_
+
 ## Version Management
 
 1. Keep every Gateway setup file and include file in a version control system, and record each change with the name of the person who made it and a comment that says why. ([BP-VER-1](../guide/05-configuration/07-version-management.md#bp-ver-1))

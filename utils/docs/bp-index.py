@@ -26,6 +26,7 @@ AREAS = {
     "ATTR": "Attributes",
     "SEV": "Severities",
     "INC": "Include Files",
+    "AT": "Active Times",
     "VER": "Version Management",
     "HS": "Hot Standby",
     "MH": "Monitoring Health",
