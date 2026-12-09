@@ -274,7 +274,23 @@ Use this method when Docker is not available. You use your own Gateway, Netprobe
     @reboot (cd /path/to/gdna/working/directory; gdna start --daemon --on-start)
     ```
 
-8. **Load the dashboards.** Import the `.adb` files into your Active Console, with **File** and **Import**. Use a recent Active Console, because the file format changes. The dashboards filter on the Managed Entity attribute `DASHBOARD`, with the default value `PROD`. To use a different value, for example for a second GDNA, use **Tools** and **Refactor Paths** in the Active Console, and export the changed dashboards for the Web Dashboard Server.
+8. **Load the dashboards.** Import the `.adb` files into your Active Console, with **File** and **Import**. Use a recent Active Console, because the file format changes. The dashboards filter on the Managed Entity attribute `DASHBOARD`, with the default value `PROD`. If your Gateway uses a different value, for example for a second GDNA, change the value in the dashboards first. See the next section.
+
+### Change the Dashboard Attribute
+
+Use the `geneos adb edit` command to change the value of `DASHBOARD` in the dashboard files. It works on the files, so you can repeat it in a script when a new version of the dashboards arrives:
+
+```bash
+mkdir -p dev-dashboards
+geneos adb edit --attribute replace:DASHBOARD=DEV --output dev-dashboards \
+    monitoring-coverage-PROD.adb \
+    plugin-utilization-PROD.adb \
+    versions-summary-PROD.adb
+```
+
+The command writes the changed files to the output directory, and reports how many links and paths it changed. Add `--verbose` to see each change. Without `--output`, it renames each original file with a timestamp, and writes the changed file in its place. It keeps the Gateway, Probe, Managed Entity and Type names, and the startup data. Import the changed files, and look at each dashboard before you use it. Then export or load them into the Web Dashboard Server.
+
+As an alternative, use **Tools** and **Refactor Paths** in the Active Console, with a replacement of the `DASHBOARD` attribute in the path editor. The [GDNA documentation](https://github.com/ITRS-Group/cordial/blob/main/gdna/README.md#dashboard-configuration) has the steps. Export the changed dashboards for the Web Dashboard Server.
 
 The default schedule collects and reports every 15 minutes. The `GDNA Process` Dataview checks that the `gdna` process runs. If it stops, the dashboards show `DISCONNECTED`, so that nobody reads old data as if it were current.
 
