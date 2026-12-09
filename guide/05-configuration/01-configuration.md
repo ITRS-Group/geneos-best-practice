@@ -3,56 +3,42 @@
 >[!NOTE]
 >**Audience:** Monitoring Engineers, and Geneos Administrators who maintain the shared configuration. See [Roles and Responsibilities](../../reference/roles-and-responsibilities.md).
 
-## Introduction
+This section explains how to build and maintain the configuration of a Gateway. This page is a map. It shows the order in which to work, and it links to the guide for each step.
 
-### Read-Only
+## The Idea Behind the Section
 
-### Templates
+The configuration of a large estate must be shared, versioned and easy to change. A Gateway setup that you build by hand in one file does not have these qualities. The guides in this section describe one method that gives them:
 
-### Defaults and Overrides
+* **Shared files that you do not edit.** ITRS supplies read-only [Include files](../../reference/glossary.md#include-file) with the Types, [Samplers](../../reference/glossary.md#sampler) and [Rules](./05-rules.md). You replace them with a newer version, and you do not change them.
 
-## Managed Entities
+* **Your own files that choose and change.** Your site files say which [Managed Entities](../../reference/glossary.md#managed-entity) use the shared monitoring. They also change the default values of the shared files.
 
-### Attributes
+* **Defaults and overrides.** The shared file sets a default for each value that a user can change. Your file overrides the default through a variable or through the merge rules of the Gateway. You can then upgrade the shared files without losing your changes.
 
-See [Attributes](../04-planning/03-entity-attributes.md), in particular [Aligning the group hierarchy with the View Path](../04-planning/03-entity-attributes.md#aligning-the-group-hierarchy-with-the-view-path) for how to structure [Managed Entity Groups](../../reference/glossary.md#managed-entity-group). See [Enforcing the policy with Attribute Validation](../04-planning/03-entity-attributes.md#enforcing-the-policy-with-attribute-validation) for how to check them.
+* **Version control.** Every file is in a version control system, so you can see who changed what and why, and you can go back to an earlier state.
 
-## Include Files
+## The Order of Work
 
-[Include files](../../reference/glossary.md#include-file) divide your configuration into reusable parts.
+Follow these steps in order. Each step uses the results of the steps before it.
 
-These are the classes of Include file:
+1. **Plan the names and the attributes.** Decide how to name items and which [attributes](../04-planning/03-entity-attributes.md) each Managed Entity has. Attributes build the State Tree and select the monitoring. See [Naming Conventions](../04-planning/02-naming-conventions.md) and [Entity Attributes](../04-planning/03-entity-attributes.md).
 
-* Remote, read-only
+1. **Choose the Include file layout.** Decide which files are shared, which are local and which are generated. See [Include Files](./02-include-files.md), and [Writing Include Files for Distribution](./06-writing-include-files.md) if you write files for other teams.
 
-* Local, shared
+1. **Abstract the differences.** Use variables and Environments for the settings that change between systems or regions. See [Variables and Environments](./03-variables-and-environments.md).
 
-* Local, Gateway specific
+1. **Set the times.** Define when monitoring is active, and how it follows holidays and time zones. See [Active Times](./04-active-times.md).
 
-### Version Control
+1. **Set the severities with Rules.** See [Severities](../04-planning/04-severities.md) for the meaning of each severity, and [Rules](./05-rules.md) for how to write a Rule that follows it.
 
-XML Comments
+1. **Put the files under version control.** See [Version Management](./07-version-management.md).
 
-## Shared Data
-
-### Exported Data Sets
-
-## Database Logging
-
-Table names and types
-
-Event table
+1. **Plan for failure.** If the Gateway must not be a single point of failure, see [Hot Standby](./08-hot-standby.md). To monitor the monitoring, see [Monitoring Health](../06-operations/03-self-monitoring.md).
 
 ## Related Guides
 
-* [Naming Conventions](../04-planning/02-naming-conventions.md)
+* [Monitoring Layers](../04-planning/01-monitoring-layers.md): how the supplied Include files divide the monitoring.
 
-* [Entity Attributes](../04-planning/03-entity-attributes.md)
+* [Authentication and Security](../03-security/02-authentication-and-security.md): who can change the configuration.
 
-* [Include Files](./02-include-files.md)
-
-* [Variables and Environments](./03-variables-and-environments.md)
-
-* [Active Times](./04-active-times.md)
-
-* [Authentication and Security](../03-security/02-authentication-and-security.md)
+* [Profiles](../02-installation/07-profiles.md): how to build the Gateway and its first Include files repeatably.

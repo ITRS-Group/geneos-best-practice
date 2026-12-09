@@ -23,6 +23,7 @@ AREAS = {
     "TLS": "TLS Certificates",
     "AUTH": "Authentication",
     "NSEC": "Netprobe Security",
+    "NAME": "Naming Conventions",
     "ATTR": "Attributes",
     "SEV": "Severities",
     "INC": "Include Files",
@@ -41,8 +42,6 @@ roles = json.load(open("utils/docs/bp-roles.json"))
 found = {a: {} for a in AREAS}
 errors = []
 for path in sorted(glob.glob("guide/*/*.md")):
-    if path.startswith("guide/07-collection-agent/"):
-        continue
     for anchor, area, num, text in pat.findall(open(path).read()):
         if area == "ABOUT":
             continue  # about the guide itself, deliberately not indexed

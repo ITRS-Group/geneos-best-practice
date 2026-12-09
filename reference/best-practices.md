@@ -126,6 +126,28 @@ This index lists every numbered best practice statement in the guides, grouped b
 
    _Roles: Geneos Administrator, System Administrator_
 
+## Naming Conventions
+
+1. Choose one name pattern for each kind of item, write it down, and use it for every item of that kind. Use plain ASCII characters, avoid spaces in names that leave Geneos or that people type, and do not put changeable information, such as a version, a date or a person, in a name. ([BP-NAME-1](../guide/04-planning/02-naming-conventions.md#bp-name-1))
+
+   _Roles: Monitoring Engineer, Geneos Administrator_
+
+2. Name each Gateway after its role, and not after its host, so that the name stays the same if you move the Gateway to a different server. Use the same Gateway name on both Gateways of a hot standby pair. ([BP-NAME-2](../guide/04-planning/02-naming-conventions.md#bp-name-2))
+
+   _Roles: Geneos Administrator, Monitoring Engineer_
+
+3. Name each [Netprobe](../../reference/glossary.md#netprobe) after its host and its function, with the port if a host has more than one Netprobe with the same function. Keep the Netprobe name different from the name of the Managed Entity. ([BP-NAME-3](../guide/04-planning/02-naming-conventions.md#bp-name-3))
+
+   _Roles: Geneos Administrator, Monitoring Engineer_
+
+4. Give each Managed Entity one name pattern that is unique across the whole estate, and put the environment, location and other facts in attributes instead of in the name. ([BP-NAME-4](../guide/04-planning/02-naming-conventions.md#bp-name-4))
+
+   _Roles: Monitoring Engineer, Geneos Administrator_
+
+5. To override an item from another Include file, such as a Sampler or a Rule, give your item the same name and put it at the same path through the groups. Never use the same name for a different item at a different path. ([BP-NAME-5](../guide/04-planning/02-naming-conventions.md#bp-name-5))
+
+   _Roles: Monitoring Engineer, Geneos Administrator_
+
 ## Attributes
 
 1. Use attributes to label, group and filter Managed Entities, and avoid relying on wildcard matching of entity names. ([BP-ATTR-1](../guide/04-planning/03-entity-attributes.md#bp-attr-1))

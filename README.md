@@ -111,10 +111,10 @@ The command writes the PDFs to `pdf/`. It uses the same Barlow font, GitHub aler
 Other subdirectories are opt-in until they are ready for publication. To include more directories recursively, set a colon-separated list:
 
 ```shell
-make pdf PDF_SUBDIRS='guide/07-collection-agent'
+make pdf PDF_SUBDIRS='guide/06-operations'
 ```
 
-For example, `guide/07-collection-agent/example.md` becomes `pdf/guide/07-collection-agent/example.pdf`. To remove the generated PDFs, use `make pdf-clean`.
+For example, `guide/06-operations/example.md` becomes `pdf/guide/06-operations/example.pdf`. To remove the generated PDFs, use `make pdf-clean`.
 
 >[!NOTE]
 >Earlier versions of these guides are in DOC and PDF format in the [Legacy](legacy/README.md) area. The current guides are live documents. The authors update them when Geneos has new features and when they learn better ways to use Geneos.

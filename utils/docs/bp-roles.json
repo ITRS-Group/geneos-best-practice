@@ -277,6 +277,26 @@
     "BP-GDNA-3": [
       "Geneos Administrator",
       "System Administrator"
+    ],
+    "BP-NAME-1": [
+      "Monitoring Engineer",
+      "Geneos Administrator"
+    ],
+    "BP-NAME-2": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-NAME-3": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-NAME-4": [
+      "Monitoring Engineer",
+      "Geneos Administrator"
+    ],
+    "BP-NAME-5": [
+      "Monitoring Engineer",
+      "Geneos Administrator"
     ]
   }
 }

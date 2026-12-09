@@ -17,7 +17,7 @@ Geneos has a small number of components. Each component does one job. Learn thes
 
 * **Licence Daemon.** Gives licenses to the Gateways and records their use. A production Gateway needs it.
 
-* **Collection Agent.** This is a newer method to collect data. It runs with a Netprobe. To use it, see the [Collection Agent](../07-collection-agent/01-general.md) guide.
+* **Collection Agent.** This is a newer method to collect data. It runs with a Netprobe. This guide does not cover it yet.
 
 The arrows in the diagram show which component opens each connection.
 
