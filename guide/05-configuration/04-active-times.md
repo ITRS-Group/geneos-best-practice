@@ -18,15 +18,148 @@ Avoid Active Times in this case:
 
 ## Active Time Variables
 
-Abstract configuration
+<a id="bp-at-1"></a>
+>[!TIP]
+>**BP-AT-1:** In shared Include files, refer to an Active Time by a variable name. Set the value of the variable for each region on the Managed Entity, on a group, or in an Environment, and give every variable a default. Do not copy the monitoring configuration for each region.
 
-Set a default
+The same application often has different working hours in different places. A set of processes can be busy from 08:00 to 18:00 in London, in the same hours in Frankfurt, and at a different time of day in Tokyo. The monitoring is the same in all three places. Only the hours are different. If you write the hours into the Sampler or the Rule, you need a copy of the configuration for each region, and the copies drift apart.
+
+An Active Time variable keeps the difference in the data. The shared, versioned Include file says "use the active time that the variable names". Each Managed Entity then supplies its own value. You can change the hours of one region, or add a new region, without a change to the monitoring Include file.
+
+### Define the Regional Active Times
+
+First, create one Active Time for each region. Give them a common pattern for the name, and put the time zone in each one. Add the holiday calendars of that region as references. See [Holiday Calendars](#holiday-calendars):
+
+```xml
+<activeTime name="Hours - London">
+    <scheduledPeriod>
+        <startTime>08:00</startTime>
+        <endTime>18:00</endTime>
+        <days>
+            <monday>true</monday>
+            <tuesday>true</tuesday>
+            <wednesday>true</wednesday>
+            <thursday>true</thursday>
+            <friday>true</friday>
+        </days>
+    </scheduledPeriod>
+    <activeTime ref="Holidays - UK England and Wales - Public"/>
+    <timezone><Europe>London</Europe></timezone>
+</activeTime>
+```
+
+Make `Hours - Frankfurt` and `Hours - Tokyo` in the same way, with their own hours, calendars and time zones. Time zones in Active Times need the Gateway to control the Active Times of its Samplers. See [Use the Calendars in Your Active Times](#use-the-calendars-in-your-active-times).
+
+### Use a Variable in the Monitoring
+
+Create a variable of the type Active Time. Use it in the place where you would put the Active Time. This Sampler runs only in the hours that the variable gives:
+
+```xml
+<sampler name="Order Processes">
+    <plugin>
+        <processes>
+            <!-- processes to monitor -->
+        </processes>
+    </plugin>
+    <activeTimes>
+        <activeTime>
+            <var ref="ORDERS_ACTIVE"/>
+        </activeTime>
+    </activeTimes>
+</sampler>
+```
+
+Give the variable a default in an Environment. The default makes the Include file work when nobody sets a regional value. The supplied Layer 2 Include file does the same for its `PROCESSES_ACTIVE` and `LOGS_ACTIVE` variables, with the default `Application - Always`:
+
+```xml
+<var name="ORDERS_ACTIVE">
+    <activeTime>
+        <activeTime ref="Application - Always"/>
+    </activeTime>
+</var>
+```
+
+### Set the Regional Value
+
+Set the variable where the region is known. Use one of these places:
+
+| Where | Use it when |
+| ----- | ----------- |
+| The Managed Entity | One server or application has its own hours. This is the most specific place. Profiles and generated configuration normally set it here. |
+| A group of Managed Entities | Many Managed Entities share the hours, for example all the Managed Entities of the Tokyo data center. |
+| An Environment that a Type uses | The hours follow from the Type. Use a regional Type, such as `Region - Tokyo`, that holds the Environment, and attach it with the application Type. |
+
+For example, a Managed Entity in Tokyo has this variable, and the shared monitoring does not change:
+
+```xml
+<var name="ORDERS_ACTIVE">
+    <activeTime>
+        <activeTime ref="Hours - Tokyo"/>
+    </activeTime>
+</var>
+```
+
+>[!NOTE]
+>**Precedence.** A variable that a Type Environment defines can take precedence over the same variable on a Managed Entity. If you give the default in a Type Environment, a value on the Managed Entity can have no effect. <!-- CHECK: confirm the precedence of Type Environment, group and Managed Entity variables for Active Time variables. --> Test one Managed Entity in each region, and look at the Active Time that the Gateway shows for the Sampler. To keep it simple, define each variable in one kind of place only: the default in the Environment of the shared Include file, and the regional value in a place with a higher precedence, or in a separate regional Environment.
+
+Use these rules to keep the variables simple:
+
+* **One name for each purpose.** Use a pattern such as `<AREA>_ACTIVE`. Do not use a name that includes a region. The region belongs in the value.
+
+* **A default for every variable.** A variable that has no value on a Managed Entity must still resolve. Use `Application - Always`, or the most common hours.
+
+* **Check the regional name.** A Managed Entity in a new region that you did not configure uses the default. The monitoring then runs at the wrong hours and nothing warns you. Add the region to your checks when you add a region to your estate.
+
+## Active Times in Rules
+
+A Rule can use an Active Time in two ways. They are different, and you can use both together.
+
+| | The Active Time of the Rule | `within activetime` in the Rule code |
+| - | --------------------------- | ------------------------------------ |
+| What it does | Switches the whole Rule on and off. Outside the Active Time, the Rule behaves as if it did not exist. | Is a condition in an `if` statement. The Rule stays on, and the code chooses what to do. |
+| Use it for | A Rule that applies only in some hours. | A Rule that uses different thresholds or different results at different times. |
+| Variable | Yes. The same variable on each Managed Entity gives a different Active Time to the same Rule. | Yes. Use `$(NAME)`. |
+
+**The Active Time of the Rule.** Set the Active Time of a Rule in its Advanced settings. Use a variable here, so that one Rule serves Managed Entities in different regions. Add the variable to each Managed Entity that the Rule covers. By default, the Active Time of a Rule also decides the active state of the cells that it targets. You can turn this off for each Rule with the "Active time affects cell" setting. <!-- CHECK: the Gateway reference names this setting activeStateAffectsCell. Confirm the name that the GSE shows. -->
+
+**`within activetime`.** Use it to test the time inside the Rule code. The Active Time can have a name or can be a variable:
+
+```text
+if value > 90 then
+    severity critical
+elseif value > 70 and within activetime "trading hours" then
+    severity warning
+else
+    severity ok
+endif
+```
+
+With a variable, the same Rule code gives different results for each region:
+
+```text
+if value > 90 then
+    severity critical
+elseif value > 70 and within activetime $(ORDERS_ACTIVE) then
+    severity warning
+else
+    severity ok
+endif
+```
+
+This Rule raises a critical alert at any time if the value is above 90. It raises a warning for a value above 70 only in the hours of the region. Outside those hours, a value of 70 to 90 is not an alert. The Rule is still on, and it can still raise the critical alert for a severe fault.
+
+Use this method for a different threshold in and out of hours. Use the Active Time of the Rule when the Rule must be off completely.
+
+>[!NOTE]
+>**Time zones in Rules.** Without the Gateway-controlled setting, the Gateway uses its own time zone to evaluate the Active Times of its Rules. Enable `gatewayControlledProbeActiveTimes`, as the previous section describes, if your Active Times use time zones. <!-- CHECK: confirm that the time zone of an Active Time applies to within activetime in Rule code, and not only to Sampler active times. -->
+
+The ITRS documentation describes these features in [Gateway Rules, Actions, and Alerts](https://docs.itrsgroup.com/docs/geneos/6.8.0/processing/monitoring-and-alerts/geneos_rulesactionsalerts_tr/index.html), and the FAQ [Apply different Active Times on a Rule that monitors cells on multiple Managed Entities](https://docs.itrsgroup.com/docs/faq/geneos/115004021825-geneos-apply-different-active-times-on-a-rule-that-monitors-cells-on-multiple-managed-entities/index.html).
 
 ## Holiday Calendars
 
-<a id="bp-at-1"></a>
+<a id="bp-at-2"></a>
 >[!TIP]
->**BP-AT-1:** Use the supplied holiday calendars from the Cordial repository. Install them as a separate include set, add only the regional files that your Gateway needs, and refer to a named calendar in your own Active Times. Avoid writing your own copy of public holidays.
+>**BP-AT-2:** Use the supplied holiday calendars from the Cordial repository. Install them as a separate include set, add only the regional files that your Gateway needs, and refer to a named calendar in your own Active Times. Avoid writing your own copy of public holidays.
 
 Nobody needs a routine alert on a public holiday or on a day when an exchange is closed. A calendar of these days is large and changes every year. ITRS Professional Services publishes holiday calendars for you to use. This saves you from collecting the dates, converting them and keeping them up to date.
 
@@ -53,9 +186,9 @@ The names are regions and not country codes. The calendar names show the country
 
 ### Install the Calendars
 
-<a id="bp-at-2"></a>
+<a id="bp-at-3"></a>
 >[!TIP]
->**BP-AT-2:** Check every holiday calendar before use. Copy any calendar that is disabled, or that you must change, to your own Include file under a different name. Never edit the supplied files.
+>**BP-AT-3:** Check every holiday calendar before use. Copy any calendar that is disabled, or that you must change, to your own Include file under a different name. Never edit the supplied files.
 
 The supplied files are read-only, and a later version replaces them. A copy that you own keeps your changes safe. The calendars that have Low-confidence source data are supplied disabled, because their dates are not certain. See [Use a Disabled or Changed Calendar](#use-a-disabled-or-changed-calendar).
 

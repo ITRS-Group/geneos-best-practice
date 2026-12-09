@@ -218,11 +218,15 @@ This index lists every numbered best practice statement in the guides, grouped b
 
 ## Active Times
 
-1. Use the supplied holiday calendars from the Cordial repository. Install them as a separate include set, add only the regional files that your Gateway needs, and refer to a named calendar in your own Active Times. Avoid writing your own copy of public holidays. ([BP-AT-1](../guide/05-configuration/04-active-times.md#bp-at-1))
+1. In shared Include files, refer to an Active Time by a variable name. Set the value of the variable for each region on the Managed Entity, on a group, or in an Environment, and give every variable a default. Do not copy the monitoring configuration for each region. ([BP-AT-1](../guide/05-configuration/04-active-times.md#bp-at-1))
 
    _Roles: Monitoring Engineer_
 
-2. Check every holiday calendar before use. Copy any calendar that is disabled, or that you must change, to your own Include file under a different name. Never edit the supplied files. ([BP-AT-2](../guide/05-configuration/04-active-times.md#bp-at-2))
+2. Use the supplied holiday calendars from the Cordial repository. Install them as a separate include set, add only the regional files that your Gateway needs, and refer to a named calendar in your own Active Times. Avoid writing your own copy of public holidays. ([BP-AT-2](../guide/05-configuration/04-active-times.md#bp-at-2))
+
+   _Roles: Monitoring Engineer_
+
+3. Check every holiday calendar before use. Copy any calendar that is disabled, or that you must change, to your own Include file under a different name. Never edit the supplied files. ([BP-AT-3](../guide/05-configuration/04-active-times.md#bp-at-3))
 
    _Roles: Monitoring Engineer_
 
