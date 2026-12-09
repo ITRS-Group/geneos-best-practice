@@ -325,3 +325,17 @@ This index lists every numbered best practice statement in the guides, grouped b
 5. Deploy the Health Gateways and agents with the supplied profiles, from a profiles file under version control. Rebuild the agent profile each time that you add or remove a Geneos instance on a server. ([BP-MH-5](../guide/06-operations/03-self-monitoring.md#bp-mh-5))
 
    _Roles: Geneos Administrator_
+
+## Monitoring Coverage
+
+1. Run GDNA against every Licence Daemon in your estate, and review the missing coverage at a regular time. Give one person the task to close each gap. ([BP-COV-1](../guide/06-operations/04-gdna.md#bp-cov-1))
+
+   _Roles: Geneos Administrator_
+
+2. Prepare the Licence Daemon before you install GDNA. Start it with the detailed report option, and, for release 7.8.0 or later, give it the public key of GDNA. ([BP-COV-2](../guide/06-operations/04-gdna.md#bp-cov-2))
+
+   _Roles: Geneos Administrator, System Administrator_
+
+3. Run GDNA on a server that is not one of the production Gateway servers, and connect it to the Health Gateway. Install it with Docker if you can. Test each step by hand before you run it as a service. ([BP-COV-3](../guide/06-operations/04-gdna.md#bp-cov-3))
+
+   _Roles: Geneos Administrator, System Administrator_

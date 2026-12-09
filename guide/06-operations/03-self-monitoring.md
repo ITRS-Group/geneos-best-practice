@@ -87,6 +87,8 @@ A Self-Announcing Netprobe needs special care. The Gateway has no entry for it i
 
 * **Do not snooze or suppress.** If you must snooze an alert for a Netprobe, set a short time and record the reason. The foundation Include file has a rule that warns about snoozes that last for more than a week.
 
+* **Find servers with no agent.** A server that never had an agent is not in any list that the Gateway holds. GDNA reads the licence data of the Licence Daemon and shows the servers with missing or incomplete coverage. See [Monitoring Coverage with GDNA](./04-gdna.md).
+
 * **Find the cause.** An agent can be unreachable because of the server, the network, a firewall rule, an expired certificate or a stopped process. Check each of these causes. The Layer 3 [certificate](../03-security/01-tls-certificates.md) checks give warning before a certificate expires.
 
 ### Expect the Agents with Expect Rows
@@ -222,6 +224,8 @@ Use the profiles in this way:
 The agent needs the `geneos` command on its server, because the Layer 3 samplers run it to list the instances, certificates and releases. Install it as [Getting the Tools](../01-introduction/03-getting-the-tools.md) describes.
 
 ## Related Guides
+
+* [Monitoring Coverage with GDNA](./04-gdna.md): how to find the servers that Geneos does not monitor.
 
 * [Monitoring Layers](../04-planning/01-monitoring-layers.md): the layers that the Health Gateway uses.
 

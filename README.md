@@ -80,6 +80,8 @@ The **guide** gives the topics in the order that you need them. The **reference*
 
   * [Monitoring Health](./guide/06-operations/03-self-monitoring.md)
 
+  * [Monitoring Coverage with GDNA](./guide/06-operations/04-gdna.md)
+
 ### Reference
 
 * [Roles and Responsibilities](./reference/roles-and-responsibilities.md)

@@ -266,6 +266,17 @@
     "BP-INC-8": [
       "Geneos Administrator",
       "System Administrator"
+    ],
+    "BP-COV-1": [
+      "Geneos Administrator"
+    ],
+    "BP-COV-2": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-COV-3": [
+      "Geneos Administrator",
+      "System Administrator"
     ]
   }
 }
