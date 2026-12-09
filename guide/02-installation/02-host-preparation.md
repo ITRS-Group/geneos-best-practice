@@ -83,6 +83,18 @@ Geneos components communicate with Transmission Control Protocol and Internet Pr
 
 A Self-Announcing Netprobe needs a port number in the Gateway configuration to identify it. You can set it to not open a listening port. A [Floating Netprobe](../../reference/glossary.md#floating-netprobe) also connects to the Gateway, but the Gateway must already have an entry with the same name.
 
+### Plan Ports for Several Netprobes
+
+It is common for one endpoint to run more than one Netprobe. Each Netprobe needs its own listening port, so the default port 7036 is only enough for the first one. Plan the ports before you install, and record them. Use a Netprobe for each of these reasons:
+
+* **Several Gateways.** A standard Netprobe connects to one Gateway. An endpoint that several Gateways monitor needs a Netprobe for each Gateway.
+
+* **Different user accounts.** A Netprobe runs with the permissions of its operating system account. Run a separate Netprobe for each account that needs different access to files or processes.
+
+* **Separate workloads.** Use a separate Netprobe to isolate a heavy or unstable sampler from the rest of the monitoring.
+
+Choose one range of ports for Netprobes, and give each Netprobe on a host the next free port in the range. Open the range in the firewall. A Self-Announcing Netprobe with no listening port does not use a port from the range.
+
 Open these ports, or the ports that you choose, in all server and network firewalls. Open them for access to the systems that host each component type.
 
 >[!NOTE]
