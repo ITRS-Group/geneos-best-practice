@@ -304,6 +304,24 @@ This index lists every numbered best practice statement in the guides, grouped b
 
    _Roles: Geneos Administrator, Monitoring Engineer_
 
+## Upgrades and Releases
+
+1. Use one symbolic base version for each stage, for example `active_test` and `active_prod`. Install a release one time, test it on the test base, and then move the production base to the same release. ([BP-UPG-1](../guide/06-operations/02-upgrades-and-releases.md#bp-upg-1))
+
+   _Roles: Geneos Administrator, System Administrator_
+
+2. Before you change production, read the release notes and the upgrade notes, take a backup of the instances, and write down the release that you have now. Protect production instances so that a command that is too wide stops. ([BP-UPG-2](../guide/06-operations/02-upgrades-and-releases.md#bp-upg-2))
+
+   _Roles: Geneos Administrator, System Administrator_
+
+3. Upgrade in this order: the test system, the Licence Daemons, the Gateways, and then the Netprobes. For a hot standby pair, upgrade the standby Gateway first. Upgrade one group at a time, and check the result before the next group. ([BP-UPG-3](../guide/06-operations/02-upgrades-and-releases.md#bp-upg-3))
+
+   _Roles: Geneos Administrator, System Administrator_
+
+4. Keep the previous release installed until the new release has run without problems for an agreed period. To go back, move the base version to the previous release. ([BP-UPG-4](../guide/06-operations/02-upgrades-and-releases.md#bp-upg-4))
+
+   _Roles: Geneos Administrator, System Administrator_
+
 ## Hot Standby
 
 1. Run the two Gateways of a pair on two different servers, and let every Gateway and every monitored endpoint reach both of them. Make sure that both Gateways can reach the same Licence Daemon. ([BP-HS-1](../guide/05-configuration/08-hot-standby.md#bp-hs-1))

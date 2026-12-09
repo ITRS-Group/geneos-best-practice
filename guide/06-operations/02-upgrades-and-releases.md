@@ -10,6 +10,70 @@ Each Geneos instance has a specific component type. Each component type has a so
 >[!NOTE]
 >Installed packages relate to component types, not to specific instances. You manage packages for each component type and symbolic base version. Each instance uses one base version. Usually all instances of a component type use the same base version. The commands below work only with component types and symbolic base versions, not with instances.
 
+## How to Upgrade
+
+An upgrade changes the software that monitors your estate. A failed upgrade can stop the monitoring, so plan it as a change with a test and a way back. The commands in the sections below do the work. This section shows how to use them.
+
+<a id="bp-upg-1"></a>
+>[!TIP]
+>**BP-UPG-1:** Use one symbolic base version for each stage, for example `active_test` and `active_prod`. Install a release one time, test it on the test base, and then move the production base to the same release.
+
+The `geneos` command links each instance to a base version, and the base version links to one installed release. If you test the same installed release that you then use in production, you test the real software. The promotion to production changes only a link, and it takes seconds. The next sections show this on real output.
+
+First, install the new release. It does not change any instance:
+
+```bash
+$ geneos package install gateway -L /opt/itrs/archives/geneos-gateway-7.12.1-linux-x64.tar.gz
+installed "geneos-gateway-7.12.1-linux-x64.tar.gz" to "/opt/itrs/geneos/packages/gateway/7.12.1"
+```
+
+Then point the test base at it. Production still uses the old release:
+
+```bash
+$ geneos package update gateway -V 7.12.1 -b active_test
+gateway release on server1 "active_test" updated to 7.12.1
+$ geneos package list gateway
+Component  Host     Version          Links        Instances  LastModified          Path
+gateway    server1  7.12.1 (latest)  active_test  1          2026-12-09T04:15:34Z  /opt/itrs/geneos/packages/gateway/7.12.1
+gateway    server1  7.10.0           active_prod  1          2026-12-09T04:22:37Z  /opt/itrs/geneos/packages/gateway/7.10.0
+```
+
+To make a test instance use the test base, give the base name when you add it (`geneos add gateway Test_GW1 -V active_test`). To move an existing instance to a different base, use `geneos set gateway Test_GW1 version=active_test`.
+
+<a id="bp-upg-2"></a>
+>[!TIP]
+>**BP-UPG-2:** Before you change production, read the release notes and the upgrade notes, take a backup of the instances, and write down the release that you have now. Protect production instances so that a command that is too wide stops.
+
+The release notes list the changes that can affect your configuration. The ITRS upgrade notes describe version-specific points, for example a new licence file format from Licence Daemon 7.8.0 and later. ITRS strongly recommends that you upgrade the Licence Daemon ahead of time for this change. The backup gives you a copy of the setup if the new release changes it. Use `geneos backup` (see [Hot Standby](../05-configuration/08-hot-standby.md)). A protected instance stops `geneos package update`, unless you give `--force`. This is the check that you want.
+
+<a id="bp-upg-3"></a>
+>[!TIP]
+>**BP-UPG-3:** Upgrade in this order: the test system, the Licence Daemons, the Gateways, and then the Netprobes. For a hot standby pair, upgrade the standby Gateway first. Upgrade one group at a time, and check the result before the next group.
+
+The Licence Daemon must support the Gateway that connects to it, so it goes first. A Gateway can work with Netprobes of different versions, so you do not need to upgrade a Netprobe at the same time as a Gateway. This also means that you can upgrade the Netprobes in stages. Some features need a minimum version on both sides, for example the row limits for Dynamic Entities need 7.8.0 or later on both the Netprobe and the Gateway. See the release notes for each feature that you use.
+
+<!-- CHECK: the ITRS documentation has no general upgrade order. Confirm the order Licence Daemon, Gateway, Netprobe, and the "standby first" step for hot standby, with ITRS Support or the release notes for your target version. Also confirm whether a newer Gateway always accepts older Netprobes. -->
+
+To upgrade a hot standby pair, upgrade and restart the standby Gateway, and check that it is running and that it has connected to the primary. Then make the standby the active Gateway, upgrade the other Gateway and start it. Both Gateways must be on the same release at the end.
+
+<a id="bp-upg-4"></a>
+>[!TIP]
+>**BP-UPG-4:** Keep the previous release installed until the new release has run without problems for an agreed period. To go back, move the base version to the previous release.
+
+Keeping the old release is the way back. A rollback changes only the link, and the instances restart on the old software. It does not use the network or an archive:
+
+```bash
+$ geneos package update gateway -V 7.10.0
+gateway release on server1 "active_prod" updated to 7.10.0
+```
+
+Do not run `geneos package uninstall` until you do not need to roll back. The `uninstall` command removes only releases that no enabled or running instance uses.
+
+>[!WARNING]
+>A newer Gateway can change its setup files when you save them. A copy that you saved with the newer release may not load in an older release. Keep a backup that you made before the upgrade, and do not make setup changes until the new release is accepted.
+
+<!-- CHECK: confirm that a Gateway setup file that a newer Gateway saved can fail to load in an older Gateway, and which releases are affected. -->
+
 ## `geneos package list` (alias `geneos package ls`)
 
 To see the installed packages, use the `geneos package list` command. To limit the output to one TYPE, add the type. This is useful when many versions are installed.

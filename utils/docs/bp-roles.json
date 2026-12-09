@@ -305,6 +305,22 @@
     "BP-AUTH-5": [
       "Geneos Administrator",
       "System Administrator"
+    ],
+    "BP-UPG-1": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-UPG-2": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-UPG-3": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-UPG-4": [
+      "Geneos Administrator",
+      "System Administrator"
     ]
   }
 }
