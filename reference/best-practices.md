@@ -120,6 +120,10 @@ This index lists every numbered best practice statement in the guides, grouped b
 
    _Roles: Geneos Administrator, Monitoring Engineer_
 
+5. For each program that connects to a Gateway without a person, make a separate local read-only user that does not use SSO. Give each user its own long, random password. Never share one account between programs. ([BP-AUTH-5](../guide/03-security/02-authentication-and-security.md#bp-auth-5))
+
+   _Roles: Geneos Administrator, System Administrator_
+
 ## Netprobe Security
 
 1. Set a password for commands on each Netprobe, and avoid the `-nopassword` option except in a demo or a laboratory. ([BP-NSEC-1](../guide/03-security/02-authentication-and-security.md#bp-nsec-1))

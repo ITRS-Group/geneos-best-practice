@@ -301,6 +301,10 @@
     "BP-OPS-1": [
       "Geneos Administrator",
       "System Administrator"
+    ],
+    "BP-AUTH-5": [
+      "Geneos Administrator",
+      "System Administrator"
     ]
   }
 }

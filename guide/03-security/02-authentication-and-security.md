@@ -185,6 +185,84 @@ System Administrators do not need a Gateway role, because they work on the host 
 
 Give access to the authentication file only to the Geneos Administrators. Otherwise, a Monitoring Engineer who can edit it can give more access to themselves.
 
+### Read-Only Service Accounts
+
+<a id="bp-auth-5"></a>
+>[!TIP]
+>**BP-AUTH-5:** For each program that connects to a Gateway without a person, make a separate local read-only user that does not use SSO. Give each user its own long, random password. Never share one account between programs.
+
+Some programs read monitoring data and have no person to log in through the identity provider. Three are common:
+
+1. **REST Command API snapshots.** Programs such as `dv2email` and the `geneos snapshot` command fetch Dataviews through the REST Commands API.
+
+1. **Web Dashboard connections.** The Web Dashboard server connects to each Gateway to read data. It can use other authentication schemes, but a read-only local user is simpler to maintain.
+
+1. **Gateway Sharing.** A Gateway that imports data from another Gateway must authenticate to it. A certificate fingerprint can do this, but a role account with an encoded password is often easier to set up and to rotate.
+
+A separate account for each program gives you these benefits:
+
+* **You can revoke one without the others.** If a password leaks, disable that user. The other programs continue to work.
+
+* **You can see who did what.** The Gateway log shows the user name of each connection. A shared account hides which program connected.
+
+* **You can limit each account.** Each user has only the access that its program needs, which is read-only access to data.
+
+* **A failure of SSO does not stop them.** These accounts do not depend on the identity provider. Monitoring data continues to flow, and so do alerts that depend on it, when the identity provider is down.
+
+Follow these steps:
+
+1. **Use the read-only group and role.** Put the accounts in the `ReadOnly` user group of the authentication template, and give them the `ReadOnly` role property. The template role has no command access and no setup access. Data permissions are off by default, so the user can view data. If you switch on `enableDataPermissions`, give the `ReadOnly` role the `view` data permission for the data that the programs need. See [Roles and Access Control](#roles-and-access-control). The template has a disabled `GWSharing` example for the third account.
+
+1. **Name each account for its program.** For example `GWSharing`, `Snapshot` and `WebDashboard`. Use the rules in [Naming Conventions](../04-planning/02-naming-conventions.md). Avoid a name that shows a person.
+
+1. **Make a random password for each account.** Use a program, and do not type one. Make it at least 24 random characters. For example:
+
+   ```bash
+   openssl rand -base64 24
+   ```
+
+1. **Put the password in a vault.** The program that connects needs the clear password. Keep it in a vault, and give the program its own copy through a secret store or an environment variable. Do not put it in a script or a file under version control.
+
+1. **Put the encoded password in the Gateway.** Encode the password with the AES key file of the Gateway, so that the setup file does not hold it in clear text. Read the password from the standard input, and remove the new line from it, because the command does not remove spaces:
+
+   ```bash
+   printf '%s' "$PASSWORD" | geneos aes encode -k /path/to/gateway.aes -s -
+   +encs+A3E568A9DCCF1594A6745E49D4A4604E
+   ```
+
+   Use the same key file on every Gateway that shares the authentication file (see [Production Authentication](#production-authentication)).
+
+1. **Add the users to the authentication file.**
+
+   ```xml
+   <userGroup name="ReadOnly">
+       <roleProperties>
+           <roleProperty>ReadOnly</roleProperty>
+       </roleProperties>
+       <user name="Snapshot">
+           <fullName>REST Snapshot Account</fullName>
+           <password>
+               <encodedPassword>+encs+...</encodedPassword>
+           </password>
+           <allowLogin>true</allowLogin>
+           <roleProperties>
+               <roleProperty>ReadOnly</roleProperty>
+           </roleProperties>
+       </user>
+       <!-- Repeat for WebDashboard and GWSharing, each with its own password -->
+   </userGroup>
+   ```
+
+1. **Give the password to the program.** For `geneos snapshot`, use the `--username` and `--password` options, or the `ITRS_SNAPSHOT_USERNAME` and `ITRS_SNAPSHOT_PASSWORD` environment variables. The password can be an encoded `${enc:...}` value. For the Web Dashboard and for Gateway Sharing, enter the user name and the password in the connection settings.
+
+1. **Rotate the passwords.** Change each password on a schedule and when a person who knew it leaves. Change the Gateway and the program at the same time, and test the connection after it.
+
+>[!NOTE]
+>The Gateway stores the password in the encoded form, but it is not a hash. Anyone who has the AES key file and the setup file can decode it. Restrict the permissions of both files.
+
+<!-- CHECK: confirm which permission the REST Commands API snapshot needs for a user with the supplied ReadOnly role, which has no command access. If it needs a command permission, give it to the Snapshot user only. -->
+<!-- CHECK: confirm the connection settings for Gateway Sharing and the Web Dashboard that take a user name and password, and whether Gateway Sharing needs a command or data permission for the sharing user. -->
+
 ## Authentication Entries and Alerts
 
 Users and roles in the authentication section do two jobs. They decide who can log in, and they give Alerts and Effects the people to notify. A user or a role can have an `information` entry with a type, such as Email, and a value. An Alert distribution list can use these entries. An Effect, such as an email, then goes to a user or to every address of a role. The `_ASSIGNEE_EMAIL` variable holds the email address of the user to whom an item is assigned. It comes from the definition of that user.
