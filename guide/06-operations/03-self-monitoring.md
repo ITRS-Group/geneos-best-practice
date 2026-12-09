@@ -111,7 +111,7 @@ The Gateway shows its Netprobes in the `Netprobes` view of its own self-monitori
     </environment>
     ```
 
-2. **Define a sampler for the view.** Name it `Netprobes`. Use the same plug-in as the default sampler, and give the list to `expectRows`:
+2. **Define a sampler for the view.** Name it `Netprobes`, because the view takes the name of your sampler. Use the same plug-in as the default sampler, and give the list to `expectRows`:
 
     ```xml
     <sampler name="Netprobes">
@@ -135,11 +135,9 @@ The Gateway shows its Netprobes in the `Netprobes` view of its own self-monitori
     </gatewaySamplerOverride>
     ```
 
-    The sampler that you choose must use the same Gateway plug-in as the sampler that it replaces. This is the same method that the foundation Include file uses for its `Entities` sampler.
+    The sampler that you choose must use the same Gateway plug-in as the sampler that it replaces. The view has one row for each Netprobe that is connected, named after the Probe. An expected Netprobe that is not connected shows as an extra row with `Availability` set to `absent`. A Netprobe that is connected and expected shows `present`. The row for the Gateway itself, which is not in your list, has no value in `Availability`. This is the same method that the foundation Include file uses for its `Entities` sampler.
 
 4. **Add a rule for the result.** Raise a severity when `Availability` is `absent`. Put the rule in your site file, next to the foundation rules.
-
-<!-- CHECK: expectRows on the Gateway-probeData view. The ITRS documentation says that Expect Rows works for dataviews that a Netprobe publishes, and not for dataviews that the Gateway creates itself. Test that a missing probe shows as absent in the Netprobes view. Confirm the row names. -->
 
 >[!NOTE]
 >The Layer 1 Include file uses the same method for disks. Set `EXPECTED_PARTITIONS` to the list of partitions that must always be present, and the Disk view then shows a row for each of them. Use this method for any view where a missing row is a problem, such as a log file, a process or a mount point.

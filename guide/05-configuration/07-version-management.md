@@ -51,7 +51,7 @@ The Gateway supports two hooks. It selects a hook by the name of the file in the
 | Hook file | When the Gateway runs it | Typical use |
 | --- | --- | --- |
 | `validate-setup` | Each time the Gateway validates a setup: at start-up, on save, on rollback and when you send it a signal | Add your own checks and raise validation issues |
-| `post-setup-apply` | After the Gateway applies a new setup | Commit the change to Git and report the version |
+| `post-setup-apply` | After the Gateway applies a new setup, and also at start-up, when `_COMMENT` is `Gateway Startup` | Commit the change to Git and report the version |
 
 If a hook file does not exist, the Gateway does not run that hook. Hooks are available from Geneos GA3.0.22.
 
@@ -62,7 +62,7 @@ The Gateway gives information to each hook in environment variables.
 | Variable | Hook | Meaning |
 | --- | --- | --- |
 | `_SETUP` | `validate-setup` | The path to a temporary file that contains the merged setup as one XML document |
-| `_VALIDATE_TYPE` | `validate-setup` | The reason for validation, such as `Startup`, `Save` or `Rollback` |
+| `_VALIDATE_TYPE` | `validate-setup` | The reason for validation, such as `Startup`, `Save`, `Rollback` or `Validate` |
 | `_HOTSTANDBY_ROLE` and `_HOTSTANDBY_STATE` | `validate-setup` | The role and state of the Gateway in a hot standby pair |
 | `_FILES` | `post-setup-apply` | XML that lists each setup file, and whether the file is the main file, an include, pending or changed in the GSE |
 | `_COMMENT` | Both | The comment that the user entered in the GSE. This is blank when the setup did not change in the GSE |
@@ -127,7 +127,7 @@ geneos set gateway NAME options="-hooks-dir /opt/itrs/geneos/gateway/hooks"
 geneos restart gateway NAME
 ```
 
-<!-- CHECK: confirm the `options` instance parameter is the accepted way to pass -hooks-dir; `geneos show --validate` has its own hooks flag -->
+To run the `validate-setup` hook without a restart, use `geneos show gateway NAME --validate --hooks /opt/itrs/geneos/gateway/hooks`. The hook then receives `_VALIDATE_TYPE=Validate`.
 
 Use the same procedure for each Gateway on each server. A hot standby pair runs the hooks on both Gateways. Use a clone of the repository on each server, and push changes from the primary server only. <!-- CHECK: confirm post-setup-apply fires on a standby that applies a replicated setup -->
 
@@ -247,7 +247,7 @@ echo "</files></setup>"
 exit 0
 ```
 
-<!-- CHECK: confirm whether _FILES contains the XML text or a file path; the script handles both -->
+The `_FILES` variable contains the XML text and not a file path. It has a `files` element with a `file` element for each setup file. Each `file` has a `path`, and either a `main` element or an `include` element with the location of the include.
 
 Test the hook with the example files from the Gateway installation, and confirm that `git log` shows a new commit.
 

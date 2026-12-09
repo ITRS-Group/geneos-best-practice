@@ -308,7 +308,7 @@ These rules help the Include files in a large estate:
 
 * **Use Sampler Includes to share a Sampler.** The supplied Layer 3 files add their logs and processes to the `Logs` and `Processes` Samplers of Layer 2 with Sampler Includes. Each Managed Entity then has one `Logs` view and one `Processes` view, however many applications add to them.
 
-* **Fix the priority of Rules.** <!-- CHECK: confirm the effect of the priority of a Rule on which Rule wins. --> The supplied Rules all have the priority 10000. Give your own overriding Rules a different number, and keep the numbers in one scheme.
+* **Fix the priority of Rules.** Each Rule has a priority number. When two Rules set the same property of the same item, the Rule with the lower number wins. The supplied Rules use different numbers in different files, for example 1 in the foundation file, 5 and 1005 in Layer 1 and 10000 in Layers 2 and 3. Choose the priority of your own Rule on purpose, so that it is lower than the Rule that you want to override. Keep the numbers in one scheme.
 
 * **Comment the setup.** Explain the settings, especially in a template. Put a comment as the first item inside the element that it describes, so that the GSE shows it.
 

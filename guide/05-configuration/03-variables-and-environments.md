@@ -85,7 +85,9 @@ flowchart TD
   C -->|"not defined"| D
 ```
 
-A Sampler in a Sampler Include that is still not resolved repeats the search for the place where the Sampler Include is used. <!-- CHECK: how variables resolve in Rules and Actions. The ITRS scoping FAQ gives the order only for Samplers and Sampler Includes. Test a Rule that uses a variable that is defined in both a Type and a Managed Entity. -->
+A Sampler in a Sampler Include that is still not resolved repeats the search for the place where the Sampler Include is used.
+
+A Rule finds a variable in the same order. For example, define a variable in the Environment of a Type, on a Managed Entity and in the Operating Environment, and use it in a Rule. The Rule uses the value from the Environment of the Type. <!-- CHECK: this result comes from a test of one Rule. The ITRS scoping FAQ gives the order only for Samplers and Sampler Includes. Actions are not tested. -->
 
 ### Where an Override Does Not Work
 
@@ -239,7 +241,7 @@ flowchart TD
 
 * **Environment groups organize.** An environment group is a folder. It holds Environments, and it holds other environment groups. It has no variables, and it has no effect on which value a variable gets. Use groups to keep a long list of Environments in order, for example one group for each layer or for each region. The ITRS documentation says that groups improve the ease of setup management.
 
-* **Nested environments inherit.** An Environment can contain child Environments. A child inherits the variables of its parent, and it can define a variable again to change the value. Use nesting when a set of values has a natural "kind of" structure. For example, a `Database` Environment holds the shared values, and `MySQL` and `SQLServer` children hold the values that are different. You can then change a shared value in one place.
+* **Nested environments inherit.** An Environment can contain child Environments. A child inherits the variables of its parent. If the child defines the same variable again, the value of the child is used. If it does not, the value of the parent is used. Use nesting when a set of values has a natural "kind of" structure. For example, a `Database` Environment holds the shared values, and `MySQL` and `SQLServer` children hold the values that are different. You can then change a shared value in one place.
 
 When a Type or a Managed Entity refers to a child Environment, the search includes the variables that the child inherits.
 
@@ -247,7 +249,7 @@ Use these points when you design the structure:
 
 * **Do not use nesting only to organize.** A nested child changes which variables a name refers to. A group does not. If you only want a tidy list, use a group.
 
-* **Keep nesting shallow.** Use two or three levels. A reader must follow each level to find where a value comes from. The ITRS documentation does not set a limit on the depth. <!-- CHECK: confirm that a child Environment overrides the same variable in its parent, as the ITRS page describes inheritance but not the override rule for nested Environments. -->
+* **Keep nesting shallow.** Use two or three levels. A reader must follow each level to find where a value comes from. The ITRS documentation does not set a limit on the depth.
 
 * **Use one name pattern.** A good name shows the kind of set and its value, such as `Region - Tokyo` or `Tier - Production`. See [Naming Conventions](../04-planning/02-naming-conventions.md).
 

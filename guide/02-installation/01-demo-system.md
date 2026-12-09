@@ -85,7 +85,7 @@ A laboratory is useful only when you use it. These suggestions are in the order 
 
 * **Change the configuration.** Add a Managed Entity or an attribute in the setup, and see what changes. Write your own Include file and add it. See [Include Files](../05-configuration/02-include-files.md).
 
-* **Add a second Netprobe.** Use `geneos add netprobe NAME`, then add the Netprobe in the Gateway setup. <!-- CHECK: unverified --> A demo Gateway accepts only two Netprobes.
+* **Add a second Netprobe.** Use `geneos add netprobe NAME`, then add the Netprobe in the Gateway setup. A demo Gateway accepts only two Netprobes, and it must use the Gateway name `Demo Gateway`.
 
 * **Try the commands.** Do these tasks with no risk: stop, restart and examine components, replace certificates with `geneos tls`, and upgrade a component. See [Operations and Maintenance](../06-operations/01-operations-and-maintenance.md).
 
