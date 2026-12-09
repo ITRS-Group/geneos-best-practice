@@ -52,7 +52,7 @@ Each statement has a fixed identifier. You can use the identifier in your own st
 
 ## Who Does What
 
-The guides are for five roles. A role describes what a person does, not the job title. In a small organization, one person can have all of the roles. Find your role or roles in this list, and read the Audience label at the top of each guide:
+The guides are for five roles. A role describes what a person does, not the job title. In a small organization, one person can have all of the roles. Find your role or roles in this list. Then read the Audience label at the top of each guide:
 
 * The **System Administrator** maintains the hosts, network and accounts that Geneos runs on.
 

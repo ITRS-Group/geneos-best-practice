@@ -7,7 +7,7 @@ This guide shows how to use the `geneos` command to manage your ITRS Geneos envi
 
 ## Getting Started
 
-The `geneos` command must be installed. To check, run it at the command line:
+Install the `geneos` command. To check that it is installed, run it at the command line:
 
 ```bash
 $ geneos
@@ -77,14 +77,14 @@ geneos version v1.31.0
 To find the current release, see the [cordial repository on GitHub](https://github.com/ITRS-Group/cordial/releases).
 
 >[!NOTE]
->Future releases can include a command to check for later releases and to update itself. This needs access to GitHub from your server.
+>A later release can include a command that checks for newer releases and updates itself. This needs access to GitHub from your server.
 
 If the `geneos` command is not installed, follow the instructions on [GitHub](https://github.com/ITRS-Group/cordial/tree/main/tools/geneos#quick-start) to download and install it.
 
 >[!WARNING]
 >The `geneos` command only does operations as the user who runs it. Avoid commands that raise privileges, such as `sudo`. They usually do not give the result that you expect. Files that the command makes as `root` belong to `root`, and the Geneos user then cannot change them. By default, the command refuses to run as `root`.
 
-Very rarely, an advanced task needs `root`. In that case, add the global `--allow-root` flag to that one command, for example `sudo geneos --allow-root COMMAND`. The flag applies only to that command. Check the owner of the files that the command made, and correct it if needed. Avoid the global setting `geneos config set allow-root=true`. It applies to every user of that configuration file, and it is especially wrong in the shared `/etc/geneos/geneos.json`. Run the command as the Geneos user, whenever you can.
+Very rarely, an advanced task needs `root`. In that case, add the global `--allow-root` flag to that one command, for example `sudo geneos --allow-root COMMAND`. The flag applies only to that command. Check the owner of the files that the command made, and correct it if needed. Avoid the global setting `geneos config set allow-root=true`. It applies to every user of that configuration file, and it is not suitable for the shared `/etc/geneos/geneos.json`. Run the command as the Geneos user, whenever you can.
 
 ## Common Command Usage
 
@@ -118,7 +118,7 @@ The `geneos` command uses subcommands with flags and arguments, as many command-
 
 The `geneos` program works with a specific directory structure for the Geneos installation. This guide assumes that the installation is complete. For details on how to install the first environment, see the [Installation of Core Components](../02-installation/05-installing.md) guide.
 
-Geneos has a set of components. Each component does a different function in the Geneos architecture.
+Geneos has a set of components. Each component has a different function in the Geneos architecture.
 
 The `geneos` program distinguishes between a component type and a named instance of a component. Command documentation and examples call them `TYPE` and `NAME`.
 
@@ -205,7 +205,7 @@ These commands have many options. Learn these three options first.
 
 * **Watch logs.** The `--log` or `-l` flag for `geneos start` and `geneos restart` shows the log files of all the started instances. It shows them until you press CTRL-C. CTRL-C does not affect the running instances.
 
-* **Restart all.** The `--all` or `-a` flag for `geneos restart` starts all matching instances, even if they are stopped. This is useful for a set of instances, for example all Netprobes, when you must start them and also stop any running instances first.
+* **Restart all.** The `--all` or `-a` flag for `geneos restart` starts all matching instances, even if they are stopped. Use it for a set of instances, for example all Netprobes, when you must stop the running instances first and then start all of them.
 
 * **Override protection.** The `--force` or `-F` flag overrides protection labels. See the next section.
 
@@ -257,7 +257,7 @@ netprobe "host01_7036" new certificate and private key created
 netprobe "host01_7036" added, port 7036
 ```
 
-The command makes a certificate for the instance, unless you supply a certificate bundle with `--certs-bundle` or `-c`, or you used `--insecure` when you created the installation. To start the instance as soon as it exists, add `--start` or `-S`. Adding an instance that already exists is an error. To create an instance on a server that has no Geneos installation, use `geneos deploy` or `geneos init`.
+The command makes a certificate for the instance. It does not make one if you supply a certificate bundle with `--certs-bundle` or `-c`, or if you used `--insecure` when you created the installation. To start the instance as soon as it exists, add `--start` or `-S`. Adding an instance that already exists is an error. To create an instance on a server that has no Geneos installation, use `geneos deploy` or `geneos init`.
 
 ### `geneos deploy`
 
@@ -279,11 +279,11 @@ Follow these rules:
 
 * **Protected instances need `--protected`.** `geneos set` does not change a protected instance unless you add `--protected`. The command says so: `instance is protected, use --protected to act on it`.
 
-* **Use `unset` to remove a value.** Setting a basic parameter to an empty string can remove it, but do not rely on this. `unset` needs one `--key` or `-k` flag for each simple parameter. For an Include file, use `-i PRIORITY`. For a Gateway connection, use `-g NAME`.
+* **Use `unset` to remove a value.** Setting a basic parameter to an empty string can remove it, but avoid relying on this. `unset` needs one `--key` or `-k` flag for each simple parameter. For an Include file, use `-i PRIORITY`. For a Gateway connection, use `-g NAME`.
 
 * **Rebuild and reload if you need the change now.** The command rebuilds the configuration file for you, depending on the `config.rebuild` setting of the instance. Add `--rebuild` or `-r` to rebuild and reload after the change, even if the result is the same. Add `--force` or `-F` to rebuild an instance whose setting is `initial`.
 
-* **Keep secrets out of the clear.** Use `--secure` or `-s` for a parameter and `--secureenv` or `-E` for an environment variable. The command stores the value encoded with an AES key file. See [Authentication and Security](../03-security/02-authentication-and-security.md).
+* **Protect secrets.** Use `--secure` or `-s` for a parameter and `--secureenv` or `-E` for an environment variable. The command stores the value encoded with an AES key file. See [Authentication and Security](../03-security/02-authentication-and-security.md).
 
 * **Check the case.** The names of simple parameters are not case-sensitive, so `port` and `PORT` are the same. The names of structured parameters, such as environment variables and attributes, are case-sensitive.
 
@@ -304,7 +304,7 @@ Know these rules:
 
 * **Running instances stay.** Add `--stop` or `-S` to stop them first.
 
-Take a backup first if you can need the instance again. See [Hot Standby](../05-configuration/08-hot-standby.md) for `geneos backup`.
+Take a backup first if you might need the instance again. See [Hot Standby](../05-configuration/08-hot-standby.md) for `geneos backup`.
 
 ### `geneos rebuild`
 
@@ -314,7 +314,7 @@ If you change instance settings, rebuild the configuration files to include the 
 
 * `never`: the command never rebuilds the instance.
 
-* `initial`: the command builds the file one time. This is the default for Gateways. Use `--force` to rebuild it again.
+* `initial`: the command builds the file once. This is the default for Gateways. Use `--force` to rebuild it again.
 
 * `always`: the command rebuilds the file each time. This is the default for Self-Announcing Netprobes, Floating Netprobes and profiles.
 

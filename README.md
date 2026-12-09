@@ -100,15 +100,15 @@ The **guide** gives the topics in the order that you need them. The **reference*
 
 ## PDF Generation
 
-Build one PDF for each Markdown document in the top level, in `reference` and in the `guide` sections `01-introduction` to `06-operations` with:
+To build one PDF for each Markdown document in the top level, in `reference` and in the `guide` sections `01-introduction` to `06-operations`, run:
 
 ```shell
 make pdf
 ```
 
-The command writes the PDFs to `pdf/`. It uses the same Barlow font, GitHub alert handling, Mermaid support, print stylesheet and qpdf compression as Cordial. The files keep their Markdown base names and output structure. For example, `guide/05-configuration/02-include-files.md` becomes `pdf/guide/05-configuration/02-include-files.pdf`.
+The `make pdf` command writes the PDFs to `pdf/`. It uses the same Barlow font, GitHub alert handling, Mermaid support, print stylesheet and qpdf compression as Cordial. The files keep their Markdown base names and output structure. For example, `guide/05-configuration/02-include-files.md` becomes `pdf/guide/05-configuration/02-include-files.pdf`.
 
-Other subdirectories are opt-in until they are ready for publication. To include more directories recursively, set a colon-separated list:
+The build does not include other subdirectories until they are ready for publication. To include more directories recursively, set a colon-separated list:
 
 ```shell
 make pdf PDF_SUBDIRS='guide/06-operations'

@@ -1,7 +1,7 @@
 # Geneos Best Practice Reference
 
 >[!NOTE]
->**Audience:** Everyone. These pages hold the detail that the [guide](../README.md) does not include, so that you can read the guide from start to finish without a stop.
+>**Audience:** Everyone. These pages hold the detail that the [guide](../README.md) does not include, so that you can read the guide from start to finish without interruption.
 
 * [Roles and Responsibilities](./roles-and-responsibilities.md): who does what, with the full responsibility matrix.
 

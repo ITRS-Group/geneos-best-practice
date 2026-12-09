@@ -12,7 +12,7 @@ Active Times let you control your monitoring across the working day and over lon
 
 Avoid Active Times in this case:
 
-* **File-content based [Samplers](../../reference/glossary.md#sampler).** File-content based Samplers (for example FKM, Statetracker, FIX Analyser 2 and Message Tracker) must not have Active Times at the Sampler level. Where possible, apply Active Times to plugin-specific settings. When a Sampler is outside its Active Time, Geneos does not turn it off. It suspends the Sampler, which means that Geneos skips each sample. The Sampler does not advance the read position in a file. When the Sampler is active again, it reads the file from the previous position. This almost always causes the Sampler to process activity that it must not process.
+* **File-content based [Samplers](../../reference/glossary.md#sampler).** File-content based Samplers (for example File Keyword Monitor (FKM), Statetracker, FIX Analyser 2 and Message Tracker) must not have Active Times at the Sampler level. Where possible, apply Active Times to plugin-specific settings. When a Sampler is outside its Active Time, Geneos does not turn it off. It suspends the Sampler, which means that Geneos skips each sample. The Sampler does not advance the read position in a file. When the Sampler is active again, it reads the file from the previous position. This almost always causes the Sampler to process activity that it must not process.
 
     For some plugins, such as Statetracker, the only Active Time is at the Sampler level. In these cases, focus on the Rules that changes in the data trigger.
 
@@ -22,7 +22,7 @@ Avoid Active Times in this case:
 >[!TIP]
 >**BP-AT-1:** In shared Include files, refer to an Active Time by a variable name. Set the value of the variable for each region on the Managed Entity, on a group, or in an Environment, and give every variable a default. Do not copy the monitoring configuration for each region.
 
-The same application often has different working hours in different places. A set of processes can be busy from 08:00 to 18:00 in London, in the same hours in Frankfurt, and at a different time of day in Tokyo. The monitoring is the same in all three places. Only the hours are different. If you write the hours into the Sampler or the Rule, you need a copy of the configuration for each region, and the copies drift apart.
+The same application often has different working hours in different places. A set of processes can be busy from 08:00 to 18:00 in London, in the same hours in Frankfurt, and at a different time of day in Tokyo. The monitoring is the same in all three places. Only the hours are different. If you write the hours into the Sampler or the Rule, you need a copy of the configuration for each region, and the copies become different.
 
 An Active Time variable keeps the difference in the data. The shared, versioned Include file says "use the active time that the variable names". Each Managed Entity then supplies its own value. You can change the hours of one region, or add a new region, without a change to the monitoring Include file.
 
@@ -120,7 +120,7 @@ A Rule can use an Active Time in two ways. They are different, and you can use b
 | Use it for | A Rule that applies only in some hours. | A Rule that uses different thresholds or different results at different times. |
 | Variable | Yes. The same variable on each Managed Entity gives a different Active Time to the same Rule. | Yes. Use `$(NAME)`. |
 
-**The Active Time of the Rule.** Set the Active Time of a Rule in its Advanced settings. Use a variable here, so that one Rule serves Managed Entities in different regions. Add the variable to each Managed Entity that the Rule covers. By default, the Active Time of a Rule also decides the active state of the cells that it targets. You can turn this off for each Rule with the "Active time affects cell" setting. <!-- CHECK: the Gateway reference names this setting activeStateAffectsCell. Confirm the name that the GSE shows. -->
+**The Active Time of the Rule.** Set the Active Time of a Rule in its Advanced settings. Use a variable here, so that one Rule serves Managed Entities in different regions. Add the variable to each Managed Entity that the Rule covers. By default, the Active Time of a Rule also decides the active state of the cells that it targets. To turn this off for a Rule, use the "Active time affects cell" setting. <!-- CHECK: the Gateway reference names this setting activeStateAffectsCell. Confirm the name that the GSE shows. -->
 
 **`within activetime`.** Use it to test the time inside the Rule code. The Active Time can have a name or can be a variable:
 
@@ -188,7 +188,7 @@ The names are regions and not country codes. The calendar names show the country
 
 <a id="bp-at-3"></a>
 >[!TIP]
->**BP-AT-3:** Check every holiday calendar before use. Copy any calendar that is disabled, or that you must change, to your own Include file under a different name. Never edit the supplied files.
+>**BP-AT-3:** Check every holiday calendar before use. Copy any calendar that is disabled, or that you must change, to your own Include file under a different name. Avoid editing the supplied files.
 
 The supplied files are read-only, and a later version replaces them. A copy that you own keeps your changes safe. The calendars that have Low-confidence source data are supplied disabled, because their dates are not certain. See [Use a Disabled or Changed Calendar](#use-a-disabled-or-changed-calendar).
 
@@ -258,11 +258,11 @@ Use these rules:
 
 * **Choose public or exchange.** A public calendar and an exchange calendar can both apply to one place. If you refer to both, Geneos switches off monitoring for the dates of both. Choose only the exchange calendar if trading continues on a public holiday.
 
-* **Think about the time zone.** An exchange calendar uses the time zone of its exchange. This can be different from the time zone of your office.
+* **Check the time zone.** An exchange calendar uses the time zone of its exchange. This can be different from the time zone of your office.
 
 * **Use one schedule for each team.** Refer to the calendars from a few named Active Times, such as one for each region of support. Then use those Active Times in your Rules and Samplers. A change then happens in one place.
 
-Calendar time zones need the Gateway to control the Active Times of its Samplers. The older Netprobe-side scheduling does not support them. If you use `itrs.layer0.foundation.xml`, the setting is already on. If not, set it in the `activeTimes` section of your Gateway setup. Add it to the section if you have one, and do not make a second section:
+Calendar time zones need the Gateway to control the Active Times of its Samplers. The older Netprobe-side scheduling does not support them. If you use `itrs.layer0.foundation.xml`, the setting is already on. If not, set it in the `activeTimes` section of your Gateway setup. If the section exists, add the setting to it. Do not make a second section:
 
 ```xml
 <activeTimes>
@@ -291,7 +291,7 @@ Use the same method for a calendar that you must change, and for days that are s
 
 ### Keep the Calendars Current
 
-The calendars run out. A year without dates is not a statement that there are no holidays. Check the coverage regularly, and install a new snapshot when one is available:
+The calendars end. A year without dates is not a statement that there are no holidays. Check the coverage regularly, and install a new snapshot when one is available:
 
 * **Status view.** Each regional file has an optional Type, for example `Layer 0 - Holidays Status - Europe and UK`. Add it to a Managed Entity on the virtual probe of the Gateway. It shows the confidence of each calendar, when it was gathered, the last date that it holds, and whether it is active today. Its rules warn about a calendar that is close to its end, a calendar that has ended, and a calendar that nobody has refreshed for some time. Your own copies do not appear in the view.
 

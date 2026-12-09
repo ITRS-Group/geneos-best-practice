@@ -44,7 +44,7 @@ Use a generic user in test systems, where many people must log in with no admini
 
 <a id="bp-auth-1"></a>
 >[!TIP]
->**BP-AUTH-1:** Turn authentication on in every production Gateway, and replace or remove the catch-all `generic` administrator user before the Gateway starts to monitor production. Give each person a named user, or use Single Sign-On.
+>**BP-AUTH-1:** Enable authentication in every production Gateway, and replace or remove the catch-all `generic` administrator user before the Gateway starts to monitor production. Give each person a named user, or use Single Sign-On.
 
 A catch-all administrator means that no one is accountable for a change, because everyone has full access. Named users give an audit trail, and they let you give each person only the access that the person needs.
 
@@ -64,7 +64,7 @@ Restrict the file permissions of the authentication file, because it can contain
 
 A local user is a user that the Gateway holds, with a password in the setup. Store the password in the encoded form, which uses the AES key file of the Gateway. Avoid storing it in plain text. Put users in user groups, and give each group a role property. Avoid giving permissions to each user. This keeps the number of rules small, and a new person needs only a group.
 
-A local user suits a small system, a service account and the break-glass account. It does not suit a large organization. Each person needs a separate password, and the process of your organization for people who join or leave does not reach it.
+A local user suits a small system, a service account and the break-glass account. It does not suit a large organization. Each person needs a separate password. The joiner and leaver process of your organization does not cover it.
 
 ## Single Sign-On
 
@@ -78,10 +78,10 @@ There are two ways to provide SSO:
 
 | Option | What it is | Choose it when |
 | ------ | ---------- | -------------- |
-| SSO Agent | A separate Java program, supplied by ITRS, that authenticates users against a directory, such as Windows Active Directory or Oracle Unified Directory. | You use Geneos without ITRS Analytics. |
+| SSO Agent | A separate Java program, supplied by ITRS, that authenticates users against a directory, such as Windows Active Directory (AD) or Oracle Unified Directory. | You use Geneos without ITRS Analytics. |
 | Identity management in ITRS Analytics | The IAM service that is part of ITRS Analytics. | You already run ITRS Analytics, and want one identity service for both. |
 
-For either option, switch on SSO on each Gateway with the public key of the identity provider. The Gateway setup has a Single Sign On section under Authentication. Add the public key in the `jwt` > `publicKey` setting. The Gateway uses the key to check the signature of the token. The token is a JSON Web Token (JWT) that the Active Console or the Web Dashboard sends from the SSO Agent or ITRS Analytics. The public key is the only setting that SSO login needs. The Active Console and the Web Dashboard then send users to the login page of the identity provider.
+For either option, enable SSO on each Gateway with the public key of the identity provider. The Gateway setup has a Single Sign On section under Authentication. Add the public key in the `jwt` > `publicKey` setting. The Gateway uses the key to check the signature of the token. The token is a JSON Web Token (JWT) that the Active Console or the Web Dashboard sends from the SSO Agent or ITRS Analytics. The public key is the only setting that SSO login needs. The Active Console and the Web Dashboard then send users to the login page of the identity provider.
 
 The Gateway needs the address (URL) of the SSO Agent only when it must ask the SSO Agent for information. Examples are a command that runs with the REST Command API as an SSO user, and a list of the users that have a role property. For that, the Gateway must also authenticate itself to the SSO Agent. The list of the users that have a role property needs both the URL and a public key.
 
@@ -101,19 +101,19 @@ A key is either a PEM block with the `BEGIN PUBLIC KEY` and `END PUBLIC KEY` lin
 
 Two points need care:
 
-* **Data permissions.** Data permissions are off by default, so every user who can connect can see data. If you set `enableDataPermissions` to true (Authentication > Advanced), a user can connect and view Dataviews only if a role or user grants the `view` data permission. This applies to every user, including SSO users. Plan the roles before you switch it on.
+* **Data permissions.** Data permissions are off by default, so every user who can connect can see data. If you set `enableDataPermissions` to true (Authentication > Advanced), a user can connect and view Dataviews only if a role or user grants the `view` data permission. This applies to every user, including SSO users. Plan the roles before you enable it.
 
 * **Key changes.** A change to the public key on the Gateway drops every SSO connection. Plan the change, and do it in a quiet period. When you migrate or rotate keys, add a key and keep the old key. The ITRS documentation says that keeping both keys allows key rotation without dropped sessions.
 
 ### Mapping Directory Groups to Roles
 
-With the SSO Agent, the default mapping is from a directory group, such as an Active Directory (AD) group, to a role property of the same name. The match is case-sensitive. A user who is in the AD group `GeneosOperators` gets the role property `GeneosOperators`. The Gateway then gives the user the roles that hold this role property.
+With the SSO Agent, the default mapping is from a directory group, such as an AD group, to a role property of the same name. The match is case-sensitive. A user who is in the AD group `GeneosOperators` gets the role property `GeneosOperators`. The Gateway then gives the user the roles that hold this role property.
 
 Two points follow from the default mapping:
 
 * **Name the groups to match.** Create the role property on the Gateway with the exact name of the directory group, including the capital letters. A property that differs only in case does not match, and the user gets no access from it.
 
-* **Keep the default.** The SSO Agent configuration can change the mapping, but this is rarely done. A changed mapping is a hidden rule that the next person must find. Change it only if your directory cannot hold groups with suitable names.
+* **Keep the default.** The SSO Agent configuration can change the mapping, but few sites do this. A changed mapping is a hidden rule that the next person must find. Change it only if your directory cannot hold groups with suitable names.
 
 With the identity management service in ITRS Analytics, which uses Keycloak, the mapping works in the same way. A role in the service maps directly to a role property of the same name on the Gateway. Use the same rules: match the name exactly, including the case, and keep the default mapping.
 
@@ -125,7 +125,7 @@ With the identity management service in ITRS Analytics, which uses Keycloak, the
 >[!TIP]
 >**BP-AUTH-3:** If your policy allows it, keep one local administrator account for emergencies, even when you use Single Sign-On. Protect its password, monitor its use, and test it regularly.
 
-If the identity provider is not available, nobody can log in with SSO, and nobody can correct the problem on the Gateway. A local administrator with a password does not depend on the identity provider, so it gives access in this case. It is called a break-glass account.
+If the identity provider is not available, nobody can log in with SSO, and nobody can correct the problem on the Gateway. A local administrator with a password does not depend on the identity provider, so it gives access in this case. This is a break-glass account.
 
 Treat it as a controlled exception:
 
@@ -147,7 +147,7 @@ Most login failures come from small mistakes in the user definition. Do these st
 
 2. **Compare the name.** Check the spelling of the user name and the domain against the user definition. Add the user, and give it a role, if the definition is missing.
 
-3. **Check case.** User names are case sensitive by default. Switch on *Case insensitive usernames* in the Advanced tab of Authentication, or type the exact case.
+3. **Check case.** User names are case sensitive by default. Enable *Case insensitive usernames* in the Advanced tab of Authentication, or type the exact case.
 
 4. **Check the permissions.** The role must allow setup access to every file that the Gateway uses. A warning about insufficient permissions is normal when you first set up authentication.
 
@@ -172,7 +172,7 @@ A permission is one of four types:
 | `data` | Which data a user can see. It takes effect only when `enableDataPermissions` is on. | `none`, `view` |
 | `sections` | Which sections of the setup a user can edit. It takes effect only when `enableSectionPermissions` is on. | Selected or all except selected |
 
-A user with no permissions can only view monitoring data. Permissions pass down to child items unless you override them. The next table shows a starting point for the Geneos roles in these guides. Adapt it to your organization.
+A user with no permissions can only view monitoring data. Permissions apply to child items unless you override them. The next table shows a starting point for the Geneos roles in these guides. Adapt it to your organization.
 
 | Geneos role | Role in the Gateway | Access |
 | ----------- | ------------------- | ------ |
@@ -189,7 +189,7 @@ Give access to the authentication file only to the Geneos Administrators. Otherw
 
 <a id="bp-auth-5"></a>
 >[!TIP]
->**BP-AUTH-5:** For each program that connects to a Gateway without a person, make a separate local read-only user that does not use SSO. Give each user its own long, random password. Never share one account between programs.
+>**BP-AUTH-5:** For each program that connects to a Gateway without a person, make a separate local read-only user that does not use SSO. Give each user its own long, random password. Avoid sharing one account between programs.
 
 Some programs read monitoring data and have no person to log in through the identity provider. Three are common:
 
@@ -211,7 +211,7 @@ A separate account for each program gives you these benefits:
 
 Follow these steps:
 
-1. **Use the read-only group and role.** Put the accounts in the `ReadOnly` user group of the authentication template, and give them the `ReadOnly` role property. The template role has no command access and no setup access. Data permissions are off by default, so the user can view data. If you switch on `enableDataPermissions`, give the `ReadOnly` role the `view` data permission for the data that the programs need. See [Roles and Access Control](#roles-and-access-control). The template has a disabled `GWSharing` example for the third account.
+1. **Use the read-only group and role.** Put the accounts in the `ReadOnly` user group of the authentication template, and give them the `ReadOnly` role property. The template role has no command access and no setup access. Data permissions are off by default, so the user can view data. If you enable `enableDataPermissions`, give the `ReadOnly` role the `view` data permission for the data that the programs need. See [Roles and Access Control](#roles-and-access-control). The template has a disabled `GWSharing` example for the third account.
 
 1. **Name each account for its program.** For example `GWSharing`, `Snapshot` and `WebDashboard`. Use the rules in [Naming Conventions](../04-planning/02-naming-conventions.md). Avoid a name that shows a person.
 
@@ -223,7 +223,7 @@ Follow these steps:
 
 1. **Put the password in a vault.** The program that connects needs the clear password. Keep it in a vault, and give the program its own copy through a secret store or an environment variable. Do not put it in a script or a file under version control.
 
-1. **Put the encoded password in the Gateway.** Encode the password with the AES key file of the Gateway, so that the setup file does not hold it in clear text. Read the password from the standard input, and remove the new line from it, because the command does not remove spaces:
+1. **Put the encoded password in the Gateway.** Encode the password with the AES key file of the Gateway, so that the setup file does not hold it in clear text. Read the password from the standard input. Remove the new line from it, because the command does not remove spaces:
 
    ```bash
    printf '%s' "$PASSWORD" | geneos aes encode -k /path/to/gateway.aes -s -
@@ -265,7 +265,7 @@ Follow these steps:
 
 ## Authentication Entries and Alerts
 
-Users and roles in the authentication section do two jobs. They decide who can log in, and they give Alerts and Effects the people to notify. A user or a role can have an `information` entry with a type, such as Email, and a value. An Alert distribution list can use these entries. An Effect, such as an email, then goes to a user or to every address of a role. The `_ASSIGNEE_EMAIL` variable holds the email address of the user to whom an item is assigned. It comes from the definition of that user.
+Users and roles in the authentication section do two jobs. They decide who can log in, and they give Alerts and Effects the people to notify. A user or a role can have an `information` entry with a type, such as Email, and a value. An Alert distribution list can use these entries. An Effect, such as an email, then goes to a user or to every address of a role. The `_ASSIGNEE_EMAIL` variable holds the email address of the assignee of an item. It comes from the definition of that user.
 
 For this reason, define users even where authentication is off. A Gateway that does not ask anyone to log in can still hold the users and roles that an Alert uses. The reference from an Alert to a user is case sensitive, so type the exact name of the user.
 
@@ -299,7 +299,7 @@ These facts explain how the password works:
 
 Choose where the password is stored so that your policy holds. If you set it only on the Netprobe, through `ENCODED_PASSWORD`, nobody can change it from the Gateway. This suits a host that a different team owns.
 
-If you do not set `ALLOW_ENCODED_PASSWORD_DOWNLOAD`, the Gateway can usually set the Netprobe password. The ITRS documentation does not state the default in one place, and the Gateway documentation for some releases says that the Gateway can set the password only when the variable is set. Set the variable explicitly on each Netprobe, so that your policy does not depend on the release. Set it to false to allow only `ENCODED_PASSWORD` on the Netprobe.
+If you do not set `ALLOW_ENCODED_PASSWORD_DOWNLOAD`, the Gateway can usually set the Netprobe password. The ITRS documentation does not state the default in one place. The Gateway documentation for some releases says that the Gateway can set the password only when the variable is set. Set the variable explicitly on each Netprobe, so that your policy does not depend on the release. Set it to false to allow only `ENCODED_PASSWORD` on the Netprobe.
 
 See [Set passwords on Netprobe commands](https://docs.itrsgroup.com/docs/geneos/6.6.0/security/access-controls/set-passwords-on-netprobe-commands/index.html) and the ITRS support article [Why do I get an invalid password error when running an action on the Netprobe?](https://docs.itrsgroup.com/docs/faq/zendesk/articles/115004022485-Geneos-Netprobe-Why-do-I-get-an-invalid-password-error-when-running-an-action-on-the-Netprobe).
 
@@ -323,7 +323,7 @@ Check the Toolkit plugin first. Its settings can write a script to the host. Thi
 
 * **Secure mode and trusted Gateways.** Accept only Transport Layer Security (TLS) connections, and only from your Gateways. See [Installing Endpoint Agents](../02-installation/06-installing-endpoints.md).
 
-* **Command permissions.** The Gateway setup has permissions for each Netprobe, `RMSGET`, `RMSPUT` and `RMSEXEC`, which are all off by default. Switch on only the permissions that you need.
+* **Command permissions.** The Gateway setup has permissions for each Netprobe, `RMSGET`, `RMSPUT` and `RMSEXEC`, which are all off by default. Enable only the permissions that you need.
 
 * **Account privileges.** Run the Netprobe under an account that has no extra privileges. Give the account access only to the data that its Samplers read.
 

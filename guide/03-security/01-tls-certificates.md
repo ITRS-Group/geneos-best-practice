@@ -49,13 +49,13 @@ flowchart TB
 
 A private key proves the identity of a component. Anyone who has the key can impersonate the component. Anyone who has a copy of a signing key can issue certificates that your environment trusts.
 
-A certificate is not a secret. It is public information, and any account can read a file that holds only certificates. This includes the trust bundle, `ca-bundle.pem`, and the root and signing certificates. Only the private keys need protection. Protect a file that holds a certificate and a key together, such as a PEM bundle or a Personal Information Exchange (PFX) file. The key makes the whole file secret.
+A certificate is not a secret. It is public information, and any account can read a file that holds only certificates. This includes the trust bundle, `ca-bundle.pem`, and the root and signing certificates. Only the private keys need protection. Protect a file that holds a certificate and a key together, such as a Privacy Enhanced Mail (PEM) bundle or a Personal Information Exchange (PFX) file. The key makes the whole file secret.
 
 By default, a new installation uses TLS. Each instance uses these parameters:
 
 | Parameter | Meaning |
 | --------- | ------- |
-| `tls.certificate` | The path to the instance certificate file (Privacy Enhanced Mail (PEM) format). |
+| `tls.certificate` | The path to the instance certificate file (PEM format). |
 | `tls.privatekey` | The path to the private key for the certificate. |
 | `tls.ca-bundle` | The path to the trust bundle. By default this is the shared `ca-bundle.pem` file. |
 | `tls.verify` | Controls whether the instance verifies the certificates of the servers that it connects to. |
@@ -135,7 +135,7 @@ geneos tls init
 
 The command creates the root certificate, the signing certificate and certificates for existing instances. It does not rebuild the configuration of the instances. If the root and signing files already exist, the command does not replace them unless you use `--force`. With `--force`, the command keeps the old files with the suffix `.old`. The certificates that the old root issued then show as `external` in `geneos tls list -l`.
 
-To renew only the signing certificate, use `geneos tls renew --signing`. Do not run `geneos tls init --force` for this.
+To renew only the signing certificate, use `geneos tls renew --signing`. Avoid `geneos tls init --force` for this.
 
 ## `geneos tls list` (alias `geneos tls ls`)
 
@@ -281,7 +281,7 @@ geneos backup --tls --shared all
 ```
 
 >[!NOTE]
->`geneos backup` does not save the certificates and private keys of instances unless you use the `--tls` option. Without the option, the backup leaves out the certificate, private key and trust bundle files that the `tls.certificate`, `tls.privatekey` and `tls.ca-bundle` parameters of each instance name. With `--shared`, the backup also leaves out all `.pem`, `.key` and `.crt` files in the shared directories. The backup always saves the global `tls` directory. It contains the shared trust bundle (`ca-bundle.pem`) and only public certificates. The backup never includes the root and signing certificates and keys, because they are outside the installation directory. Use `geneos tls export` to keep a copy of the signing bundle. Keep the root private key (`rootCA.key`) in a secure, offline location. If you use `--tls`, protect the backup file, because it then contains private keys.
+>`geneos backup` does not save the certificates and private keys of instances unless you use the `--tls` option. Without the option, the backup leaves out the certificate, private key and trust bundle files of each instance. The `tls.certificate`, `tls.privatekey` and `tls.ca-bundle` parameters name these files. With `--shared`, the backup also leaves out all `.pem`, `.key` and `.crt` files in the shared directories. The backup always saves the global `tls` directory. It contains the shared trust bundle (`ca-bundle.pem`) and only public certificates. The backup never includes the root and signing certificates and keys, because they are outside the installation directory. Use `geneos tls export` to keep a copy of the signing bundle. Keep the root private key (`rootCA.key`) in a secure, offline location. If you use `--tls`, protect the backup file, because it then contains private keys.
 
 ## `geneos tls import`
 
@@ -316,7 +316,7 @@ Check these points when you use the command. They are in the order that you meet
 
 * **Validation.** The bundle must contain a trust chain from the certificate to a root, and the private key must match the certificate. If not, the command rejects the bundle. The command adds the root certificates in the bundle to the trust bundle.
 
-* **Instance replacement.** By default, the command replaces an instance certificate only if the local root issued it, or if the root that issued the new certificate also issued it (for example, a renewed certificate from your CA). The command skips other instances and reports them. Use `--force` (`-F`) to replace them. The `Origin` column of `geneos tls list -l` shows the issuer.
+* **Instance replacement.** By default, the command replaces an instance certificate in two cases only. The local root issued the old certificate, or the same root issued the old and the new certificate (for example, a renewed certificate from your CA). The command skips other instances and reports them. Use `--force` (`-F`) to replace them. The `Origin` column of `geneos tls list -l` shows the issuer.
 
 * **Signing bundle.** When you import a signing bundle, the root in the bundle replaces the local root certificate. The command refuses if the old local root has a private key, or if the new root is different, unless you use `--force`. The command keeps the old files with the suffix `.old`.
 
@@ -414,7 +414,7 @@ Follow these points to keep the bundle correct:
 
 * **Automatic additions.** Every `geneos tls import` adds the root certificate of the imported bundle to the trust bundle, if the root is not there already. The command adds only the root, and not the intermediate certificates or the private key. For example, you import a certificate that your corporate CA issued, and the file holds the full chain up to the root. The corporate root then joins the trust bundle with no extra step.
 
-* **Changes.** To add a root without importing a certificate, use `geneos tls import --roots-only`. Do not edit the file by hand.
+* **Changes.** To add a root without importing a certificate, use `geneos tls import --roots-only`. Avoid editing the file by hand.
 
 * **Cleanup.** Run `geneos tls sync` to remove expired roots and to rebuild the Java truststore, `ca-bundle.db`.
 

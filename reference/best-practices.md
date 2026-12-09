@@ -104,7 +104,7 @@ This index lists every numbered best practice statement in the guides, grouped b
 
 ## Authentication
 
-1. Turn authentication on in every production Gateway, and replace or remove the catch-all `generic` administrator user before the Gateway starts to monitor production. Give each person a named user, or use Single Sign-On. ([BP-AUTH-1](../guide/03-security/02-authentication-and-security.md#bp-auth-1))
+1. Enable authentication in every production Gateway, and replace or remove the catch-all `generic` administrator user before the Gateway starts to monitor production. Give each person a named user, or use Single Sign-On. ([BP-AUTH-1](../guide/03-security/02-authentication-and-security.md#bp-auth-1))
 
    _Roles: Geneos Administrator, System Administrator_
 
@@ -120,7 +120,7 @@ This index lists every numbered best practice statement in the guides, grouped b
 
    _Roles: Geneos Administrator, Monitoring Engineer_
 
-5. For each program that connects to a Gateway without a person, make a separate local read-only user that does not use SSO. Give each user its own long, random password. Never share one account between programs. ([BP-AUTH-5](../guide/03-security/02-authentication-and-security.md#bp-auth-5))
+5. For each program that connects to a Gateway without a person, make a separate local read-only user that does not use SSO. Give each user its own long, random password. Avoid sharing one account between programs. ([BP-AUTH-5](../guide/03-security/02-authentication-and-security.md#bp-auth-5))
 
    _Roles: Geneos Administrator, System Administrator_
 
@@ -132,7 +132,7 @@ This index lists every numbered best practice statement in the guides, grouped b
 
 ## Naming Conventions
 
-1. Choose one name pattern for each kind of item, write it down, and use it for every item of that kind. Use plain ASCII characters, avoid spaces in names that leave Geneos or that people type, and do not put changeable information, such as a version, a date or a person, in a name. ([BP-NAME-1](../guide/04-planning/02-naming-conventions.md#bp-name-1))
+1. Choose one name pattern for each kind of item, write it down, and use it for every item of that kind. Use plain ASCII characters, avoid spaces in names that leave Geneos or that people type, and avoid changeable information, such as a version, a date or a person, in a name. ([BP-NAME-1](../guide/04-planning/02-naming-conventions.md#bp-name-1))
 
    _Roles: Monitoring Engineer, Geneos Administrator_
 
@@ -148,7 +148,7 @@ This index lists every numbered best practice statement in the guides, grouped b
 
    _Roles: Monitoring Engineer, Geneos Administrator_
 
-5. To override an item from another Include file, such as a Sampler or a Rule, give your item the same name and put it at the same path through the groups. Never use the same name for a different item at a different path. ([BP-NAME-5](../guide/04-planning/02-naming-conventions.md#bp-name-5))
+5. To override an item from another Include file, such as a Sampler or a Rule, give your item the same name and put it at the same path through the groups. Avoid using the same name for a different item at a different path. ([BP-NAME-5](../guide/04-planning/02-naming-conventions.md#bp-name-5))
 
    _Roles: Monitoring Engineer, Geneos Administrator_
 
@@ -242,7 +242,7 @@ This index lists every numbered best practice statement in the guides, grouped b
 
    _Roles: Monitoring Engineer, Geneos Administrator_
 
-5. Keep the five categories of Include file separate. Never edit a functional Include file. Put your own settings in a shared configuration file, or in a local configuration file for one Gateway. ([BP-INC-5](../guide/05-configuration/02-include-files.md#bp-inc-5))
+5. Keep the five categories of Include file separate. Avoid editing a functional Include file. Put your own settings in a shared configuration file, or in a local configuration file for one Gateway. ([BP-INC-5](../guide/05-configuration/02-include-files.md#bp-inc-5))
 
    _Roles: Monitoring Engineer, Geneos Administrator_
 
@@ -268,7 +268,7 @@ This index lists every numbered best practice statement in the guides, grouped b
 
    _Roles: Monitoring Engineer_
 
-3. Create an Environment for each set of values that many Managed Entities share, such as a region, a tier or a kind of application. Do not create an Environment for each monitored endpoint. Put the values of one endpoint on its Managed Entity. ([BP-VAR-3](../guide/05-configuration/03-variables-and-environments.md#bp-var-3))
+3. Create an Environment for each set of values that many Managed Entities share, such as a region, a tier or a kind of application. Avoid creating an Environment for each monitored endpoint. Put the values of one endpoint on its Managed Entity. ([BP-VAR-3](../guide/05-configuration/03-variables-and-environments.md#bp-var-3))
 
    _Roles: Monitoring Engineer_
 
@@ -282,7 +282,7 @@ This index lists every numbered best practice statement in the guides, grouped b
 
    _Roles: Monitoring Engineer_
 
-3. Check every holiday calendar before use. Copy any calendar that is disabled, or that you must change, to your own Include file under a different name. Never edit the supplied files. ([BP-AT-3](../guide/05-configuration/04-active-times.md#bp-at-3))
+3. Check every holiday calendar before use. Copy any calendar that is disabled, or that you must change, to your own Include file under a different name. Avoid editing the supplied files. ([BP-AT-3](../guide/05-configuration/04-active-times.md#bp-at-3))
 
    _Roles: Monitoring Engineer_
 
@@ -306,7 +306,7 @@ This index lists every numbered best practice statement in the guides, grouped b
 
 ## Upgrades and Releases
 
-1. Use one symbolic base version for each stage, for example `active_test` and `active_prod`. Install a release one time, test it on the test base, and then move the production base to the same release. ([BP-UPG-1](../guide/06-operations/02-upgrades-and-releases.md#bp-upg-1))
+1. Use one symbolic base version for each stage, for example `active_test` and `active_prod`. Install a release once, test it on the test base, and then move the production base to the same release. ([BP-UPG-1](../guide/06-operations/02-upgrades-and-releases.md#bp-upg-1))
 
    _Roles: Geneos Administrator, System Administrator_
 
@@ -332,7 +332,7 @@ This index lists every numbered best practice statement in the guides, grouped b
 
    _Roles: Geneos Administrator, System Administrator_
 
-3. Install both Gateways of a pair in the same Geneos directory (`GENEOS_HOME`), for example `/opt/itrs/geneos`, with the same operating system account. Give the directory to `geneos init` on the command, and do not use a different directory on the standby server. ([BP-HS-3](../guide/05-configuration/08-hot-standby.md#bp-hs-3))
+3. Install both Gateways of a pair in the same Geneos directory (`GENEOS_HOME`), for example `/opt/itrs/geneos`, with the same operating system account. Give the directory on the `geneos init` command line, and avoid a different directory on the standby server. ([BP-HS-3](../guide/05-configuration/08-hot-standby.md#bp-hs-3))
 
    _Roles: Geneos Administrator, System Administrator_
 
@@ -354,7 +354,7 @@ This index lists every numbered best practice statement in the guides, grouped b
 
    _Roles: Geneos Administrator, System Administrator_
 
-2. Treat every Netprobe that is not connected as an alert. Do not hide it, snooze it for a long time, or let the Gateway forget it. Keep a list of the agents that you expect, and alert on any that are missing. ([BP-MH-2](../guide/06-operations/03-self-monitoring.md#bp-mh-2))
+2. Treat every Netprobe that is not connected as an alert. Avoid hiding it, snoozing it for a long time, or letting the Gateway forget it. Keep a list of the agents that you expect, and alert on any that are missing. ([BP-MH-2](../guide/06-operations/03-self-monitoring.md#bp-mh-2))
 
    _Roles: Geneos Administrator, Monitoring Engineer_
 
@@ -362,7 +362,7 @@ This index lists every numbered best practice statement in the guides, grouped b
 
    _Roles: Geneos Administrator, System Administrator_
 
-4. Act on the Gateway self-monitoring alerts for the license, the hot standby pair, the database connection and the connections to other systems. Do not remove or lower them. ([BP-MH-4](../guide/06-operations/03-self-monitoring.md#bp-mh-4))
+4. Act on the Gateway self-monitoring alerts for the license, the hot standby pair, the database connection and the connections to other systems. Avoid removing or lowering them. ([BP-MH-4](../guide/06-operations/03-self-monitoring.md#bp-mh-4))
 
    _Roles: Geneos Administrator_
 

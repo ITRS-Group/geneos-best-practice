@@ -14,7 +14,7 @@
 >[!TIP]
 >**BP-GDNA-1:** Run GDNA against every Licence Daemon in your estate, and review the missing coverage at a regular time. Give one person the task to close each gap.
 
-A gap in coverage is a server that Geneos does not watch, or watches only a little. It is silent, so nobody sees it until a failure that Geneos could have caught goes unnoticed. A regular review of the gaps turns a silent risk into a list of tasks.
+A gap in coverage is a server that Geneos does not watch, or watches only a little. It is silent. Nobody sees it until a failure occurs that Geneos could have caught. A regular review of the gaps turns a silent risk into a list of tasks.
 
 GDNA does these things:
 
@@ -67,7 +67,7 @@ GDNA uses the monitoring layers of this guide. It uses Layers 1 to 3 and the plu
 These plug-ins are close to the ones that the supplied [Layer 1](../04-planning/01-monitoring-layers.md#layer-1---infrastructure) and [Layer 2](../04-planning/01-monitoring-layers.md#layer-2---application-baseline) Include files use, with one difference that the note below describes. A server that has the Layer 1 and Layer 2 Types attached has full coverage in these layers. You can change the lists of plug-ins, but the supplied dashboards then show wrong or incomplete data. A plug-in must not be in more than one list.
 
 >[!NOTE]
->**The `win-services` plug-in.** At the time of writing, the best practice Layer 2 Include file, `itrs.layer2.programs-and-logs.xml`, includes the Windows Services Sampler, which uses the `win-services` plug-in. GDNA does not count `win-services` as Layer 2. It lists the plug-in under Layer 1 Optional. A Windows server can therefore have the full best practice baseline and still show a gap in the Layer 2 coverage of GDNA. This is likely to change in a future version of GDNA. Until then, take this difference into account when you read the coverage of Windows servers.
+>**The `win-services` plug-in.** At the time of writing, the best practice Layer 2 Include file, `itrs.layer2.programs-and-logs.xml`, includes the Windows Services Sampler, which uses the `win-services` plug-in. GDNA does not count `win-services` as Layer 2. It lists the plug-in under Layer 1 Optional. A Windows server can therefore have the full best practice baseline and still show a gap in the Layer 2 coverage of GDNA. This is likely to change in a future version of GDNA. Until then, remember this difference when you read the coverage of Windows servers.
 
 ### Dashboards and Views
 
@@ -260,7 +260,7 @@ Use this method when Docker is not available. You use your own Gateway, Netprobe
     gdna email -l -
     ```
 
-    The `fetch` command reads the licence data. The `report` command publishes the Dataviews, which you must see in the `GDNA` Managed Entity. Use the `email` command only if you set up email.
+    The `fetch` command reads the licence data. The `report` command publishes the Dataviews. You can then see them in the `GDNA` Managed Entity. Use the `email` command only if you set up email.
 
 7. **Run it in the background.** The `--on-start` option runs a first cycle at once:
 
@@ -268,7 +268,7 @@ Use this method when Docker is not available. You use your own Gateway, Netprobe
     gdna start --daemon --on-start
     ```
 
-    The program writes a PID file, so the other commands can find it: `gdna status`, `gdna reload`, `gdna restart` and `gdna stop`. To start it when the server starts, use a `systemd` unit or this entry in `cron`:
+    The program writes a Process ID (PID) file, so the other commands can find it: `gdna status`, `gdna reload`, `gdna restart` and `gdna stop`. To start it when the server starts, use a `systemd` unit or this entry in `cron`:
 
     ```text
     @reboot (cd /path/to/gdna/working/directory; gdna start --daemon --on-start)

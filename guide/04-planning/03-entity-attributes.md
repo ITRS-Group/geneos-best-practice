@@ -59,7 +59,7 @@ Your organization's policy decides the spelling and language of attribute names 
 
 This guide uses US spelling. If your policy is British spelling, change the spelling in the examples.
 
-The exception is the name of a Geneos product, component or feature. It must match the official ITRS documentation, whatever your policy for other words. For example, the ITRS documentation names the component the _Licence Daemon_ and the plugin _Licence Usage_. The profiles of the `geneos` command generate the attribute `LICENCE_DAEMON` for it. Do not change it to `LICENSE_DAEMON`, although this guide otherwise uses US spelling. The ITRS documentation uses "license" in some generic text, log output and cell names such as `licenseFile`. These uses are not the name of the component.
+The exception is the name of a Geneos product, component or feature. It must match the official ITRS documentation, regardless of your policy for other words. For example, the ITRS documentation names the component the _Licence Daemon_ and the plugin _Licence Usage_. The profiles of the `geneos` command generate the attribute `LICENCE_DAEMON` for it. Do not change it to `LICENSE_DAEMON`, although this guide otherwise uses US spelling. The ITRS documentation uses "license" in some generic text, log output and cell names such as `licenseFile`. These uses are not the name of the component.
 
 >[!IMPORTANT]
 >If your organization works in a language other than English, you can use names and values in that language, for example `STANDORT` or `RECHENZENTRUM`. Geneos supports only plain ASCII for all of its labels, not only attribute names and values. Do not use accented or non-Latin characters (`é`, `ü`, `ß`, `ñ`, `日本`). Transliterate them (`ue` for `ü`, `ss` for `ß`) or use the English term instead.
@@ -131,7 +131,7 @@ For example, a trading platform can use `APPLICATION=Trading`, `COMPONENT=Web Se
 >[!TIP]
 >**BP-ATTR-7:** Set `APPLICATION` for every entity that monitors a specific program or service (Layer 2 and above) and leave it unset for infrastructure entities; do not invent placeholder values.
 
-`APPLICATION` names a piece of software or a business service, so it does not apply to every entity. Infrastructure, such as the operating system, CPU, memory and disks of a server, does not belong to an application. Do not give it a made-up value such as `Infrastructure`, `None` or `N/A`. Such a value duplicates `CATEGORY` or adds false values to the list that you filter on.
+`APPLICATION` names a piece of software or a business service, so it does not apply to every entity. Infrastructure, such as the operating system, CPU, memory and disks of a server, does not belong to an application. Do not give it a made-up value such as `Infrastructure`, `None` or `N/A`. Such a value duplicates `CATEGORY` or adds false values to the list of values that you use as a filter.
 
 Use these rules for each of the [monitoring layers](01-monitoring-layers.md):
 
@@ -225,7 +225,7 @@ The View Path in the Active Console lets the user build a hierarchy of entities 
 
 The Active Console can connect to many Gateways and aggregate their data. The View Path is therefore the main way to merge the entities of all connected Gateways in a useful way.
 
-Geneos places each entity by working through the View Path in order. It matches each level to the attribute of that name on the entity. The official documentation (linked from the [State Tree](../../reference/glossary.md#state-tree) glossary entry) says that an entity with no value for a View Path attribute is inserted at the same level in the State Tree as the unique values for that attribute. In practice, if an entity has no attribute for a View Path level, Geneos does not place the entity under that level. Two cases apply:
+Geneos places each entity by working through the View Path in order. It matches each level to the attribute of that name on the entity. The official documentation (linked from the [State Tree](../../reference/glossary.md#state-tree) glossary entry) says that Geneos inserts an entity with no value for a View Path attribute at the same level as the unique values for that attribute. In practice, Geneos does not place the entity under that level. Two cases apply:
 
 * **No matching level.** Geneos shows entities that match none of the levels in alphabetical order, after the folders built from the entities that match.
 
@@ -294,7 +294,7 @@ Use these rules:
 
 1. **Set attributes as high as possible and use inheritance.** Set an attribute once, on the group at its level. Every group and entity below inherits it. Do not repeat an attribute on a Managed Entity if a group above it sets it (BP-ATTR-2).
 
-1. **Name each group after the value of its primary attribute.** The group `Production` sets `ENVIRONMENT=Production`. The group `London` sets `LOCATION=London`. If a group must set more than one attribute at its level, for example `COUNTRY` and `REGION` with `LOCATION`, name the group after the primary attribute. Treat the others as additional labels. The _primary_ attribute is the most important attribute at that level for the way your organization works. This is a local policy decision. For example, a group that sets `LOCATION=London`, `COUNTRY=United Kingdom` and `REGION=EMEA` is normally named `London`, because operators work with sites. An organization that runs its operations by region can make `REGION` primary and name the group `EMEA`.
+1. **Name each group after the value of its primary attribute.** The group `Production` sets `ENVIRONMENT=Production`. The group `London` sets `LOCATION=London`. If a group must set more than one attribute at its level, for example `COUNTRY` and `REGION` with `LOCATION`, name the group after the primary attribute. Treat the others as additional labels. The _primary_ attribute is the most important attribute at that level for your organization. This is a local policy decision. For example, a group that sets `LOCATION=London`, `COUNTRY=United Kingdom` and `REGION=EMEA` is normally named `London`, because operators work with sites. An organization that runs its operations by region can make `REGION` primary and name the group `EMEA`.
 
 1. **All sibling groups set the same attributes.** Every group at a given level under the same parent defines the same attribute names, with different values. If `London` sets `LOCATION` and `COUNTRY`, `New York` must set them too. The tree stays predictable, and the same Rules, Attribute Validation policy and XPath filters work for every branch.
 
@@ -425,7 +425,7 @@ Technology attributes are less likely to be hierarchical. They represent a matri
     | Attribute     | Examples                    | Description                                  |
     | ------------- | --------------------------- | -------------------------------------------- |
     | `ENVIRONMENT` | `Production`, `Development` | The environment in which the entity operates |
-    | `CMDB_ID`     |                             | The identifier of the entity in your CMDB    |
+    | `CMDB_ID`     |                             | The identifier of the entity in your Configuration Management Database (CMDB) |
 
 1. Purpose
 

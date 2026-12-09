@@ -11,7 +11,7 @@ A variable lets one piece of shared monitoring work in many places. The shared [
 >[!TIP]
 >**BP-VAR-1:** Make a setting a variable only when you can name who changes it, and why. Use a variable for values that differ between places that share the same monitoring. Keep fixed values fixed.
 
-Each variable adds a layer between the reader and the real value. To understand a [Sampler](../../reference/glossary.md#sampler), the reader must find the variable, find where it gets its value, and know which of several values applies. A variable that nobody changes has this cost and no benefit. A variable that is not set resolves to an empty value, and the Gateway only gives a validation warning. A setting that you could have fixed then becomes a fault.
+Each variable adds a layer between the reader and the real value. To understand a [Sampler](../../reference/glossary.md#sampler), the reader must find the variable, find where it gets its value, and know which of several values applies. A variable that nobody changes adds this extra complexity and gives no benefit. A variable that is not set resolves to an empty value, and the Gateway only gives a validation warning. A setting that you could have fixed then becomes a fault.
 
 Use this table to decide:
 
@@ -31,9 +31,9 @@ These practices keep the number under control:
 
 * **Keep the count small for each Type.** A Type with a long list of variables is hard to use. As a guide, if a Type needs more than about ten variables, check whether you are making one Type do the work of several. <!-- CHECK: this limit is a guideline from experience and not from the ITRS documentation. Adjust it for your estate. -->
 
-* **Give a variable one meaning.** Do not use one variable for two purposes. Use a clear name that shows the purpose. See [Naming Conventions](../04-planning/02-naming-conventions.md).
+* **Give a variable one meaning.** Avoid using one variable for two purposes. Use a clear name that shows the purpose. See [Naming Conventions](../04-planning/02-naming-conventions.md).
 
-* **Do not fill the Gateway with defaults.** A variable in the Operating Environment is visible everywhere, and it fills the gaps when other places do not set a value. This hides setup errors. Keep the Operating Environment for values that are really about the whole Gateway.
+* **Avoid filling the Gateway with defaults.** A variable in the Operating Environment is visible everywhere, and it fills the gaps when other places do not set a value. This hides setup errors. Keep the Operating Environment for values that are really about the whole Gateway.
 
 The ITRS documentation does not give a limit on the number of variables, and it has no performance guidance on it. The reason to limit them is clarity and safety, not speed.
 
@@ -43,7 +43,7 @@ The ITRS documentation does not give a limit on the number of variables, and it 
 >[!TIP]
 >**BP-VAR-2:** Define each variable in one kind of place only, chosen for who must be able to override it. For a value that every Managed Entity must set, define it on the Managed Entity and give no default in the Type. For a default that some places override, define the default in the Environment of the Type, and override it in the Environment that you give when you add the Type.
 
-Geneos searches a fixed list of places and stops at the first place that defines the variable. If no place defines it, Geneos uses an empty value and the Gateway gives a validation warning. The order depends on where the Sampler is. A place that comes later in the list can never override a place that comes earlier. This is where many setups go wrong.
+Geneos searches a fixed list of places and stops at the first place that defines the variable. If no place defines it, Geneos uses an empty value and the Gateway gives a validation warning. The order depends on where the Sampler is. A place that comes later in the list can never override a place that comes earlier. Many setups have errors here.
 
 ### A Sampler on a Type
 
@@ -198,7 +198,7 @@ The `Layer 3 - Geneos Local` Environment in the supplied Layer 3 configuration e
 
 <a id="bp-var-3"></a>
 >[!TIP]
->**BP-VAR-3:** Create an Environment for each set of values that many Managed Entities share, such as a region, a tier or a kind of application. Do not create an Environment for each monitored endpoint. Put the values of one endpoint on its Managed Entity.
+>**BP-VAR-3:** Create an Environment for each set of values that many Managed Entities share, such as a region, a tier or a kind of application. Avoid creating an Environment for each monitored endpoint. Put the values of one endpoint on its Managed Entity.
 
 An Environment is a collection of variables. A Type, a [Managed Entity](../../reference/glossary.md#managed-entity) or an `addTypes` entry can each refer to **one** Environment. A group cannot refer to an Environment directly, but a group can give one in `addTypes`.
 
@@ -241,13 +241,13 @@ flowchart TD
 
 * **Environment groups organize.** An environment group is a folder. It holds Environments, and it holds other environment groups. It has no variables, and it has no effect on which value a variable gets. Use groups to keep a long list of Environments in order, for example one group for each layer or for each region. The ITRS documentation says that groups improve the ease of setup management.
 
-* **Nested environments inherit.** An Environment can contain child Environments. A child inherits the variables of its parent. If the child defines the same variable again, the value of the child is used. If it does not, the value of the parent is used. Use nesting when a set of values has a natural "kind of" structure. For example, a `Database` Environment holds the shared values, and `MySQL` and `SQLServer` children hold the values that are different. You can then change a shared value in one place.
+* **Nested environments inherit.** An Environment can contain child Environments. A child inherits the variables of its parent. If the child defines the same variable again, the value of the child is used. If it does not, the value of the parent is used. Use nesting when a set of values has a hierarchy of kinds. For example, a `Database` Environment holds the shared values, and `MySQL` and `SQLServer` children hold the values that are different. You can then change a shared value in one place.
 
 When a Type or a Managed Entity refers to a child Environment, the search includes the variables that the child inherits.
 
 Use these points when you design the structure:
 
-* **Do not use nesting only to organize.** A nested child changes which variables a name refers to. A group does not. If you only want a tidy list, use a group.
+* **Avoid using nesting only to organize.** A nested child changes which variables a name refers to. A group does not. If you only want a tidy list, use a group.
 
 * **Keep nesting shallow.** Use two or three levels. A reader must follow each level to find where a value comes from. The ITRS documentation does not set a limit on the depth.
 

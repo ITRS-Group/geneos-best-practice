@@ -71,7 +71,7 @@ The host needs these minimum resources: a multi-core Central Processing Unit (CP
 >[!TIP]
 >**BP-ENDP-2:** Before installation, agree the access that the Netprobe service account needs for the Samplers that will run on the host. Give the account that access and no more.
 
-The Netprobe can read and run only the files and programs that its service account can read and run. The access that the account needs depends on what the Monitoring Engineer plans to monitor on the host. Before you put the Netprobe into use, agree this access with the operating system and security teams. These are examples:
+The Netprobe can read and run only the files and programs that its service account can read and run. The access that the account needs depends on what the Monitoring Engineer plans to monitor on the host. Before you start to use the Netprobe, agree this access with the operating system and security teams. These are examples:
 
 * **Log files.** Give read access to each log file that the Netprobe monitors. On Linux, by default only root can read some system logs. Give the service account access in a way that continues after log rotation. For example, apply an Access Control List (ACL) in the rotation configuration.
 
@@ -125,7 +125,7 @@ geneos restart
 geneos ps
 ```
 
-Each command applies to every instance in the environment, unless you give a component type or instance names. `geneos start` does not start an instance that is already running, or an instance that you disabled. To make a planned stop last, use `geneos disable`. A `geneos stop` alone does not prevent a later `geneos start` from starting the instance again.
+Each command applies to every instance in the environment, unless you give a component type or instance names. `geneos start` does not start an instance that is already running, or an instance that you disabled. To keep an instance stopped, use `geneos disable`. A `geneos stop` alone does not prevent a later `geneos start` from starting the instance again.
 
 `geneos` does not start instances when the server starts. It also does not restart an instance that stops after a failure. Choose how your environment does these tasks.
 
@@ -180,7 +180,7 @@ This line starts the instances when the server starts. Use the full path to the 
 
 * It starts the instances again after any stop that you did not disable.
 
-Do not use `cron` where you need a controlled shutdown.
+Avoid `cron` where you need a controlled shutdown.
 
 You can use `cron` for other regular tasks. For example, run `geneos clean` from `cron` to remove old files from the instance working directories.
 
@@ -449,7 +449,7 @@ Do these checks in order before you release the endpoint for use:
 
 * **Gateway connections.** From each Gateway host, run `openssl s_client -connect HOST:PORT`. The command must complete the TLS handshake. Then open the [Active Console](../../reference/glossary.md#active-console). It must show the Netprobe as connected to both Gateways, and the Samplers must return data.
 
-* **Automatic restart.** Force the Netprobe process to stop. Wait for the restart delay. The service must start the Netprobe again without help. Do not use `systemctl stop` for this test, because a planned stop does not restart the service.
+* **Automatic restart.** Force the Netprobe process to stop. Wait for the restart delay. The service must start the Netprobe again without help. Avoid `systemctl stop` for this test, because a planned stop does not restart the service.
 
 * **Sampler permissions.** Open each Sampler dataview in the Active Console. No Sampler must report a permission error.
 

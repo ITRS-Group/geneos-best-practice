@@ -3,7 +3,7 @@
 >[!NOTE]
 >**Audience:** Geneos Administrators who automate deployment. See [Roles and Responsibilities](../../reference/roles-and-responsibilities.md).
 
-It is easy to install one component by hand. It is difficult to install the same components, with the same settings, on every new server, and mistakes occur. A `geneos` *profile* is a named, predefined group of instances and their settings. A file holds the profile, and one command deploys it. A profile makes the installation of a Gateway the same each time.
+It is easy to install one component by hand. It is difficult to install the same components, with the same settings, on every new server, and mistakes occur. A *profile* in the `geneos` command is a named, predefined group of instances and their settings. A file holds the profile, and one command deploys it. A profile makes the installation of a Gateway the same each time.
 
 <a id="bp-prof-1"></a>
 >[!TIP]
@@ -13,7 +13,7 @@ It is easy to install one component by hand. It is difficult to install the same
 
 A profile is a block of YAML. It names the instances to create, for example a Gateway, a Netprobe and a Licence Daemon. It also holds their settings: ports, environment, Include files, certificates and the licensing of the Gateway. When you apply a profile, `geneos` creates the instances that do not exist and updates the instances that exist. The same profile can build a new server or update an old server to the same state.
 
-A profile can also describe a Self-Announcing Netprobe. The Netprobe sends Managed Entities, Types, attributes and variables to the Gateway. `geneos` generates them from the components that are installed on the host. The supplied Monitoring Health profiles work this way. See [Monitoring Health](../06-operations/03-self-monitoring.md).
+A profile can also describe a Self-Announcing Netprobe. The Netprobe sends Managed Entities, Types, attributes and variables to the Gateway. `geneos` generates them from the components that you install on the host. The supplied Monitoring Health profiles work this way. See [Monitoring Health](../06-operations/03-self-monitoring.md).
 
 The `geneos` command includes some supplied profiles, and you can add your own:
 

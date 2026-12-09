@@ -73,7 +73,7 @@ The merge of Include files, and the merge of the content of configuration groups
 
 <a id="bp-inc-5"></a>
 >[!TIP]
->**BP-INC-5:** Keep the five categories of Include file separate. Never edit a functional Include file. Put your own settings in a shared configuration file, or in a local configuration file for one Gateway.
+>**BP-INC-5:** Keep the five categories of Include file separate. Avoid editing a functional Include file. Put your own settings in a shared configuration file, or in a local configuration file for one Gateway.
 
 If one file holds both the supplied monitoring and your own changes, you cannot upgrade it without losing your changes. Separate files let you replace the supplied monitoring with a newer version and keep your own settings.
 
@@ -85,7 +85,7 @@ There are five categories of Include file. The main Gateway setup file, which lo
 | Shared configuration | The settings of your organization for many Gateways: groups, attributes, Types that you add, and changed variables. | The Monitoring Engineers. It is editable and under version control. | `acme-config.layer1.server-health.xml` |
 | Local configuration | Settings for one Gateway or one Gateway server. | The owner of that Gateway. | The main setup file and its local Include files. |
 | Template | An example or a starting point. You copy it and then change the copy. | Nobody edits the original. | `config.layer1.server-health.xml` in the archive |
-| Metadata | Information about your estate that another system generates, such as a list of servers from a CMDB. | Nobody edits it. A program writes it. | A file that a script or a configuration server generates |
+| Metadata | Information about your estate that another system generates, such as a list of servers from a Configuration Management Database (CMDB). | Nobody edits it. A program writes it. | A file that a script or a configuration server generates |
 
 ### Functional
 
@@ -245,7 +245,7 @@ Use an Include group to keep the files of one function together in the GSE. A gr
 >[!TIP]
 >**BP-INC-7:** Set shared Include files to reload automatically, and in production give the reload an Active Time. Mark an Include file as required unless the Gateway can run without it.
 
-A Gateway that reads an Include file only at start-up needs a restart for each change. Automatic reload applies a change without a restart. An Active Time makes the change happen in a window that you control, and not in the middle of a trading day.
+A Gateway that reads an Include file only at start-up needs a restart for each change. Automatic reload applies a change without a restart. An Active Time makes the change happen in a window that you control, and not during a trading day.
 
 * **Reload interval.** Set the interval, in seconds, in the `reloading` section of `includes`, or on one Include file. The Gateway checks the file after each interval, and it reloads the setup if the file changed. Set `applyToIncludes` to true if the setting must apply to the Include files and not only to the main setup file. A setting on one Include file overrides the general setting.
 
@@ -284,9 +284,9 @@ An Include file that a user can edit in the GSE is no longer the file that you d
 
 * **File system permissions.** Make functional files read-only for the account of the Gateway, and owned by the account that installs them. The Gateway permissions work only when a file is requested through the Gateway. They do not stop a direct edit on the server.
 
-* **The authentication file.** Keep authentication in its own file, with the lowest numbers, and a role that nobody who edits other files can use to change it. Use the same AES key file on all Gateways that share it. The Cordial authentication template explains the roles that it supplies.
+* **The authentication file.** Keep authentication in its own file, with the lowest numbers. Use a role that the users who edit other files cannot use to change it. Use the same Advanced Encryption Standard (AES) key file on all Gateways that share it. The Cordial authentication template explains the roles that it supplies.
 
-* **Do not lock yourself out.** If no user has permission to edit the setup, the Gateway reports a critical issue and you cannot apply a setup. Test a change to the permissions with an administrator who is logged in.
+* **Avoid locking yourself out.** If no user has permission to edit the setup, the Gateway reports a critical issue and you cannot apply a setup. Test a change to the permissions with an administrator who is logged in.
 
 Read the details in the [Gateway Authentication Technical Reference](https://docs.itrsgroup.com/docs/geneos/6.7.0/security/access-controls/geneos_authentication_tr/index.html) and in the FAQ [How to configure user permissions for modifying include files only](https://docs.itrsgroup.com/docs/faq/geneos/115004022125-geneos-authentication-how-to-configure-user-permissions-for-modifying-include-files-only/index.html). See also [Authentication and Security](../03-security/02-authentication-and-security.md).
 

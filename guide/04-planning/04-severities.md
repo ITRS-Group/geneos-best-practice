@@ -3,7 +3,7 @@
 >[!NOTE]
 >**Audience:** Monitoring Engineers, and Geneos Administrators who define the severity policy. Operators work with the results. See [Roles and Responsibilities](../../reference/roles-and-responsibilities.md).
 
-Severity is the signal that Operators act on. Every Dataview cell has a severity, and [Rules](../05-configuration/05-rules.md) set it. Operators see it, Actions and notifications act on it, and it rolls up to the [Managed Entity](../../reference/glossary.md#managed-entity). If a severity has different meanings on different Gateways, in different Include files or for different teams, Operators lose trust in it. Notifications become noise, and incidents are raised for the wrong things.
+Severity is the signal that Operators act on. Every Dataview cell has a severity, and [Rules](../05-configuration/05-rules.md) set it. Operators see it, Actions and notifications act on it, and it rolls up to the [Managed Entity](../../reference/glossary.md#managed-entity). If a severity has different meanings on different Gateways, in different Include files or for different teams, Operators lose trust in it. Notifications become noise, and teams raise incidents for the wrong things.
 
 Geneos monitors by exception. Operators react when the monitoring raises an exception. They treat all exceptions of the same severity in the same way. This works only if the severities have the same meaning everywhere.
 
@@ -42,15 +42,15 @@ If Operators routinely ignore one `critical` item, they learn to ignore all `cri
 
 What a screen usually shows changes how Operators respond to it. Two separate problems occur when `critical` and `warning` items stay in place and nobody acts on them.
 
-* **Desensitization.** When Operators see the same `critical` day after day and nothing happens, they learn that red is normal. The lesson does not stay with that one item. They start to treat all red, and then all amber, as background. They respond more slowly and with less care, also to the items that matter. A count of warnings that is never zero has the same effect.
+* **Desensitization.** When Operators see the same `critical` day after day and nothing happens, they learn that red is normal. The lesson does not stay with that one item. They start to treat all red, and then all amber, as background. They respond more slowly and with less care, even to the items that matter. A count of warnings that is never zero has the same effect.
 
-* **Hidden new issues.** An Operator cannot easily see a new `critical` on a view that already has many. The view does not change in a clear way, the Event Ticker is already busy, and nothing shows that this item is different. The old, ignored items hide the new, important problem. This happens even when the Operator is careful.
+* **Hidden new issues.** An Operator cannot easily see a new `critical` on a view that already has many. The view does not change in a clear way. The Event Ticker is already busy. Nothing shows that this item is different. The old, ignored items hide the new, important problem. This happens even when the Operator is careful.
 
 Severity also propagates. A Dataview, a Managed Entity and every item above them, up to the Gateway, take the highest severity of the items that they contain. One ignored `critical` therefore keeps every item above it red. Those items cannot show a new event below them.
 
 Both effects build up slowly. They are not visible until an Operator misses an important issue. They are not normal. They show that the monitoring does not work as intended.
 
-The aim is a view that is _all green or grey in normal operations_. On this view, any `warning` or `critical` is new, shows that something changed, and needs a decision. Treat any `critical` or `warning` that nobody actions as a defect. Use one of these methods to deal with it:
+The aim is a view that is _all green or grey in normal operations_. On this view, any `warning` or `critical` is new, shows that something changed, and needs a decision. Treat any `critical` or `warning` that nobody actions as a defect. Use one of these methods to resolve it:
 
 1. **Fix the cause**, if the problem is real and you can fix it.
 
@@ -66,7 +66,7 @@ The aim is a view that is _all green or grey in normal operations_. On this view
 >[!TIP]
 >**BP-SEV-4:** Use snooze, with a time limit or a condition chosen to match the reason, for anything that Operators must ignore for a period or until a change occurs. Record why and who snoozed it, and review snoozes regularly so that nobody uses them to hide problems.
 
-Use snooze for an item that Operators must ignore, for a period or until a change occurs. A snoozed item is out of the way, so the view can go back to green or grey. The item is not hidden forever. A snooze condition decides when the item comes back. Choose the condition that matches the reason for the snooze:
+Use snooze for an item that Operators must ignore, for a period or until a change occurs. A snoozed item does not distract Operators, so the view can return to green or grey. The item is not hidden forever. A snooze condition decides when the item comes back. Choose the condition that matches the reason for the snooze:
 
 | Situation                                                      | Snooze until                                                                    |
 | -------------------------------------------------------------- | ------------------------------------------------------------------------------- |
@@ -76,7 +76,7 @@ Use snooze for an item that Operators must ignore, for a period or until a chang
 
 The snooze commands can combine conditions. The item is unsnoozed when the first condition is true. See the [Snooze](../../reference/glossary.md#snooze) glossary entry for the official documentation.
 
-Snooze has effects that you must know. A snoozed item does not propagate its severity to its parents. The Event Ticker does not report its severity changes, and Actions and alerts do not run, so a snoozed `critical` does not raise an incident. For these reasons, give each snooze a limit and an owner, and review it later. ITRS provides settings to report the severity changes that automatically unsnooze an item, and to force Actions on snoozed items. Your administrators decide whether to use these settings.
+You must know the effects of snooze. A snoozed item does not propagate its severity to its parents. The Event Ticker does not report its severity changes, and Actions and alerts do not run, so a snoozed `critical` does not raise an incident. For these reasons, give each snooze a limit and an owner, and review it later. ITRS provides settings to report the severity changes that automatically unsnooze an item, and to force Actions on snoozed items. Your administrators decide whether to use these settings.
 
 A severity-based snooze can behave in an unexpected way if the severity changes to `undefined`, because the item does not return to the attention of the Operator as you expect. Add a time limit to a severity condition when the item can become `undefined`.
 

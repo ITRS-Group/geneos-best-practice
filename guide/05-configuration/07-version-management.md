@@ -290,7 +290,7 @@ git checkout COMMIT -- gateways/NAME/gateway.setup.xml
 geneos restart gateway NAME
 ```
 
-The Gateway runs the `validate-setup` hook when it starts, and the `post-setup-apply` hook then records the restore as a new commit. Do not rewrite the history of the shared branch, so the record of the problem stays in the repository.
+The Gateway runs the `validate-setup` hook when it starts, and the `post-setup-apply` hook then records the restore as a new commit. Avoid rewriting the history of the shared branch. Then the record of the problem stays in the repository.
 
 ## Related Guides
 

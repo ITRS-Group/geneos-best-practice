@@ -16,7 +16,7 @@ An upgrade changes the software that monitors your estate. A failed upgrade can 
 
 <a id="bp-upg-1"></a>
 >[!TIP]
->**BP-UPG-1:** Use one symbolic base version for each stage, for example `active_test` and `active_prod`. Install a release one time, test it on the test base, and then move the production base to the same release.
+>**BP-UPG-1:** Use one symbolic base version for each stage, for example `active_test` and `active_prod`. Install a release once, test it on the test base, and then move the production base to the same release.
 
 The `geneos` command links each instance to a base version, and the base version links to one installed release. If you test the same installed release that you then use in production, you test the real software. The promotion to production changes only a link, and it takes seconds. The next sections show this on real output.
 
@@ -27,7 +27,7 @@ $ geneos package install gateway -L /opt/itrs/archives/geneos-gateway-7.12.1-lin
 installed "geneos-gateway-7.12.1-linux-x64.tar.gz" to "/opt/itrs/geneos/packages/gateway/7.12.1"
 ```
 
-Then point the test base at it. Production still uses the old release:
+Then set the test base to this release. Production still uses the old release:
 
 ```bash
 $ geneos package update gateway -V 7.12.1 -b active_test
@@ -44,7 +44,7 @@ To make a test instance use the test base, give the base name when you add it (`
 >[!TIP]
 >**BP-UPG-2:** Before you change production, read the release notes and the upgrade notes, take a backup of the instances, and write down the release that you have now. Protect production instances so that a command that is too wide stops.
 
-The release notes list the changes that can affect your configuration. The ITRS upgrade notes describe version-specific points, for example a new licence file format from Licence Daemon 7.8.0 and later. ITRS strongly recommends that you upgrade the Licence Daemon ahead of time for this change. The backup gives you a copy of the setup if the new release changes it. Use `geneos backup` (see [Hot Standby](../05-configuration/08-hot-standby.md)). A protected instance stops `geneos package update`, unless you give `--force`. This is the check that you want.
+The release notes list the changes that can affect your configuration. The ITRS upgrade notes describe version-specific points, for example a new licence file format from Licence Daemon 7.8.0 and later. ITRS strongly recommends that you upgrade the Licence Daemon first for this change. The backup gives you a copy of the setup if the new release changes it. Use `geneos backup` (see [Hot Standby](../05-configuration/08-hot-standby.md)). A protected instance stops `geneos package update`, unless you give `--force`. This is the check that you want.
 
 <a id="bp-upg-3"></a>
 >[!TIP]
@@ -67,10 +67,10 @@ $ geneos package update gateway -V 7.10.0
 gateway release on server1 "active_prod" updated to 7.10.0
 ```
 
-Do not run `geneos package uninstall` until you do not need to roll back. The `uninstall` command removes only releases that no enabled or running instance uses.
+Avoid running `geneos package uninstall` until you no longer need to roll back. The `uninstall` command removes only releases that no enabled or running instance uses.
 
 >[!WARNING]
->A newer Gateway can change its setup files when you save them. A copy that you saved with the newer release may not load in an older release. Keep a backup that you made before the upgrade, and do not make setup changes until the new release is accepted.
+>A newer Gateway can change its setup files when you save them. A copy that you saved with the newer release may not load in an older release. Keep a backup that you made before the upgrade, and avoid setup changes until the new release is accepted.
 
 <!-- CHECK: confirm that a Gateway setup file that a newer Gateway saved can fail to load in an older Gateway, and which releases are affected. -->
 
@@ -107,7 +107,7 @@ Production servers usually have no Internet access. Install releases from archiv
 
 To download ITRS software, you must have a registered account. Give your user name with the `--username EMAIL` or `-u EMAIL` flag. The command then asks for your password. Alternatively, use the `geneos login` command to save your credentials in an encrypted file.
 
-With no other arguments, the command downloads and installs the latest version of all supported components. This is usually too many. Give the component type on the command line:
+With no other arguments, the command downloads and installs the latest version of all supported components. This is usually more than you need. Give the component type on the command line:
 
 ```bash
 $ geneos package install netprobe -u email@example.com
@@ -151,11 +151,13 @@ $ geneos package update gateway -V 7.12.2 -b dev --force
 ```
 
 >[!WARNING]
->The update stops even if the protected instances are not running. The protected label prevents changes to the instance, as well as stops.
+>The update stops even if the protected instances are not running. The protected label prevents all changes to the instance, not only stops.
 
 ## `geneos package uninstall`
 
-To remove old releases and to clean up the downloaded release files, use `geneos package uninstall`. Without options, the command removes the releases that no enabled or running instance uses. It also removes the downloaded archives for the removed releases. To keep the archives, use `--keep` or `-k`. The command does **not** remove the latest release for any component type. To remove releases that protected instances use, add `--force` or `-F`. To move base links to the latest release so that the command can remove older releases, add `--update` or `-U`.
+To remove old releases and the downloaded release files, use `geneos package uninstall`. Without options, the command removes the releases that no enabled or running instance uses. It also removes the downloaded archives for the removed releases. To keep the archives, use `--keep` or `-k`.
+
+The command does **not** remove the latest release for any component type. To remove releases that protected instances use, add `--force` or `-F`. To move base links to the latest release so that the command can remove older releases, add `--update` or `-U`.
 
 ```bash
 $ geneos package uninstall

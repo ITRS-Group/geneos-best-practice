@@ -9,7 +9,7 @@ The first installation of Geneos is quick and simple. The number of options, ter
 
 There are three typical installation scenarios. Find the scenario that fits your task:
 
-* **Demo System.** Install a demo system on a single Linux server, VM or WSL2 session, with no license. Use it to learn. See [Demo System](./01-demo-system.md). If you have not used Geneos before, do this first.
+* **Demo System.** Install a demo system on a single Linux server, virtual machine (VM) or Windows Subsystem for Linux 2 (WSL2) session, with no license. Use it to learn. See [Demo System](./01-demo-system.md). If you have not used Geneos before, do this first.
 
 * **Core Components.** The Gateways, the local Netprobes that they use, the [Licence Daemon](../../reference/glossary.md#licence-daemon) and the Web Dashboard server. These normally run on dedicated servers. This guide describes how to install them.
 
@@ -29,16 +29,16 @@ After you try the demo system, plan the real installation. Decide these items fi
 | The endpoints | Which servers get a Netprobe that you configure in advance, and which servers use Self-Announcing Netprobes. See [Installing Endpoint Agents](./06-installing-endpoints.md). |
 | Repeatability | Whether you define the installation as a [profile](./07-profiles.md). If you build more than one server, define a profile. |
 
-## Install `geneos`
+## Install the `geneos` Command
 
-Install the `geneos` program on the server, as described in [Getting the Tools](../01-introduction/03-getting-the-tools.md). Assume that production servers have no Internet access. Stage the program in your [software archives](./04-software-repository.md) and copy it from there. Make sure that it runs:
+Install the `geneos` command on the server, as described in [Getting the Tools](../01-introduction/03-getting-the-tools.md). Assume that production servers have no Internet access. Stage the program in your [software archives](./04-software-repository.md) and copy it from there. Make sure that it runs:
 
 ```bash
 $ geneos version
 geneos version v1.31.0
 ```
 
-The standard download is statically linked. It cannot load the shared libraries that you need if your user accounts come from a directory service, such as Lightweight Directory Access Protocol (LDAP) or Active Directory. In that case, use one of the alternative downloads on the release page.
+The standard download is statically linked. If your user accounts come from a directory service, such as Lightweight Directory Access Protocol (LDAP) or Active Directory, it cannot load the shared libraries that you need. In that case, use one of the alternative downloads on the release page.
 
 ## Create the Initial Geneos Environment
 

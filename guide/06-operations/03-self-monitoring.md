@@ -6,7 +6,7 @@
 Monitoring Health (previously Monitor-Of-The-Monitors, or MOTM) monitors the health of the monitoring estate, starting with Geneos itself. A failure in the monitoring can do as much harm as the failure that it hides. A Gateway that has stopped raises no alert, and a Netprobe that is not connected shows no problem. This guide explains how to watch for these faults, using the supplied `health-gateway` and `health-agent` profiles and the `itrs.layer3.geneos.xml` Include file.
 
 >[!NOTE]
->**The city comparison.** A smoke detector with a flat battery looks the same as a smoke detector with nothing to report. In both cases the control room hears nothing. For important buildings, staff check the sensors and treat a missing signal as an alarm.
+>**The city comparison.** A smoke detector with an empty battery looks the same as a smoke detector with nothing to report. In both cases the control room hears nothing. For important buildings, staff check the sensors and treat a missing signal as an alarm.
 
 The absence of monitoring is an event. Check that components are running and reachable at all times.
 
@@ -26,7 +26,7 @@ The design has these parts:
 
 * **Health Gateways.** Gateways that receive the reports. The `health-gateway` profile builds one, with the supplied Include files for the layers 0 to 3.
 
-* **A second, parallel Health Gateway.** A second Health Gateway has its own agents. A fault in one Health Gateway, or in its agents, does not leave you blind.
+* **A second, parallel Health Gateway.** A second Health Gateway has its own agents. A fault in one Health Gateway, or in its agents, does not stop all health monitoring.
 
 ```mermaid
 %%{ init: { 'theme': 'neutral', 'flowchart': { 'curve': 'basis' } } }%%
@@ -61,11 +61,11 @@ Use these points when you plan the Health Gateways:
 
 * **Watch the watchers.** Make the Health Gateways monitor each other. Also add one check outside Geneos, for example a service check in another tool. This check raises an alert if both Health Gateways stop.
 
-## Do Not Ignore Inaccessible Agents
+## Avoid Ignoring Inaccessible Agents
 
 <a id="bp-mh-2"></a>
 >[!TIP]
->**BP-MH-2:** Treat every Netprobe that is not connected as an alert. Do not hide it, snooze it for a long time, or let the Gateway forget it. Keep a list of the agents that you expect, and alert on any that are missing.
+>**BP-MH-2:** Treat every Netprobe that is not connected as an alert. Avoid hiding it, snoozing it for a long time, or letting the Gateway forget it. Keep a list of the agents that you expect, and alert on any that are missing.
 
 An agent that you cannot reach is not monitoring its server. If you ignore it, a whole server can be without monitoring for months and no one knows. Each missing agent is a gap in the coverage, and the gap is the most dangerous when it is quiet.
 
@@ -85,9 +85,9 @@ A Self-Announcing Netprobe needs special care. The Gateway has no entry for it i
 
 * **Configure important servers in advance.** For a server that must always be monitored, use a standard Netprobe or a Floating Netprobe. The Gateway then has an entry for it and shows a problem when it is not connected. See [Installing Endpoint Agents](../02-installation/06-installing-endpoints.md).
 
-* **Do not snooze or suppress.** If you must snooze an alert for a Netprobe, set a short time and record the reason. The foundation Include file has a rule that warns about snoozes that last for more than a week.
+* **Avoid snoozes and suppression.** If you must snooze an alert for a Netprobe, set a short time and record the reason. The foundation Include file has a rule that warns about snoozes that last for more than a week.
 
-* **Find servers with no agent.** A server that never had an agent is not in any list that the Gateway holds. GDNA reads the licence data of the Licence Daemon and shows the servers with missing or incomplete coverage. See [Monitoring Coverage with GDNA](./04-gdna.md).
+* **Find servers with no agent.** A server that never had an agent is not in any list that the Gateway holds. The Geneos Dynamic Netprobe Analysis (GDNA) tool reads the licence data of the Licence Daemon and shows the servers with missing or incomplete coverage. See [Monitoring Coverage with GDNA](./04-gdna.md).
 
 * **Find the cause.** An agent can be unreachable because of the server, the network, a firewall rule, an expired certificate or a stopped process. Check each of these causes. The Layer 3 [certificate](../03-security/01-tls-certificates.md) checks give warning before a certificate expires.
 
@@ -142,7 +142,7 @@ The Gateway shows its Netprobes in the `Netprobes` view of its own self-monitori
 >[!NOTE]
 >The Layer 1 Include file uses the same method for disks. Set `EXPECTED_PARTITIONS` to the list of partitions that must always be present, and the Disk view then shows a row for each of them. Use this method for any view where a missing row is a problem, such as a log file, a process or a mount point.
 
-If the Gateway cannot show the missing agents in this way, compare the list of expected servers with the Netprobes that are connected, outside the Gateway, and raise the alert from that check. For example, use a script that reads the inventory and the `geneos` or REST output of the Gateway.
+If the Gateway cannot show the missing agents in this way, compare the list of expected servers with the Netprobes that are connected, outside the Gateway, and raise the alert from that check. For example, use a script that reads the inventory and the output of the `geneos` command or the REST output of the Gateway.
 
 ## Monitor the Gateway Process and the Server
 
@@ -167,13 +167,13 @@ Cover these areas:
 * **Open files and sockets.** The `Leaking Files and Sockets` rule shows steady growth in open files or sockets. A process that runs out of descriptors stops working.
 
 >[!NOTE]
->The load samplers can be expensive for a very large Gateway. If the Gateway slows, increase the sample intervals of the load samplers.
+>The load samplers can use many resources on a very large Gateway. If the Gateway slows, increase the sample intervals of the load samplers.
 
 ## Watch the Health of the Gateway Itself
 
 <a id="bp-mh-4"></a>
 >[!TIP]
->**BP-MH-4:** Act on the Gateway self-monitoring alerts for the license, the hot standby pair, the database connection and the connections to other systems. Do not remove or lower them.
+>**BP-MH-4:** Act on the Gateway self-monitoring alerts for the license, the hot standby pair, the database connection and the connections to other systems. Avoid removing or lowering them.
 
 The Gateway reports on its own state in the foundation Include file. These items fail quietly and have a large effect:
 
@@ -181,7 +181,7 @@ The Gateway reports on its own state in the foundation Include file. These items
 
 * **Hot standby.** A Gateway that is the secondary means that a failover happened. A pair that is not connected has no protection. See [Hot Standby Gateways](../05-configuration/08-hot-standby.md).
 
-* **Database.** The `databaseConnectionStatus` rule and the `cacheFiles` rule show a logging database that is not available. Cache files build up on disk until the database returns.
+* **Database.** The `databaseConnectionStatus` rule and the `cacheFiles` rule show a logging database that is not available. Cache files accumulate on disk until the database returns.
 
 * **Import and export.** The `connectionStatus` rule and the `conflictingProbes` rule show a broken link between Gateways, or a Netprobe that reaches a Gateway by two routes.
 

@@ -75,7 +75,7 @@ A named collection of variables that a [Type](#type) or a [Managed Entity](#mana
 
 ## Floating Netprobe
 
-A [Netprobe](#netprobe) that connects to a [Gateway](#gateway), instead of the Gateway connecting to the Netprobe. The Gateway has an entry for the Netprobe, with a name and no connection details. The Netprobe sends that name when it starts, and the Gateway accepts it only if the name matches an entry. It is between a standard Netprobe and a [Self-Announcing Netprobe](#self-announcing-netprobe).
+A [Netprobe](#netprobe) that connects to a [Gateway](#gateway), instead of the Gateway connecting to the Netprobe. The Gateway has an entry for the Netprobe, with a name and no connection details. The Netprobe sends that name when it starts, and the Gateway accepts it only if the name matches an entry. Its setup is between that of a standard Netprobe and that of a [Self-Announcing Netprobe](#self-announcing-netprobe).
 
 * Official documentation: [Manage floating Netprobes](https://docs.itrsgroup.com/docs/geneos/current/collection/netprobe/configuration/manage-floating-netprobes/index.html)
 
@@ -95,7 +95,7 @@ The application that you use to edit the setup file of a Gateway ("GSE").
 
 ## Include File
 
-An additional setup file that the Gateway merges with its main setup file, in priority order, to build the running configuration. Each file must have a unique priority (1 is the highest). The definition with the higher priority replaces an item with a name. The Gateway merges group items, such as Managed Entity Groups.
+An additional setup file that the Gateway merges with its main setup file, in priority order, to build the running configuration. Each file must have a unique priority (1 is the highest). The definition with the higher priority replaces an item that has the same name and the same place in the hierarchy. The Gateway merges group items, such as Managed Entity Groups.
 
 * Official documentation: the _Includes_ and _File merging_ sections of [Gateway Setup Files](https://docs.itrsgroup.com/docs/geneos/current/processing/configuration/gateway_setup_files/index.html)
 
@@ -123,7 +123,7 @@ A logical group of [samplers](#sampler) on a probe. It is the main object that G
 
 ## Managed Entity Group
 
-A container in the Gateway setup for [Managed Entities](#managed-entity) and other groups. Everything inside a group inherits its [Types](#type), [attributes](#attribute) and variables, so set them one time on the group. Groups are visible only in the setup, not in the [State Tree](#state-tree).
+A container in the Gateway setup for [Managed Entities](#managed-entity) and other groups. Everything inside a group inherits its [Types](#type), [attributes](#attribute) and variables, so set them once on the group. Groups are visible only in the setup, not in the [State Tree](#state-tree).
 
 * Official documentation: [Managed Entities and Managed Entity Groups](https://docs.itrsgroup.com/docs/geneos/current/processing/configuration/gateway_managed_entities/index.html)
 
@@ -181,7 +181,7 @@ A Gateway function that temporarily removes a data item from attention. The item
 
 ## State Tree
 
-The Active Console window that shows the monitored estate. In _logical_ mode it uses the [View Path](#view-path) to group [Managed Entities](#managed-entity) by their [attributes](#attribute). With no View Path it is a flat, ordered list of Managed Entities. It never shows [Managed Entity Groups](#managed-entity-group). In _physical_ mode it is organized by Gateway.
+The Active Console window that shows the monitored estate. In _logical_ mode it uses the [View Path](#view-path) to group [Managed Entities](#managed-entity) by their [attributes](#attribute). With no View Path it is a flat, ordered list of Managed Entities. It does not show [Managed Entity Groups](#managed-entity-group). In _physical_ mode it groups the items by Gateway.
 
 * Official documentation: [State tree dockable](https://docs.itrsgroup.com/docs/geneos/current/visualization/active-console/view-customization/state-tree-dockable/index.html)
 

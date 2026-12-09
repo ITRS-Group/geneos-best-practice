@@ -71,7 +71,7 @@ The matrix uses these codes.
 | Servers, accounts, ports and firewall rules | A | C | | | |
 | Certificates and trust for TLS | R | A | | | |
 | Prepare and maintain the software archives | C | A | | | |
-| Install the `geneos` program | C | A | | | |
+| Install the `geneos` command | C | A | | | |
 | Install core components (Gateways, Licence Daemon, Web Dashboard) | \* | \* | | | |
 | Install endpoint agents (Netprobes) | A | C | | | |
 | **Configure** | | | | | |
@@ -87,7 +87,7 @@ The matrix uses these codes.
 | **Change and upgrade** | | | | | |
 | Approve configuration changes | | C | A | I | |
 | Upgrade Geneos releases | C | A | I | I | I |
-| Upgrade the `geneos` program | | A | | | |
+| Upgrade the `geneos` command | | A | | | |
 | **Retire** | | | | | |
 | Decommission components and endpoints | R | A | C | | |
 
@@ -99,7 +99,7 @@ Some activities do not belong to a single role. Agree these activities in your o
 
 * **Certificates.** The System Administrator, often with an IAM or security team, owns the policy and any external Certificate Authority (CA). The Geneos Administrator uses the `geneos tls` commands to create and renew the certificates that Geneos uses.
 
-* **Upgrades.** The Geneos Administrator does the upgrades. The System Administrator must agree host changes and outage windows. Monitoring Engineers test that the existing configuration still works.
+* **Upgrades.** The Geneos Administrator does the upgrades. The System Administrator must approve host changes and outage windows. Monitoring Engineers test that the existing configuration still works.
 
 * **Alert handling.** Operators act on alerts. The Monitoring Engineer decides if an alert is meaningful. Send repeated noisy alerts to the Monitoring Engineer. Avoid acknowledging them repeatedly.
 
@@ -109,7 +109,7 @@ Some activities do not belong to a single role. Agree these activities in your o
 
 * **Who is the Monitoring Engineer.** In smaller organizations, this is the Geneos Administrator. In larger organizations, this can be a central team, or application teams that have access to a limited part of the configuration.
 
-* **Change control.** Some organizations require formal approval and records for every change. Others use peer review. See the guide on change management for how to apply best practice in each case.
+* **Change control.** Some organizations require formal approval and records for every change. Others use peer review. See [Version Management](../guide/05-configuration/07-version-management.md) for how to record each change.
 
 * **Use of the `cordial` tools.** The guides describe how to do tasks with the `geneos` command, `dv2email`, `servicenow2`, `ims-gateway` and `libemail.so`. Each topic also explains the aim. Organizations that do not use these tools can meet the same aim with other methods.
 

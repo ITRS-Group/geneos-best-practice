@@ -15,7 +15,7 @@ Your installation can use other tools, such as `gatewayctl` or `netprobectl`. In
 
 You use the `geneos` command most. It installs, configures, starts, stops and secures Geneos components. It works on the local server or on remote servers. The rest of the toolkit has programs to send Dataview reports by email and to connect alerts to service desks.
 
-`cordial` also contains the ITRS-supplied Include files. These are ready-made Gateway configuration based on the practices in the guides. It also contains the documentation that describes them. The `geneos` command has the Include files built in. You do not need to download them separately.
+`cordial` also contains the ITRS-supplied Include files. These are ready-made Gateway configuration files that are based on the practices in the guides. It also contains the documentation that describes them. The `geneos` command has the Include files built in. You do not need to download them separately.
 
 ## Where to Find Things
 
@@ -34,7 +34,7 @@ After you install `geneos`, use `geneos includes install` to install the Include
 
 ## Permissions and Access
 
-Before you start, make sure that you have the correct level of privilege for each of these items. If you do not have it, ask a colleague in the applicable team to help:
+Before you start, make sure that you have the correct level of privilege for each of these items. If you do not, ask a colleague in the applicable team for help:
 
 * [ ] **Software delivery.** Production servers have no Internet access, so download the releases on another system. Then make them available from a shared drive or an internal web server. See [Software Archives](../02-installation/04-software-repository.md).
 
@@ -50,7 +50,7 @@ Before you start, make sure that you have the correct level of privilege for eac
 
 Each Geneos component has its own prerequisites. The technical reference guides list them.
 
-## Download `cordial` and the `geneos` Utility
+## Download `cordial` and the `geneos` Command
 
 ### From the ITRS Download Site
 

@@ -3,7 +3,7 @@
 >[!NOTE]
 >**Audience:** Anyone new to Geneos, and Geneos Administrators and Monitoring Engineers who want a safe place to try changes. See [Roles and Responsibilities](../../reference/roles-and-responsibilities.md).
 
-The fastest way to learn Geneos is to run it. This guide shows how to build a small, separate system on one Linux server, virtual machine or Windows WSL2 session. The build takes a few minutes. It needs no license file and does not affect any other system. Use the demo system as a laboratory. In it you can see what the guides describe, and you can test changes before you make them in a real system.
+The fastest way to learn Geneos is to run it. This guide shows how to build a small, separate system on one Linux server, virtual machine (VM) or Windows Subsystem for Linux 2 (WSL2) session. The build takes a few minutes. It needs no license file and does not affect any other system. Use the demo system as a laboratory. In it you can see what the guides describe, and you can test changes before you make them in a real system.
 
 <a id="bp-demo-1"></a>
 >[!TIP]
@@ -27,7 +27,7 @@ The Gateway has the ITRS-supplied [Include files](../../reference/glossary.md#in
 
 Make sure that you have these items before you build the system:
 
-* **A host.** A 64-bit x86 Linux server, virtual machine (VM) or Windows Subsystem for Linux 2 (WSL2) session with a few gigabytes of free disk space and normal user access. You do not need `root`, a special account or a specific directory. The default directory is `geneos` in your home directory.
+* **A host.** A 64-bit x86 Linux server, VM or WSL2 session with a few gigabytes of free disk space and normal user access. You do not need `root`, a special account or a specific directory. The default directory is `geneos` in your home directory.
 
 * **The `geneos` program.** Install it first. See [Getting the Tools](../01-introduction/03-getting-the-tools.md).
 
@@ -71,7 +71,7 @@ Make sure that you have these items before you build the system:
 
 Open the Active Console, go to *Settings* and *Connections*, and add a connection to the host that runs the Gateway. Use port 7038. The Gateway shows a Managed Entity for the host. Under it, Dataviews show CPU, memory, disks, network and processes.
 
-The private CA that `geneos` made created the certificates. Your desktop does not know this CA. The Active Console can show a warning about an unknown CA. This warning is normal in a laboratory, and you can accept it for this connection. <!-- CHECK: unverified --> The certificate of the CA is in the `tls` directory of the installation. In production, make sure that your own CA is trusted. See [TLS Certificates](../03-security/01-tls-certificates.md).
+The `geneos` command creates the certificates with a private CA. Your desktop does not know this CA. The Active Console can show a warning about an unknown CA. This warning is normal in a laboratory, and you can accept it for this connection. <!-- CHECK: unverified --> The certificate of the CA is in the `tls` directory of the installation. In production, make sure that your own CA is trusted. See [TLS Certificates](../03-security/01-tls-certificates.md).
 
 You can also open the Web Dashboard in a browser, at port 8443 of the same host. If you build with `--insecure`, the ports are 7039 and 8080, and `geneos` makes no certificates. Use `--insecure` only for a test that you delete after use.
 
@@ -91,7 +91,7 @@ A laboratory is useful only when you use it. These suggestions are in the order 
 
 ## Limits of the Demo
 
-Demo mode is for learning. Avoid using it to monitor a real estate. The Gateway accepts only two Netprobes, and you cannot rename it. Some features are restricted. If you connect a third Netprobe, the Gateway can refuse it. To connect the third Netprobe, first disconnect the second Netprobe. The [Gateway licensing](https://docs.itrsgroup.com/docs/geneos/current/administration/gateway_licensing/index.html) documentation lists the restrictions for your version.
+Demo mode is for learning. Avoid using it to monitor a real system. The Gateway accepts only two Netprobes, and you cannot rename it. Some features are restricted. If you connect a third Netprobe, the Gateway can refuse it. To connect the third Netprobe, first disconnect the second Netprobe. The [Gateway licensing](https://docs.itrsgroup.com/docs/geneos/current/administration/gateway_licensing/index.html) documentation lists the restrictions for your version.
 
 When you need more, build a real system with a license. See [Licensing](./03-licensing.md).
 

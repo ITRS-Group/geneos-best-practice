@@ -68,7 +68,7 @@ Use these rules:
 
 * **Reload automatically.** Set each shared Include file to reload automatically. A Gateway then uses a change in the file without a restart. See [Include Files](./02-include-files.md).
 
-* **Keep local files local.** A local Include file belongs to one Gateway. Do not synchronize it to a Gateway with a different role.
+* **Keep local files local.** A local Include file belongs to one Gateway. Avoid synchronizing it to a Gateway with a different role.
 
 If you have several pairs, choose one pair as the place where you make changes. The other pairs get the changed files from a shared location, from a URL or from version control. They reload the files when the files change. This way you edit each file in one place only.
 
@@ -76,9 +76,9 @@ If you have several pairs, choose one pair as the place where you make changes. 
 
 <a id="bp-hs-3"></a>
 >[!TIP]
->**BP-HS-3:** Install both Gateways of a pair in the same Geneos directory (`GENEOS_HOME`), for example `/opt/itrs/geneos`, with the same operating system account. Give the directory to `geneos init` on the command, and do not use a different directory on the standby server.
+>**BP-HS-3:** Install both Gateways of a pair in the same Geneos directory (`GENEOS_HOME`), for example `/opt/itrs/geneos`, with the same operating system account. Give the directory on the `geneos init` command line, and avoid a different directory on the standby server.
 
-The setup and the Include files can contain paths in the Geneos directory. If the directory is the same on both servers, the paths are the same, and the standby is identical to the primary. A different directory means that you must find and repair every path that refers to the old directory, and a missed path is a fault that you find only during a failover. The `geneos` command can ask you for the directory if you do not give it, so state the directory on the command. This keeps the answer the same each time.
+The setup and the Include files can contain paths in the Geneos directory. If the directory is the same on both servers, the paths are the same, and the standby is identical to the primary. A different directory means that you must find and repair every path that refers to the old directory. A missed path is a fault that you find only during a failover. The `geneos` command can ask you for the directory if you do not give it, so state the directory on the command. This keeps the answer the same each time.
 
 ## Set Up the Standby Gateway
 
@@ -134,7 +134,7 @@ Follow these steps:
         -A /mnt/geneos-releases /opt/itrs/geneos
     ```
 
-    The last argument is the Geneos directory. Use the same directory as the primary server, as BP-HS-3 says. If you do not give it, `geneos` can ask you for it, so do not rely on the default. The command installs the releases that the restored Gateway needs from your archive.
+    The last argument is the Geneos directory. Use the same directory as the primary server, as BP-HS-3 says. If you do not give it, `geneos` can ask you for it. Always give the directory. The command installs the releases that the restored Gateway needs from your archive.
 
     If the standby server already has an installation with a matching signing bundle, use `geneos restore` instead:
 
@@ -154,9 +154,9 @@ Follow these steps:
     geneos package install gateway --username email@example.com
     ```
 
-    Use the same release version as the primary Gateway. Use the same version on both servers, so that the pair behaves in the same way.
+    Use the same release version on both servers, so that the pair behaves in the same way.
 
-6. **Check the certificates.** The backup does not contain the instance certificates, because each server needs its own certificate for its own host name. With the signing bundle in place, the standby gets certificates from the same signer as the primary. If a restore already created a local signing chain by mistake, import the bundle with `geneos tls import --force --file signing-bundle.pem`, and then run `geneos tls renew --force`. See [TLS Certificates](../03-security/01-tls-certificates.md).
+6. **Check the certificates.** The backup does not contain the instance certificates, because each server needs its own certificate for its own host name. With the signing bundle in place, the standby gets certificates from the same signer as the primary. If a restore created a local signing chain by mistake, import the bundle with `geneos tls import --force --file signing-bundle.pem`, and then run `geneos tls renew --force`. See [TLS Certificates](../03-security/01-tls-certificates.md).
 
 7. **Start the standby Gateway and check it.** Start it and read the log:
 
@@ -167,12 +167,12 @@ Follow these steps:
 
     The log shows the role of the Gateway and the connection to its partner. Check that the primary Gateway shows the standby as connected.
 
-8. **Test a failover.** Stop the primary Gateway and make sure that the standby becomes active. Make sure that the endpoints connect to it. Then start the primary Gateway again and check that the pair is complete.
+8. **Test a failover.** Stop the primary Gateway and check that the standby becomes active. Check that the endpoints connect to it. Then start the primary Gateway again and check that the pair is complete.
 
 >[!NOTE]
 >The restore does not change the contents of `gateway.setup.xml`. If you restore into a different Geneos directory, use `geneos includes fix --dry-run` to find Include paths that refer to the old directory. Using the same directory on both servers avoids this step.
 
-Do this procedure again each time that you build a new standby, for example after a server replacement. Keep the primary setup in version control, as [Gateway Configuration Version Management](./07-version-management.md) describes, so that you can rebuild either server from a known state.
+Repeat this procedure each time that you build a new standby, for example after a server replacement. Keep the primary setup in version control, as [Gateway Configuration Version Management](./07-version-management.md) describes, so that you can rebuild either server from a known state.
 
 ## Connect the Endpoints
 
@@ -200,7 +200,7 @@ For a standard Netprobe, add both Gateways to the list of trusted Gateways on th
 >[!TIP]
 >**BP-HS-6:** If your system has a large number of Self-Announcing Netprobes, consider a pool of active Gateways in place of hot standby pairs. Give every Gateway in the pool the same setup from version control, and place the Gateways in different data centers or zones.
 
-A hot standby pair has one idle Gateway. This is a waste when the load is large, because all the Netprobes still connect to one active Gateway. A pool spreads the Netprobes over many Gateways that are all active.
+A hot standby pair has one idle Gateway. The idle Gateway does no work. When the load is large, all the Netprobes still connect to one active Gateway. A pool spreads the Netprobes over many Gateways that are all active.
 
 In a pool, you build every Gateway from the same setup. You keep that setup in version control and deploy it to all Gateways. See [Gateway Configuration Version Management](./07-version-management.md). Each Netprobe connects to one Gateway of the pool, and the pool shares the load. A fault in one Gateway affects only the Netprobes that use it, and those Netprobes can move to another Gateway.
 
@@ -212,7 +212,7 @@ Use these points when you plan a pool:
 
 * **A way to choose a Gateway.** A Netprobe must be told which Gateways it can use. A configuration server can answer this question for each Netprobe and spread the load evenly. The `san-config` program in the cordial repository does this for Self-Announcing Netprobes. It also skips Gateways that do not respond.
 
-* **One setup.** Do not edit a Gateway in the pool directly. Change the version-controlled setup and deploy it to every Gateway. This keeps the Gateways the same.
+* **One setup.** Avoid editing a Gateway in the pool directly. Change the version-controlled setup and deploy it to every Gateway. This keeps the Gateways the same.
 
 * **No shared state.** Each Gateway of a pool keeps its own state. For example, an acknowledgement on one Gateway is not visible on another. Tell your operators which Gateways a Netprobe uses, or use a central view such as a Gateway Hub or a dashboard.
 

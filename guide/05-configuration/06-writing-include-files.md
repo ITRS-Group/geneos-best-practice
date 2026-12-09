@@ -30,7 +30,7 @@ Every value that a user can change must be a variable, and the functional file m
 
 * **Documentation.** Document every variable, with its default and its effect, in the documentation that comes with the file.
 
-* **Per-entity values.** Do not put defaults for per-entity values, such as file paths, in the Type Environment. A variable in the Type Environment beats the same variable set on a Managed Entity, so the default hides the real value. Set per-entity values on the Managed Entity.
+* **Per-entity values.** Avoid defaults for per-entity values, such as file paths, in the Type Environment. A variable in the Type Environment beats the same variable set on a Managed Entity, so the default hides the real value. Set per-entity values on the Managed Entity.
 
 ## Overrides in the Site File
 

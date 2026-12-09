@@ -74,7 +74,7 @@ Geneos components communicate with Transmission Control Protocol and Internet Pr
 | Geneos Component | TCP Port | Description | Notes |
 | ---------------- | -------- | ----------- | ----- |
 | Gateway | 7038 | Default secure port | Required. Active Consoles, Web Servers and other clients connect to this port. |
-| &nbsp; | 7039 | Default insecure port | Optional. Use it mainly while you migrate an installation to TLS. Close it when the migration is complete. |
+| &nbsp; | 7039 | Default insecure port | Optional. Use it mainly while you migrate an installation to Transport Layer Security (TLS). Close it when the migration is complete. |
 | Netprobe | 7036 | Default port | The Gateway connects to this port on a standard Netprobe. A [Self-Announcing Netprobe](../../reference/glossary.md#self-announcing-netprobe) connects to the Gateway, and can have no listening port. See the note below the table. |
 | Licence Daemon | 7041 | Default port | Required. Every Gateway must reach this port, including a standby Gateway. See [Licensing](./03-licensing.md). |
 | Web Server | 8443 | Default secure port | Required. Users connect to this port with a browser. |

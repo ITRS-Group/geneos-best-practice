@@ -49,9 +49,9 @@ The layers are a planning tool and a configuration structure. If you use them co
 
 * **Monitor each thing once, at the lowest layer where it belongs.** CPU on a server is a Layer 1 matter, even if the application is the item that suffers. If you monitor the same thing again at a higher layer, one cause gives two alerts.
 
-* **Work out where a problem is.** If a Layer 3 check fails and Layers 0 to 2 are healthy, the problem is in the application. If a Layer 1 check fails, the higher-layer alerts on the same host are probably symptoms. Operators can look down the layers to find the cause. See [Severities](./04-severities.md) for why one cause must not raise a `critical` at every layer.
+* **Find where a problem is.** If a Layer 3 check fails and Layers 0 to 2 are healthy, the problem is in the application. If a Layer 1 check fails, the higher-layer alerts on the same host are probably symptoms. Operators can look down the layers to find the cause. See [Severities](./04-severities.md) for why one cause must not raise a `critical` at every layer.
 
-* **Build upwards.** Put Layers 0 to 2 in place in a new environment before you add the first application. Each new application then adds only its own Layer 3 content.
+* **Build upwards.** Configure Layers 0 to 2 in a new environment before you add the first application. Each new application then adds only its own Layer 3 content.
 
 * **Divide the work.** The lower layers are standard and shared, so you can supply and maintain them centrally. The upper layers need knowledge of the application, service or business. Give their ownership to the people who have that knowledge.
 
@@ -141,7 +141,7 @@ Most of your own configuration is in this layer. Use this pattern for each appli
 1. **Groups.** Add Managed Entity Groups, under the `APPLICATION` value of the application. These groups set the [attributes](./03-entity-attributes.md) once for every entity of the application.
 
 >[!IMPORTANT]
->One Include file for each application does not scale without planning. As the number of applications grows, the number of Include files can become too large to manage. You have more files to version, distribute, prioritize and keep consistent across your Gateways. Decide how to group applications early in the deployment of Geneos, so that you do not restructure later. Group related applications in one Include file, for example those of the same team, service or technology. In a few cases, one large Include file is correct. Fewer, larger Include files add their own complexity. More content changes together, one mistake has a bigger effect and misconfiguration is more likely. Weigh these risks against the number of files. Apply your choice consistently, together with your priority scheme (see [BP-INC-2](../05-configuration/02-include-files.md#bp-inc-2) and [BP-INC-3](../05-configuration/02-include-files.md#bp-inc-3)).
+>One Include file for each application does not scale without planning. As the number of applications grows, the number of Include files can become too large to manage. You have more files to version, distribute, prioritize and keep consistent across your Gateways. Decide how to group applications early in the deployment of Geneos, so that you do not restructure later. Group related applications in one Include file, for example those of the same team, service or technology. In a few cases, one large Include file is correct. Fewer, larger Include files add their own complexity. More content changes together. One mistake has a bigger effect, and misconfiguration is more likely. Weigh these risks against the number of files. Apply your choice consistently, together with your priority scheme (see [BP-INC-2](../05-configuration/02-include-files.md#bp-inc-2) and [BP-INC-3](../05-configuration/02-include-files.md#bp-inc-3)).
 
 The supplied `itrs.layer3.geneos.xml` is an example of this pattern, for Geneos itself. It has Types that monitor the Geneos installation on a host, each Geneos component, Gateway load and Gateway information. The Types build on the Layer 2 baseline. The file contains no Managed Entity hierarchy. A matching site template shows an example.
 
@@ -195,7 +195,7 @@ Follow these design guidelines:
 
 Most organizations must begin with Layers 0 to 2 on every Gateway and host. These layers are shared and standard, and they give the widest coverage for the least effort. Add Layer 3 for the applications that matter most. Then add Layer 4 for the services that depend on them. Add Layer 5 where the business wants to see its own activity.
 
-The GDNA tool in the Cordial repository uses the layers to describe monitoring coverage and to classify the plugins in use. This can show the gaps in your own estate. See the [GDNA documentation](https://github.com/ITRS-Group/cordial/blob/main/gdna/README.md).
+The Geneos Dynamic Netprobe Analysis (GDNA) tool in the Cordial repository uses the layers to describe monitoring coverage and to classify the plugins in use. This can show the gaps in your own estate. See the [GDNA documentation](https://github.com/ITRS-Group/cordial/blob/main/gdna/README.md).
 
 ## Related Guides
 

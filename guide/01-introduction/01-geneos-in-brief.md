@@ -33,7 +33,7 @@ flowchart LR
 >[!NOTE]
 >**The city comparison.** You can compare your IT estate to a city. The infrastructure (servers, networks and storage) is like the utilities of the city. The monitoring agents are like sensors in buildings. The Gateway is like the control room. It collects the readings and raises an alarm when a reading is abnormal.
 >
->A hospital has sensors that you install and connect to the control room in advance. In Geneos, a server with a Netprobe that you install in advance is like the hospital. A home registers itself when someone lives in it. A desktop PC is like the home, and it uses a [Self-Announcing Netprobe](../../reference/glossary.md#self-announcing-netprobe).
+>A hospital has sensors that you install and connect to the control room in advance. In Geneos, a server with a Netprobe that you install in advance is like the hospital. A home registers itself when someone lives in it. A desktop computer is like the home, and it uses a [Self-Announcing Netprobe](../../reference/glossary.md#self-announcing-netprobe).
 
 ## The Ideas You Will Meet
 

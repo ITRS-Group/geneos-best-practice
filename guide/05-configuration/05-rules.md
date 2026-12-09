@@ -3,14 +3,14 @@
 >[!NOTE]
 >**Audience:** Monitoring Engineers, who write and change rules. Geneos Administrators must read it to understand the rules in the Cordial Include files. See [Roles and Responsibilities](../../reference/roles-and-responsibilities.md).
 
-Rules turn the values that [samplers](../../reference/glossary.md#sampler) collect into severities. A Dataview cell can be `undefined`, `ok`, `warning` or `critical`, and the severity is what Operators see. Actions and notifications act on the severity, and it rolls up to the [Managed Entity](../../reference/glossary.md#managed-entity). [Severities](../04-planning/04-severities.md) describes what each severity means. This guide describes the rule patterns in the Cordial [Include files](../../reference/glossary.md#include-file). You can use them as they are or copy the pattern for your own rules. The guide starts with the escalating rule. More patterns will be added.
+Rules turn the values that [samplers](../../reference/glossary.md#sampler) collect into severities. A Dataview cell can be `undefined`, `ok`, `warning` or `critical`, and the severity is what Operators see. Actions and notifications act on the severity, and it rolls up to the [Managed Entity](../../reference/glossary.md#managed-entity). [Severities](../04-planning/04-severities.md) describes what each severity means. This guide describes the rule patterns in the Cordial [Include files](../../reference/glossary.md#include-file). You can use them as they are or copy the pattern for your own rules. The guide starts with the escalating rule. The guide plans more patterns.
 
 >[!NOTE]
->The examples come from `itrs.layer0.foundation.xml`. The Cordial includes are described in the [Include Files](./02-include-files.md) guide. Do not edit the ITRS Include files. To change a rule, define your own rule in a site Include file that has a higher priority. See [Include Files](./02-include-files.md).
+>The examples come from `itrs.layer0.foundation.xml`. The Cordial includes are described in the [Include Files](./02-include-files.md) guide. Avoid editing the ITRS Include files. To change a rule, define your own rule in a site Include file that has a higher priority. See [Include Files](./02-include-files.md).
 
 ## The Escalating Rule
 
-A value is often wrong for a short time and is not a problem. For example, a [Netprobe](../../reference/glossary.md#netprobe) reconnects, a cache is busy for one sample, or a status changes and changes back. If a rule sets `critical` on the first bad sample, Operators see alerts that clear on their own. They then learn to ignore the alerts.
+A value is often wrong for a short time and is not a problem. For example, a [Netprobe](../../reference/glossary.md#netprobe) reconnects, a cache is busy for one sample, or a status changes and changes back. If a rule sets `critical` on the first bad sample, Operators see alerts that clear without any action. They then learn to ignore the alerts.
 
 An escalating rule gives a problem time to clear. It raises the severity in steps. Each step happens only if the problem is still present:
 
@@ -157,7 +157,7 @@ The trace shows the default 20 second interval. The database disconnects and lat
 
 If the value returns to `Connected` at sample 10, the Gateway cancels the 15 sample wait and the severity stays `ok`.
 
-To match a different good value, change the string. To treat several values as good, replace `<notEqual>` with `<not>` around an `<or>` of `<equal>` tests. If the good values have a pattern, use a `<like>` test with wildcards, for example for a status that begins `NOTE:`. The `samplingStatus` rule does this. `OK`, `NOTE:*` and `INFO:*` are good, and any other value is bad.
+To match a different good value, change the string. To treat several values as good, replace `<notEqual>` with `<not>` around an `<or>` of `<equal>` tests. If the good values have a pattern, use a `<like>` test with wildcards. For example, use it for a status that begins `NOTE:`. The `samplingStatus` rule does this. `OK`, `NOTE:*` and `INFO:*` are good, and any other value is bad.
 
 ### Example: Numeric Condition
 
@@ -249,7 +249,7 @@ Start from the example that is closest to what you need, in a site Include file.
 
 Keep the structure the same, because the layers of the Cordial Include files depend on rules that behave in the same way. Obey these two limits, which apply in the [Gateway Setup Editor](../../reference/glossary.md#gateway-setup-editor):
 
-* **No single-child block.** Do not put a `<block>` that holds only one child inside a rule. The Setup Editor cannot show it in the `geneos` text view. Put the child directly in the branch. The top-level `<block>` of a rule is correct.
+* **No single-child block.** Avoid a `<block>` that holds only one child inside a rule. The Setup Editor cannot show it in the `geneos` text view. Put the child directly in the branch. The top-level `<block>` of a rule is correct.
 
 * **Delay in a transaction.** A `<delay>` has an effect only inside a `<transaction>` that has an `<update>`.
 
