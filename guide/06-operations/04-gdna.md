@@ -64,7 +64,10 @@ GDNA uses the monitoring layers of this guide. It uses Layers 1 to 3 and the plu
 | Layer 2 | `fkm`, `processes` |
 | Layer 3 | All other plug-ins |
 
-These are the same plug-ins that the supplied [Layer 1](../04-planning/01-monitoring-layers.md#layer-1---infrastructure) and [Layer 2](../04-planning/01-monitoring-layers.md#layer-2---application-baseline) Include files use. A server that has the Layer 1 and Layer 2 Types attached has full coverage in these layers. You can change the lists of plug-ins, but the supplied dashboards then show wrong or incomplete data. A plug-in must not be in more than one list.
+These plug-ins are close to the ones that the supplied [Layer 1](../04-planning/01-monitoring-layers.md#layer-1---infrastructure) and [Layer 2](../04-planning/01-monitoring-layers.md#layer-2---application-baseline) Include files use, with one difference that the note below describes. A server that has the Layer 1 and Layer 2 Types attached has full coverage in these layers. You can change the lists of plug-ins, but the supplied dashboards then show wrong or incomplete data. A plug-in must not be in more than one list.
+
+>[!NOTE]
+>**The `win-services` plug-in.** At the time of writing, the best practice Layer 2 Include file, `itrs.layer2.programs-and-logs.xml`, includes the Windows Services Sampler, which uses the `win-services` plug-in. GDNA does not count `win-services` as Layer 2. It lists the plug-in under Layer 1 Optional. A Windows server can therefore have the full best practice baseline and still show a gap in the Layer 2 coverage of GDNA. This is likely to change in a future version of GDNA. Until then, take this difference into account when you read the coverage of Windows servers.
 
 ### Dashboards and Views
 
