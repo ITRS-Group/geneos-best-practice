@@ -82,7 +82,7 @@ A standby that is not the same as its primary can fail in a way that you find on
 
 Before you start, make sure that the standby server meets these conditions:
 
-* **Same layout.** The standby server uses the same Geneos directory, `/opt/itrs/geneos`, and the same operating system account as the primary server. See [Host Preparation](../02-installation/02-host-preparation.md).
+* **Same layout.** The standby server uses the same Geneos directory (the `GENEOS_HOME` directory), `/opt/itrs/geneos` in this guide, and the same operating system account as the primary server. Do not use different directories. See [Host Preparation](../02-installation/02-host-preparation.md).
 
 * **Ports open.** The firewall rules in the table above are in place.
 
@@ -123,10 +123,10 @@ Follow these steps:
     ```bash
     geneos init --site acme --restore /tmp/gateway-NAME.tar.gz \
         --signing-bundle /tmp/signing-bundle.pem \
-        -A /mnt/geneos-releases
+        -A /mnt/geneos-releases /opt/itrs/geneos
     ```
 
-    The command installs the releases that the restored Gateway needs from your archive.
+    The last argument is the Geneos directory. If you do not give it, `geneos` can ask you for it, so do not rely on the default. Use the same directory on the primary server and on the standby server. This is a strong recommendation. The setup and the Include files can contain paths in the directory, and the same paths keep the pair identical. The command installs the releases that the restored Gateway needs from your archive.
 
     If the standby server already has an installation with a matching signing bundle, use `geneos restore` instead:
 
