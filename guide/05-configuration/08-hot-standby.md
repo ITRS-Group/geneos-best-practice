@@ -134,6 +134,20 @@ Follow these steps:
     geneos restore gateway NAME --shared /tmp/gateway-NAME.tar.gz
     ```
 
+    The `geneos restore` command does not install software. Install the Gateway release first, from the same archive that you use for the primary. If you are not sure that it is installed, use `geneos package ls gateway` to check. Then install it with `geneos package install`:
+
+    ```bash
+    geneos package install -A /mnt/geneos-releases gateway
+    ```
+
+    If the server can reach the ITRS download site, `geneos` can download the release:
+
+    ```bash
+    geneos package install gateway --username email@example.com
+    ```
+
+    Use the same release version as the primary Gateway. Use the same version on both servers, so that the pair behaves in the same way.
+
 6. **Check the certificates.** The backup does not contain the instance certificates, because each server needs its own certificate for its own host name. With the signing bundle in place, the standby gets certificates from the same signer as the primary. If a restore already created a local signing chain by mistake, import the bundle with `geneos tls import --force --file signing-bundle.pem`, and then run `geneos tls renew --force`. See [TLS Certificates](../03-security/01-tls-certificates.md).
 
 7. **Start the standby Gateway and check it.** Start it and read the log:
