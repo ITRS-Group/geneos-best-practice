@@ -24,7 +24,7 @@ After you try the demo system, plan the real installation. Decide these items fi
 | The servers | Where each core component runs, and the account, directory and ports on each server. See [Host Preparation](./02-host-preparation.md). |
 | The license | Where the Licence Daemon runs, and a license file for that host. A Gateway cannot do useful work without a license. See [Licensing](./03-licensing.md). |
 | The names | Instance names, Gateway names and the site name. See [Naming Conventions](../04-planning/02-naming-conventions.md). |
-| The software | The archives to install from. They must be on a server that the installation can reach. See [Software Archives](./04-software-repository.md). |
+| The software | The archives to install from. They must be on a server that the installation can reach. See [Preparing the Archives](./04-software-repository.md). |
 | Trust | Who issues the certificates, and how. See [TLS Certificates](../03-security/01-tls-certificates.md). |
 | The endpoints | Which servers get a Netprobe that you configure in advance, and which servers use Self-Announcing Netprobes. See [Installing Endpoint Agents](./06-installing-endpoints.md). |
 | Repeatability | Whether you define the installation as a [profile](./07-profiles.md). If you build more than one server, define a profile. |
@@ -55,6 +55,9 @@ If the server can reach the ITRS download site, `geneos` can download the releas
 geneos init all --licence geneos.lic \
     --username email@example.com --site acme --log
 ```
+
+>[!NOTE]
+>**Large downloads and timeouts.** A download stops if no data arrives for 60 seconds. To allow more time, set `ITRS_DOWNLOAD_TIMEOUT=5m` for the command. See [Preparing the Archives](./04-software-repository.md#preparing-the-archives) for more information.
 
 You need the release archives for the Gateway, Netprobe, Licence Daemon and Web Server. If you want the Active Console for Linux, you need its archive also. Use `--site` with the name that you chose during planning. This command builds the Licence Daemon on the same server as the Gateway. This is suitable for a first system. For a hot standby pair, build the daemon on the server of the standby Gateway, or on a standalone server. See [Licensing](./03-licensing.md).
 

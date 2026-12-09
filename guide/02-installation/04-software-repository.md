@@ -58,6 +58,9 @@ Do these steps on a workstation or a staging server that can reach the ITRS down
 
     If you omit the patch number, `geneos` downloads the latest patch release of that version.
 
+    >[!NOTE]
+    >**Large downloads and timeouts.** The `geneos` command stops a download if the connection does not start, or if no data arrives, for 60 seconds. The limit is not a total time, so a slow download that keeps moving is not cut off. On a very slow or busy network, the limit can be too short. To raise it for one command, set `ITRS_DOWNLOAD_TIMEOUT` to a duration such as `5m`, for example `ITRS_DOWNLOAD_TIMEOUT=5m geneos package install ...`. To raise it for every command, run `geneos config set download.timeout=5m`.
+
 3. Check each archive and record its checksum:
 
     ```bash

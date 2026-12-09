@@ -31,7 +31,7 @@ Make sure that you have these items before you build the system:
 
 * **The `geneos` program.** Install it first. See [Getting the Tools](../01-introduction/03-getting-the-tools.md).
 
-* **Software source.** Use an [ITRS account](https://www.itrsgroup.com/?register=1) if the host can reach the ITRS download site. If it cannot, use release archives that you downloaded before. See [Software Archives](./04-software-repository.md).
+* **Software source.** Use an [ITRS account](https://www.itrsgroup.com/?register=1) if the host can reach the ITRS download site. If it cannot, use release archives that you downloaded before. See [Preparing the Archives](./04-software-repository.md).
 
 * **Active Console.** Install it on your desktop from the ITRS download site. A Windows ZIP file and versions for Linux and macOS are available.
 
@@ -46,6 +46,9 @@ Make sure that you have these items before you build the system:
     ```bash
     geneos init demo --username youremail@example.com
     ```
+
+    >[!NOTE]
+    >**Large downloads and timeouts.** A download stops if no data arrives for 60 seconds. To allow more time, set `ITRS_DOWNLOAD_TIMEOUT=5m` for the command. See [Preparing the Archives](./04-software-repository.md#preparing-the-archives) for more information.
 
     If you have the release archives in a directory, use them instead. The command then uses only that directory. If an archive is missing, the command fails and does not download it:
 
