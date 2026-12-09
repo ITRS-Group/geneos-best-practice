@@ -71,17 +71,17 @@ Assume that production servers have no outbound access to the Internet. Install 
 
 Geneos components communicate with Transmission Control Protocol and Internet Protocol (TCP/IP) (IPv4 only). By default, each component listens on a configured port. The table lists the default ports:
 
-| Geneos Component | TCP Port | Description             |
-| ---------------- | -------- | ----------------------- |
-| Gateway          | 7039     | Default insecure port   |
-| &nbsp;           | 7038     | Default secure port     |
-| Netprobe         | 7036     | Default port [^1]       |
-| Licence Daemon   | 7041     | Default port            |
-| Web Server       | 8080     | Default insecure port   |
-| &nbsp;           | 8443     | Default secure port     |
-| Active Console   | 7040     | Default diagnostic port |
+| Geneos Component | TCP Port | Description | Notes |
+| ---------------- | -------- | ----------- | ----- |
+| Gateway | 7038 | Default secure port | Required. Active Consoles, Web Servers and other clients connect to this port. |
+| &nbsp; | 7039 | Default insecure port | Optional. Use it mainly while you migrate an installation to TLS. Close it when the migration is complete. |
+| Netprobe | 7036 | Default port | The Gateway connects to this port on a standard Netprobe. A [Self-Announcing Netprobe](../../reference/glossary.md#self-announcing-netprobe) connects to the Gateway, and can have no listening port. See the note below the table. |
+| Licence Daemon | 7041 | Default port | Required. Every Gateway must reach this port, including a standby Gateway. See [Licensing](./03-licensing.md). |
+| Web Server | 8443 | Default secure port | Required. Users connect to this port with a browser. |
+| &nbsp; | 8080 | Default insecure port | Optional. Use the secure port where possible. |
+| Active Console | 7040 | Default diagnostic port | Optional. This port is for diagnostics only. |
 
-[^1]: [Self-Announcing Netprobes](../../reference/glossary.md#self-announcing-netprobe) need a port number in the Gateway configuration to identify them. You can set them to not open a listening port.
+A Self-Announcing Netprobe needs a port number in the Gateway configuration to identify it. You can set it to not open a listening port. A [Floating Netprobe](../../reference/glossary.md#floating-netprobe) also connects to the Gateway, but the Gateway must already have an entry with the same name.
 
 Open these ports, or the ports that you choose, in all server and network firewalls. Open them for access to the systems that host each component type.
 
