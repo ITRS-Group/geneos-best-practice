@@ -135,6 +135,64 @@
     "BP-TLS-5": [
       "Geneos Administrator",
       "System Administrator"
+    ],
+    "BP-DEMO-1": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-LIC-1": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-LIC-2": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-PROF-1": [
+      "Geneos Administrator"
+    ],
+    "BP-TLS-6": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-TLS-7": [
+      "Geneos Administrator"
+    ],
+    "BP-AUTH-1": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-AUTH-2": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-AUTH-3": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-AUTH-4": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-NSEC-1": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-VER-1": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-VER-2": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-VER-3": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-VER-4": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
     ]
   }
 }

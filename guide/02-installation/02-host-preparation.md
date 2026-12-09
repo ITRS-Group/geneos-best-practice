@@ -1,0 +1,71 @@
+# Geneos Best Practice Guide - Host Preparation
+
+>[!NOTE]
+>**Audience:** System Administrators, including the teams who provide accounts and firewall rules. Geneos Administrators should use it to say what they need. See [Roles and Responsibilities](../../reference/roles-and-responsibilities.md).
+
+This guide describes the tasks that you must do on a host before you install Geneos components on it.
+
+## User Accounts
+
+Create a new user account for Geneos. Do all the steps in this guide as that user. As is normal for UNIX/Linux user accounts, create a group with a similar name.
+
+Create this account on all systems that Geneos monitors. Use the same numeric IDs for the user and the group on every system.
+
+This guide uses the account name `geneos` in directory listings and other examples.
+
+If you deploy [Netprobes](../../reference/glossary.md#netprobe) on Windows systems, read the access requirements before you create a new account for the Windows Service. The Windows Service normally runs as `Local System`.
+
+```bash
+sudo useradd -m geneos
+```
+
+## Choosing the Geneos Directory
+
+Geneos keeps all software, configuration and persistent files in one directory tree. The policies and standards of your organization influence the choice of location. Typical locations are `/opt/itrs`, `/opt/geneos` or `/home/geneos`. This guide uses `/home/geneos`.
+
+A typical Geneos installation contains these directories. Create them in this order, or let the `geneos` command create them:
+
+* **`packages`.** This directory holds the downloaded software.
+
+* **Component directories.** Create one directory for each component type.
+
+* **`tls`.** This directory holds the certificates if you use Secure Communications. This is the recommended practice.
+
+The installation can start with a layout like this:
+
+```mermaid
+%%{ init: { 'theme': 'neutral', 'flowchart': { 'curve': 'basis' } } }%%
+flowchart TB
+  home["/home/geneos"] ---> packages & gateway & netprobe & other[...] & tls
+  packages ---> pg[gateway] & pl(licd) & pn[netprobe] & pw[web]
+  gateway ---> gw[gateways] & gs[shared dirs]
+  gw ---> Gateway1 & Gateway2 & othergw[...]
+  netprobe ---> np[netprobes] & ns[sans] & nsh[shared dirs]
+  np ---> n1[Infra] & n2[App]
+  tls ---> geneos-chain.pem
+```
+
+The rest of this guide describes the contents of each directory.
+
+## Network Access
+
+Assume that production servers have no outbound access to the Internet. Install software from archives on a shared drive or an internal web server. Make sure that the servers can reach the shared drive or web server that you use. See [Software Archives](./04-software-repository.md).
+
+Geneos components communicate with Transmission Control Protocol and Internet Protocol (TCP/IP) (IPv4 only). By default, each component listens on a configured port. The table lists the default ports:
+
+| Geneos Component | TCP Port | Description             |
+| ---------------- | -------- | ----------------------- |
+| Gateway          | 7039     | Default insecure port   |
+| &nbsp;           | 7038     | Default secure port     |
+| Netprobe         | 7036     | Default port [^1]       |
+| Licence Daemon   | 7041     | Default port            |
+| Web Server       | 8080     | Default insecure port   |
+| &nbsp;           | 8443     | Default secure port     |
+| Active Console   | 7040     | Default diagnostic port |
+
+[^1]: [Self-Announcing Netprobes](../../reference/glossary.md#self-announcing-netprobe) need a port number in the Gateway configuration to identify them. You can set them to not open a listening port.
+
+Open these ports, or the ports that you choose, in all server and network firewalls. Open them for access to the systems that host each component type.
+
+>[!NOTE]
+>If you plan to use Database Logging, make sure that your Gateways and the Active Consoles of all users have direct access to the database server. The [Active Console](../../reference/glossary.md#active-console) sends database queries directly to the database server, not through the Gateway.

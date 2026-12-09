@@ -1,80 +1,92 @@
 # Geneos Best Practice Guide
 
 >[!NOTE]
->**Audience:** Everyone. The guides are grouped by lifecycle stage and each says who it is for. See [Roles and Responsibilities](./01-overview/01-roles-and-responsibilities.md).
+>**Audience:** Everyone. The guides are grouped by lifecycle stage and each says who it is for. See [Roles and Responsibilities](./reference/roles-and-responsibilities.md).
 
-In this guide we show you how we recommend you install, configure, operate and maintain Geneos. This guide has been written largely by the ITRS Professional Services team who have, between them, many decades of experience with Geneos.
+This guide shows the recommended ways to install, configure, operate and maintain [Geneos](https://www.itrsgroup.com/products/geneos). The ITRS Professional Services team wrote most of it. The team has many years of experience with Geneos.
+
+New readers start with [Geneos in Brief](./guide/01-introduction/01-geneos-in-brief.md) and [About This Guide](./guide/01-introduction/02-about-this-guide.md). Then they read the guide in order.
 
 >[!IMPORTANT]
->These guides do not show you how to use the [Active Console](./01-overview/02-glossary.md#active-console) and are intended for those who will be managing the Geneos environment.
-
-[Geneos](https://www.itrsgroup.com/products/geneos) is a powerful, complex and mature monitoring product for the _Always-On Enterprise_ with a particular focus on financial services.
-
-While it is not critical that you have Geneos experience, it would be better if you take some time to familiarize yourself with the architecture of the software. To find out more about Geneos as an enterprise monitoring platform, please take a look around the online documentation, starting with [Geneos Architecture](https://docs.itrsgroup.com/docs/geneos/current/getting-started/architecture/index.html).
+>These guides do not show how to use the [Active Console](./reference/glossary.md#active-console). They are for the people who manage the Geneos environment.
 
 ## Contents
 
-* Start
+The **guide** gives the topics in the order that you need them. The **reference** holds the detail.
 
-  * [Roles and Responsibilities](./01-overview/01-roles-and-responsibilities.md)
+### Guide
 
-  * [Glossary](./01-overview/02-glossary.md)
+* Introduction
 
-  * [Getting Started](./01-overview/03-getting-started.md)
+  * [Geneos in Brief](./guide/01-introduction/01-geneos-in-brief.md)
+
+  * [About This Guide](./guide/01-introduction/02-about-this-guide.md)
+
+  * [Getting the Tools](./guide/01-introduction/03-getting-the-tools.md)
 
 * Install and Set Up
 
-  * [Host Preparation](./02-installation/01-host-preparation.md)
+  * [Demo System](./guide/02-installation/01-demo-system.md)
 
-  * [Installation of Core Components](./02-installation/02-installing.md)
+  * [Host Preparation](./guide/02-installation/02-host-preparation.md)
 
-  * [Software Archives](./02-installation/03-software-repository.md)
+  * [Licensing](./guide/02-installation/03-licensing.md)
 
-  * [Installing Endpoint Agents](./02-installation/04-installing-endpoints.md)
+  * [Software Archives](./guide/02-installation/04-software-repository.md)
 
-  * [Demo System](./02-installation/05-installing-demo.md)
+  * [Installation of Core Components](./guide/02-installation/05-installing.md)
 
-  * [TLS Certificates](./03-security/01-tls-certificates.md)
+  * [Installing Endpoint Agents](./guide/02-installation/06-installing-endpoints.md)
+
+  * [Profiles](./guide/02-installation/07-profiles.md)
+
+  * [TLS Certificates](./guide/03-security/01-tls-certificates.md)
 
 * Plan and Design
 
-  * [Monitoring Layers](./04-planning/01-monitoring-layers.md)
+  * [Monitoring Layers](./guide/04-planning/01-monitoring-layers.md)
 
-  * [Naming Conventions](./04-planning/02-naming-conventions.md)
+  * [Naming Conventions](./guide/04-planning/02-naming-conventions.md)
 
-  * [Entity Attributes](./04-planning/03-entity-attributes.md)
+  * [Entity Attributes](./guide/04-planning/03-entity-attributes.md)
 
-  * [Severities](./04-planning/04-severities.md)
+  * [Severities](./guide/04-planning/04-severities.md)
 
 * Configure
 
-  * [Configuration](./05-configuration/01-configuration.md)
+  * [Configuration](./guide/05-configuration/01-configuration.md)
 
-  * [Include Files](./05-configuration/02-include-files.md)
+  * [Include Files](./guide/05-configuration/02-include-files.md)
 
-  * [Variables and Environments](./05-configuration/03-variables-and-environments.md)
+  * [Variables and Environments](./guide/05-configuration/03-variables-and-environments.md)
 
-  * [Active Times](./05-configuration/04-active-times.md)
+  * [Active Times](./guide/05-configuration/04-active-times.md)
 
-  * [Rules](./05-configuration/05-rules.md)
+  * [Rules](./guide/05-configuration/05-rules.md)
 
-  * [Writing Include Files for Distribution](./05-configuration/06-writing-include-files.md)
+  * [Writing Include Files for Distribution](./guide/05-configuration/06-writing-include-files.md)
 
-  * [Authentication and Security](./03-security/02-authentication-and-security.md)
+  * [Gateway Configuration Version Management](./guide/05-configuration/07-version-management.md)
+
+  * [Authentication and Security](./guide/03-security/02-authentication-and-security.md)
 
 * Operate and Upgrade
 
-  * [Operations and Maintenance](./06-operations/01-operations-and-maintenance.md)
+  * [Operations and Maintenance](./guide/06-operations/01-operations-and-maintenance.md)
 
-  * [Upgrades and Releases](./06-operations/02-upgrades-and-releases.md)
+  * [Upgrades and Releases](./guide/06-operations/02-upgrades-and-releases.md)
 
-  * [Monitoring Health](./06-operations/03-self-monitoring.md)
+  * [Monitoring Health](./guide/06-operations/03-self-monitoring.md)
 
-* Reference
+### Reference
 
-  * [Best Practice Index](./best-practices.md)
+* [Roles and Responsibilities](./reference/roles-and-responsibilities.md)
 
-  * [Author's Guide](./utils/docs/AUTHORS-GUIDE.md)
+* [Glossary](./reference/glossary.md)
+
+* [Best Practice Index](./reference/best-practices.md)
+
+* [Author's Guide](./utils/docs/AUTHORS-GUIDE.md)
 
 ## Document History
 
@@ -84,36 +96,31 @@ While it is not critical that you have Geneos experience, it would be better if 
 
 ## PDF Generation
 
-Build one PDF for each Markdown document in the top level and in the `01-overview`, `02-installation`, `03-security`, `04-planning`, `05-configuration` and `06-operations` directories with:
+Build one PDF for each Markdown document in the top level, in `reference` and in the `guide` sections `01-introduction` to `06-operations` with:
 
 ```shell
 make pdf
 ```
 
-The PDFs are written to `pdf/` using the same Barlow font, GitHub alert
-handling, Mermaid support, print stylesheet, and qpdf compression used by
-Cordial. Files keep their Markdown base names and output structure, so
-`05-configuration/02-include-files.md` becomes `pdf/05-configuration/02-include-files.pdf`.
+The command writes the PDFs to `pdf/`. It uses the same Barlow font, GitHub alert handling, Mermaid support, print stylesheet and qpdf compression as Cordial. The files keep their Markdown base names and output structure. For example, `guide/05-configuration/02-include-files.md` becomes `pdf/guide/05-configuration/02-include-files.pdf`.
 
-Other subdirectories are opt-in until they are ready for publication. To include
-future directories recursively, set a colon-separated list:
+Other subdirectories are opt-in until they are ready for publication. To include more directories recursively, set a colon-separated list:
 
 ```shell
-make pdf PDF_SUBDIRS='07-collection-agent:guides'
+make pdf PDF_SUBDIRS='guide/07-collection-agent'
 ```
 
-For example, `07-collection-agent/example.md` becomes
-`pdf/07-collection-agent/example.pdf`. Use `make pdf-clean` to remove generated
-PDFs.
+For example, `guide/07-collection-agent/example.md` becomes `pdf/guide/07-collection-agent/example.pdf`. To remove the generated PDFs, use `make pdf-clean`.
 
 >[!NOTE]
->Previous versions of these guides were published in DOC/PDF format and are available in the [Legacy](legacy/README.md) area. This current guides are maintained as live documents and will be updated as new features are added to Geneos and as we learn more about how to use it effectively.
+>Earlier versions of these guides are in DOC and PDF format in the [Legacy](legacy/README.md) area. The current guides are live documents. The authors update them when Geneos has new features and when they learn better ways to use Geneos.
 
 ## ITRS Resources
 
-These guides should be read in conjunction with the official ITRS Geneos documentation.
+Read these guides together with the official ITRS Geneos documentation.
 
 ### Documentation and Releases
 
 * [Geneos Documentation](https://docs.itrsgroup.com/docs/geneos/current/index.html)
+
 * [ITRS Downloads](https://resources.itrsgroup.com/downloads)
