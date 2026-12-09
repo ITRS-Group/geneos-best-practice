@@ -47,22 +47,38 @@ for directory in ${PDF_SUBDIRS:-}; do
 done
 IFS=$old_ifs
 
-LC_ALL=C sort -u "$list" | while IFS= read -r source; do
-    relative=${source#"$sources"/}
-    destination=$output/${relative%.md}.pdf
-    mkdir -p "$(dirname "$destination")"
-
-    mermaid=${source%.md}.mermaid.md
-    mmdc -p "$staging/puppeteer.json" -i "$source" -o "$mermaid"
-    node /app/pdf/mdpdf.cjs "$mermaid" "$destination" --border=15mm --gh-style
-    rm -f "$mermaid"
-
-    compressed=$staging/$(printf '%s' "$relative" | tr '/ ' '__').pdf
-    qpdf --object-streams=generate --recompress-flate --compression-level=9 \
-        "$destination" "$compressed"
-    if [ "$(wc -c < "$compressed")" -lt "$(wc -c < "$destination")" ]; then
-        cp "$compressed" "$destination"
-    fi
+# Convert the Mermaid diagrams of every Markdown file one time. The renderer
+# reads the converted copy, X.mermaid.md, beside each X.md.
+find "$sources" -type f -name '*.md' ! -name '*.mermaid.md' | LC_ALL=C sort | while IFS= read -r source; do
+    mmdc -p "$staging/puppeteer.json" -i "$source" -o "${source%.md}.mermaid.md"
 done
+
+compress() {
+    pdf=$1
+    compressed=$staging/compressed.pdf
+    qpdf --object-streams=generate --recompress-flate --compression-level=9 \
+        "$pdf" "$compressed"
+    if [ "$(wc -c < "$compressed")" -lt "$(wc -c < "$pdf")" ]; then
+        cp "$compressed" "$pdf"
+    fi
+}
+
+target=${PDF_TARGET:-all}
+
+if [ "$target" = all ] || [ "$target" = files ]; then
+    LC_ALL=C sort -u "$list" | while IFS= read -r source; do
+        relative=${source#"$sources"/}
+        destination=$output/${relative%.md}.pdf
+        mkdir -p "$(dirname "$destination")"
+        node /app/pdf/render.cjs single "$source" "$destination" --root "$sources"
+        compress "$destination"
+    done
+fi
+
+if [ "$target" = all ] || [ "$target" = book ]; then
+    book=$output/geneos-best-practice-guide.pdf
+    node /app/pdf/render.cjs book "$sources" "$book"
+    compress "$book"
+fi
 
 cp /usr/local/share/fonts/barlow/OFL.txt "$output/Barlow-OFL.txt"

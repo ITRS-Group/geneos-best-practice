@@ -100,21 +100,32 @@ The **guide** gives the topics in the order that you need them. The **reference*
 
 ## PDF Generation
 
-To build one PDF for each Markdown document in the top level, in `reference` and in the `guide` sections `01-introduction` to `06-operations`, run:
+To build one PDF for each Markdown document and one combined book, run:
 
 ```shell
 make pdf
 ```
 
-The `make pdf` command writes the PDFs to `pdf/`. It uses the same Barlow font, GitHub alert handling, Mermaid support, print stylesheet and qpdf compression as Cordial. The files keep their Markdown base names and output structure. For example, `guide/05-configuration/02-include-files.md` becomes `pdf/guide/05-configuration/02-include-files.pdf`.
+The `make pdf` command writes the PDFs to `pdf/`. It uses the Barlow font, GitHub alert handling, Mermaid support and qpdf compression. Each page has the ITRS logo and the tag "ITRS Professional Services" in the header. The footer has the document title and the page number. The PDFs are a team publication, not an official ITRS Group publication, and the book says so on its cover and on its Document Control page.
 
-The build does not include other subdirectories until they are ready for publication. To include more directories recursively, set a colon-separated list:
+The per-file PDFs keep their Markdown base names and output structure. For example, `guide/05-configuration/02-include-files.md` becomes `pdf/guide/05-configuration/02-include-files.pdf`. A link to another Markdown file becomes a link to the matching PDF.
+
+The book is `pdf/geneos-best-practice-guide.pdf`. It has a cover, a Document Control page, a one-page introduction and a table of contents with page numbers. The guides follow in order, in parts. Each part and each chapter starts on a new page, and the PDF has bookmarks for all of them. Every link between guides is an internal link to the chapter or section. The book lists the best practice index, the glossary and the roles as appendices. Change the cover text, the version, the parts and the order of the chapters in `utils/pdf/book/book.json`. The introduction is `utils/pdf/book/introduction.md`. Set `BOOK_VERSION` and `BOOK_DATE` to override the version and date.
+
+To build only the book, or only the per-file PDFs, use:
+
+```shell
+make book
+make pdf PDF_TARGET=files
+```
+
+The build does not include other subdirectories until they are ready for publication. To include more directories recursively in the per-file PDFs, set a colon-separated list:
 
 ```shell
 make pdf PDF_SUBDIRS='guide/06-operations'
 ```
 
-For example, `guide/06-operations/example.md` becomes `pdf/guide/06-operations/example.pdf`. To remove the generated PDFs, use `make pdf-clean`.
+To remove the generated PDFs, use `make pdf-clean`.
 
 >[!NOTE]
 >Earlier versions of these guides are in DOC and PDF format in the [Legacy](legacy/README.md) area. The current guides are live documents. The authors update them when Geneos has new features and when they learn better ways to use Geneos.

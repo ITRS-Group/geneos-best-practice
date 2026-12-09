@@ -140,7 +140,7 @@ This index lists every numbered best practice statement in the guides, grouped b
 
    _Roles: Geneos Administrator, Monitoring Engineer_
 
-3. Name each [Netprobe](../../reference/glossary.md#netprobe) after its host and its function, with the port if a host has more than one Netprobe with the same function. Keep the Netprobe name different from the name of the Managed Entity. ([BP-NAME-3](../guide/04-planning/02-naming-conventions.md#bp-name-3))
+3. Name each [Netprobe](glossary.md#netprobe) after its host and its function, with the port if a host has more than one Netprobe with the same function. Keep the Netprobe name different from the name of the Managed Entity. ([BP-NAME-3](../guide/04-planning/02-naming-conventions.md#bp-name-3))
 
    _Roles: Geneos Administrator, Monitoring Engineer_
 

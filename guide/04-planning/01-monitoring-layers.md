@@ -1,4 +1,4 @@
-# Geneos Best Practice Guidelines - Monitoring Layers
+# Geneos Best Practice Guide - Monitoring Layers
 
 >[!NOTE]
 >**Audience:** Monitoring Engineers and Geneos Administrators planning what to monitor. See [Roles and Responsibilities](../../reference/roles-and-responsibilities.md).

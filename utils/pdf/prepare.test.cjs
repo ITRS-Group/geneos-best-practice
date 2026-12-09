@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { convertAlerts, convertHtmlEntities } = require('./mdpdf.cjs');
+const { convertAlerts, convertHtmlEntities } = require('./prepare.cjs');
 
 test('converts each GitHub alert, retaining the rest of the blockquote', () => {
   for (const type of ['NOTE', 'TIP', 'IMPORTANT', 'WARNING', 'CAUTION']) {

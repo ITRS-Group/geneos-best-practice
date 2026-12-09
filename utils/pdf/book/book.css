@@ -1,0 +1,114 @@
+/* Book and single-document styles. Colors follow the ITRS site: navy and blue. */
+
+.markdown-body {
+  font-family: "Barlow", "DejaVu Sans", sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.45;
+  color: #1c2030;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.markdown-body a { color: #0055ff; text-decoration: none; }
+
+/* Heading scale. In the book every heading moves down one level, so the
+   chapter title is an h2 and the old h2 sections are h3. */
+.markdown-body h1, .markdown-body h2, .markdown-body h3,
+.markdown-body h4, .markdown-body h5, .markdown-body h6 {
+  color: #070032;
+  font-weight: 700;
+  break-after: avoid;
+}
+.markdown-body h1.chapter-head, .markdown-body h2.chapter-head {
+  font-size: 26pt;
+  line-height: 1.15;
+  border-bottom: 3px solid #0055ff;
+  padding-bottom: 8pt;
+  margin-bottom: 16pt; /* a zero top margin here makes Chrome repeat the bookmark title */
+}
+.chapter-number { color: #0055ff; margin-right: 6pt; }
+.markdown-body h3 { font-size: 16pt; border-bottom: 1px solid #d0d7e2; padding-bottom: 4pt; margin-top: 20pt; }
+.markdown-body h4 { font-size: 13pt; margin-top: 16pt; }
+.markdown-body h5 { font-size: 11.5pt; }
+.markdown-body h6 { font-size: 10.5pt; color: #5b5b5b; }
+main.single h1 { font-size: 24pt; border-bottom: 3px solid #0055ff; padding-bottom: 8pt; margin-top: 0; }
+main.single h2 { font-size: 16pt; border-bottom: 1px solid #d0d7e2; padding-bottom: 4pt; margin-top: 20pt; }
+
+/* Page structure */
+.part, .chapter { break-before: page; }
+section.front, section.toc { break-before: page; }
+
+.part { height: 230mm; display: flex; flex-direction: column; justify-content: center; }
+.part-number { color: #0055ff; font-size: 16pt; font-weight: 600; letter-spacing: 2pt; text-transform: uppercase; margin: 0; }
+.markdown-body .part-title { font-size: 44pt; line-height: 1.1; color: #070032; border: 0 !important; margin: 6pt 0 0 0; }
+.part::after { content: ""; display: block; width: 60mm; height: 4px; background: #0055ff; margin-top: 18pt; }
+
+/* Cover */
+.cover {
+  width: 210mm;
+  height: 297mm;
+  box-sizing: border-box;
+  padding: 26mm 22mm 22mm 22mm;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  break-after: page;
+}
+.markdown-body .cover-logo { width: 62mm; height: auto; background-color: transparent; }
+.cover-tag { color: #6ea0ff; font-size: 15pt; font-weight: 600; letter-spacing: 3pt; text-transform: uppercase; margin: 0 0 10pt 0; text-align: left; }
+.markdown-body .cover-h1 { color: #fff; font-size: 46pt; line-height: 1.08; border: 0; margin: 0; padding: 0; }
+.cover-subtitle { color: #cdd6ee; font-size: 17pt; margin: 14pt 0 0 0; max-width: 140mm; text-align: left; }
+.cover-title { border-left: 6px solid #0055ff; padding-left: 10mm; }
+.cover-foot p { color: #cdd6ee; font-size: 10.5pt; margin: 0 0 6pt 0; text-align: left; }
+.cover-disclaimer { max-width: 150mm; font-size: 9.5pt !important; opacity: 0.9; }
+
+/* Front matter and contents */
+.front-title { font-size: 26pt; border-bottom: 3px solid #0055ff; padding-bottom: 8pt; margin: 0 0 14pt 0; }
+table.history { table-layout: fixed; }
+table.control, table.history { width: 100%; display: table; border-collapse: collapse; margin: 6pt 0 14pt 0; font-size: 10pt; }
+table.control th { width: 28mm; text-align: left; background: #f2f5fb; }
+table.control th, table.control td, table.history th, table.history td { border: 1px solid #d0d7e2; padding: 5pt 8pt; vertical-align: top; }
+table.history th { background: #f2f5fb; text-align: left; }
+table.history th:nth-child(1) { width: 18mm; }
+table.history th:nth-child(2) { width: 26mm; }
+table.history th:nth-child(3) { width: 34mm; }
+.front h2 { font-size: 14pt; margin-top: 16pt; }
+.intro h1 { font-size: 26pt; border-bottom: 3px solid #0055ff; padding-bottom: 8pt; margin: 0 0 10pt 0; }
+.intro { font-size: 9.8pt; line-height: 1.35; }
+.intro h2 { font-size: 12pt; margin: 9pt 0 3pt 0; border: 0; }
+.intro p, .intro li { margin-top: 0; margin-bottom: 4pt; }
+.intro ul { padding-left: 16pt; margin: 2pt 0; }
+
+.toc { font-size: 10pt; }
+.toc-title { margin-bottom: 10pt; }
+.toc-row { margin: 0; }
+.toc-row a { display: flex; align-items: baseline; color: #1c2030; }
+.toc-text { flex: 0 1 auto; }
+.toc-dots { flex: 1 1 auto; border-bottom: 1px dotted #8a93a8; margin: 0 4pt; transform: translateY(-3pt); }
+.toc-page { flex: 0 0 auto; min-width: 16pt; text-align: right; font-variant-numeric: tabular-nums; }
+.toc-l1 { margin-top: 10pt; font-weight: 700; font-size: 11.5pt; color: #070032; }
+.toc-l1 a { color: #070032; }
+.toc-l2 { margin-top: 3pt; font-weight: 600; }
+.toc-l3 { padding-left: 14pt; font-size: 9pt; color: #4a5164; }
+.toc-l3 a { color: #4a5164; }
+
+/* Content */
+.markdown-body p { text-align: left; }
+.markdown-body table { display: table; width: 100%; border-collapse: collapse; font-size: 9.5pt; }
+.markdown-body table th { background: #f2f5fb; }
+.markdown-body table th, .markdown-body table td { border: 1px solid #d0d7e2; padding: 4pt 7pt; vertical-align: top; overflow-wrap: anywhere; }
+.markdown-body table tr { break-inside: avoid; }
+.markdown-body blockquote { break-inside: avoid; }
+.markdown-body pre { break-inside: avoid; }
+.markdown-body hr { border: 0; border-top: 1px solid #d0d7e2; }
+.unresolved-link { color: inherit; }
+
+/* Best practice statements: the tip callouts */
+.markdown-body blockquote:has(> p > .markdown-alert-tip) {
+  background: #f1f8f3;
+  border-left: 5px solid #1a7f37;
+  padding: 6pt 12pt;
+}

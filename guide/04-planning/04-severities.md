@@ -1,4 +1,4 @@
-# Geneos Best Practice - Planning - Severities
+# Geneos Best Practice Guide - Severities
 
 >[!NOTE]
 >**Audience:** Monitoring Engineers, and Geneos Administrators who define the severity policy. Operators work with the results. See [Roles and Responsibilities](../../reference/roles-and-responsibilities.md).

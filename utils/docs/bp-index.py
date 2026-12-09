@@ -7,6 +7,7 @@ alert beginning ">BP-AREA-N: text" and must be preceded by an anchor
 
     python3 utils/docs/bp-index.py
 """
+import os
 import glob
 import json
 import re
@@ -79,6 +80,12 @@ for area, title in AREAS.items():
     for n in sorted(found[area]):
         path, anchor, text = found[area][n]
         rs = ", ".join(roles["statements"][f"BP-{area}-{n}"])
+        # The statement text comes from a guide file; make its relative links work from reference/.
+        base = os.path.dirname(path)
+        def fix(m, base=base):
+            target = os.path.normpath(os.path.join(base, m.group(1)))
+            return "](" + os.path.relpath(target, "reference") + m.group(2) + ")"
+        text = re.sub(r"\]\((?!https?:|#|mailto:)([^)#]+)((?:#[^)]*)?)\)", fix, text)
         out += [f"{n}. {text} ([BP-{area}-{n}](../{path}#{anchor}))", "",
                 f"   _Roles: {rs}_", ""]
 open("reference/best-practices.md", "w").write("\n".join(out))

@@ -1,4 +1,4 @@
-# Geneos Best Practice - Configuration - Attributes
+# Geneos Best Practice Guide - Entity Attributes
 
 >[!NOTE]
 >**Audience:** Monitoring Engineers, and Geneos Administrators who define the attribute taxonomy. See [Roles and Responsibilities](../../reference/roles-and-responsibilities.md).

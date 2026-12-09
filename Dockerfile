@@ -53,7 +53,8 @@ RUN --mount=type=cache,target=/root/.npm,sharing=locked \
     npm install --prefer-offline --global \
         git+https://github.com/elliotblackburn/mdpdf.git#3.0.4 \
         @mermaid-js/mermaid-cli \
-        markdown-it@14.1.0
+        markdown-it@14.1.0 \
+        puppeteer-core@24
 
 # Barlow is used on the ITRS documentation site and licensed under the SIL OFL.
 RUN set -eux; \
@@ -65,6 +66,6 @@ RUN set -eux; \
     fc-cache -f /usr/local/share/fonts/barlow
 
 COPY utils/pdf /app/pdf
-RUN chmod +x /app/pdf/build-pdfs.sh /app/pdf/mdpdf.cjs
+RUN chmod +x /app/pdf/build-pdfs.sh /app/pdf/render.cjs
 
 ENTRYPOINT ["/app/pdf/build-pdfs.sh"]
