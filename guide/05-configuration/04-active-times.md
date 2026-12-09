@@ -28,7 +28,7 @@ Set a default
 >[!TIP]
 >**BP-AT-1:** Use the supplied holiday calendars from the Cordial repository. Install them as a separate include set, add only the regional files that your Gateway needs, and refer to a named calendar in your own Active Times. Avoid writing your own copy of public holidays.
 
-Nobody needs a routine alert on a public holiday or on a day when an exchange is closed. A calendar of these days is large and changes every year. ITRS publishes holiday calendars for you to use. This saves you from collecting the dates, converting them and keeping them up to date.
+Nobody needs a routine alert on a public holiday or on a day when an exchange is closed. A calendar of these days is large and changes every year. ITRS Professional Services publishes holiday calendars for you to use. This saves you from collecting the dates, converting them and keeping them up to date.
 
 The calendars are an optional archive, `geneos-holiday-includes-vYYYY.MM.DD.tar.gz`. They are separate from the standard ITRS Include files. The version is the date when the source data was fetched. Each calendar is an Active Time that holds full-day dates. It has the override setting, so that you can use it to switch off monitoring on those days.
 
@@ -49,7 +49,7 @@ The calendars cover public holidays and exchange closures for many financial cen
 The names are regions and not country codes. The calendar names show the country, the place and the kind, for example `Holidays - UK England and Wales - Public` or `Holidays - DE Xetra and Frankfurt - Exchange`. In the Gateway Setup Editor (GSE), the calendars are in the **Layer 0 - Holidays** Active Time group, with a group for each country. Each calendar uses the time zone of its place. A calendar holds dates for the current year and for up to five years ahead, and it records the source of each date.
 
 >[!IMPORTANT]
->ITRS made the calendars with the help of AI tools. People have not validated them. Check each date, each place and each market against an official source before you rely on a calendar. The archive has a runbook that explains how the dates were collected and its limits.
+>ITRS Professional Services made the calendars with the help of AI tools. People have not validated them. Check each date, each place and each market against an official source before you rely on a calendar. The archive has a runbook that explains how the dates were collected and its limits.
 
 ### Install the Calendars
 
