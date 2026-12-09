@@ -23,14 +23,14 @@ A Gateway that has no `authentication` section does not ask users to log in. Eve
 
 ### The Demo System
 
-A demo system is not a system without authentication. The `demo` profile of the `geneos` command adds the Layer 0 authentication template to the Gateway, together with the other include files. See [Demo System](../02-installation/01-demo-system.md). The template turns authentication on (`authenticateUsers`) and defines a catch-all `generic` user. This user has the `Administrators` role property and can log in with system authentication. Every user that the system authenticates therefore has full administrator access.
+A demo system is not a system without authentication. The `demo` profile of the `geneos` command adds the Layer 0 authentication template to the Gateway, together with the other include files. See [Demo System](../02-installation/01-demo-system.md). The template turns authentication on (`authenticateUsers`) and defines a catch-all `generic` user. This user has the `Administrators` role property and can log in with system authentication. A generic user connects with the system login name of the user, for example a Windows user account. Every user that the system authenticates therefore has full administrator access.
 
 This is convenient in a laboratory, because nobody has to set up an account. It is not safe for any other use. The `all` and `health-gateway` profiles add the same template, so they also start with the catch-all administrator.
 
 >[!WARNING]
 >Avoid connecting a Gateway that has the catch-all `generic` administrator user to a network that you do not control. Anyone who can reach the Gateway port can then administer it.
 
-<!-- CHECK: "system authentication" is described here as the Gateway accepting the operating system account name of the connecting user. Confirm this against the Geneos documentation. -->
+
 
 ### A Generic User for Testing
 
@@ -83,7 +83,7 @@ There are two ways to provide SSO:
 
 For either option, switch on SSO on each Gateway with the public key of the identity provider. The Gateway setup has a Single Sign On section under Authentication. Add the public key in the `jwt` > `publicKey` setting. The Gateway uses the key to check the signature of the token. The token is a JSON Web Token (JWT) that the Active Console or the Web Dashboard sends from the SSO Agent or ITRS Analytics. The public key is the only setting that SSO login needs. The Active Console and the Web Dashboard then send users to the login page of the identity provider.
 
-The Gateway needs the address (URL) of the SSO Agent only when it must ask the SSO Agent for information. Examples are a command that runs with the REST Command API as an SSO user, and a list of the users that have a role property. For that, the Gateway must also authenticate itself to the SSO Agent. <!-- CHECK: the ITRS reference says "Both the URL and at least one public key must be configured" for the user assignment list; confirm that login alone needs only the key. -->
+The Gateway needs the address (URL) of the SSO Agent only when it must ask the SSO Agent for information. Examples are a command that runs with the REST Command API as an SSO user, and a list of the users that have a role property. For that, the Gateway must also authenticate itself to the SSO Agent. The list of the users that have a role property needs both the URL and a public key.
 
 The `geneos` command can install and manage an `sso-agent` instance. See the `geneos` documentation for the `sso-agent` component.
 
@@ -95,7 +95,7 @@ The `publicKey` setting accepts more than one key. The Gateway accepts a token i
 
 * **Key rotation.** An identity provider can have an active key and older passive keys. Add both keys, so that tokens signed before the rotation stay valid.
 
-The ITRS documentation describes more than one key from Geneos 7.9.0. The 7.8.0 documentation describes a single key. <!-- CHECK: confirm the first Gateway release with multiple public keys in the Gateway release notes. The version comes from the documentation set. --> Check that every Gateway runs a release that accepts more than one key before you use this feature.
+The ITRS documentation describes more than one key from Geneos 7.9.0. The 7.8.0 documentation describes a single key. Check that every Gateway runs a release that accepts more than one key before you use this feature.
 
 A key is either a PEM block with the `BEGIN PUBLIC KEY` and `END PUBLIC KEY` lines, or one line of bare base64 key data.
 
@@ -103,9 +103,21 @@ Two points need care:
 
 * **Data permissions.** Data permissions are off by default, so every user who can connect can see data. If you set `enableDataPermissions` to true (Authentication > Advanced), a user can connect and view Dataviews only if a role or user grants the `view` data permission. This applies to every user, including SSO users. Plan the roles before you switch it on.
 
-* **Key changes.** A change to the public key on the Gateway drops every SSO connection. Plan the change, and do it in a quiet period. When you migrate or rotate keys, add a key and keep the old key. This avoids the dropped connections. <!-- CHECK: the reference says "changing this value" drops connections; confirm that adding a key does not. -->
+* **Key changes.** A change to the public key on the Gateway drops every SSO connection. Plan the change, and do it in a quiet period. When you migrate or rotate keys, add a key and keep the old key. The ITRS documentation says that keeping both keys allows key rotation without dropped sessions.
 
-<!-- CHECK: confirm how identity groups map to role properties for each SSO option. -->
+### Mapping Directory Groups to Roles
+
+With the SSO Agent, the default mapping is from a directory group, such as an Active Directory (AD) group, to a role property of the same name. The match is case-sensitive. A user who is in the AD group `GeneosOperators` gets the role property `GeneosOperators`. The Gateway then gives the user the roles that hold this role property.
+
+Two points follow from the default mapping:
+
+* **Name the groups to match.** Create the role property on the Gateway with the exact name of the directory group, including the capital letters. A property that differs only in case does not match, and the user gets no access from it.
+
+* **Keep the default.** The SSO Agent configuration can change the mapping, but this is rarely done. A changed mapping is a hidden rule that the next person must find. Change it only if your directory cannot hold groups with suitable names.
+
+With the identity management service in ITRS Analytics, which uses Keycloak, the mapping works in the same way. A role in the service maps directly to a role property of the same name on the Gateway. Use the same rules: match the name exactly, including the case, and keep the default mapping.
+
+<!-- CHECK: the mapping for the identity management service comes from the ITRS product owner and is not in the ITRS reference. Confirm it in the ITRS Analytics documentation. -->
 
 ### The Break-Glass Account
 
@@ -183,7 +195,7 @@ Define each person once. Use a role with an Email entry for a shared address, su
 
 Email is not a reliable real-time channel. Use email as a second channel, and use the Active Console as the first channel. See the ITRS support article [Should email notifications be used to signal alerts](https://support.itrsgroup.com/hc/en-us/articles/115004031289-Geneos-Should-email-notifications-be-used-to-signal-alerts).
 
-<!-- CHECK: confirm that user and role information is available to Alerts and Effects when authenticateUsers is off. -->
+<!-- CHECK: the ITRS authentication reference does not say whether user and role information is available to Alerts and Effects when authenticateUsers is off. Confirm this. -->
 
 ## Netprobe Security
 
@@ -209,7 +221,7 @@ These facts explain how the password works:
 
 Choose where the password is stored so that your policy holds. If you set it only on the Netprobe, through `ENCODED_PASSWORD`, nobody can change it from the Gateway. This suits a host that a different team owns.
 
-<!-- CHECK: confirm the ALLOW_ENCODED_PASSWORD_DOWNLOAD default for your Netprobe version, because the Geneos documentation differs between versions. -->
+If you do not set `ALLOW_ENCODED_PASSWORD_DOWNLOAD`, the Gateway can usually set the Netprobe password. The ITRS documentation does not state the default in one place, and the Gateway documentation for some releases says that the Gateway can set the password only when the variable is set. Set the variable explicitly on each Netprobe, so that your policy does not depend on the release. Set it to false to allow only `ENCODED_PASSWORD` on the Netprobe.
 
 See [Set passwords on Netprobe commands](https://docs.itrsgroup.com/docs/geneos/6.6.0/security/access-controls/set-passwords-on-netprobe-commands/index.html) and the ITRS support article [Why do I get an invalid password error when running an action on the Netprobe?](https://docs.itrsgroup.com/docs/faq/zendesk/articles/115004022485-Geneos-Netprobe-Why-do-I-get-an-invalid-password-error-when-running-an-action-on-the-Netprobe).
 
