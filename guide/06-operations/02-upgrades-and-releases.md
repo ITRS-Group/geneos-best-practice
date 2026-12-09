@@ -17,9 +17,9 @@ To see the installed packages, use the `geneos package list` command. To limit t
 ```bash
 $ geneos package ls gateway
 Component  Host       Version          Links        Instances  LastModified          Path
-gateway    localhost  7.11.2 (latest)  active_prod  1          2026-09-10T10:50:10Z  /opt/geneos/packages/gateway/7.11.2
-gateway    localhost  7.10.0                        0          2026-05-28T08:08:15Z  /opt/geneos/packages/gateway/7.10.0
-gateway    localhost  7.9.1            current      0          2026-05-06T11:02:15Z  /opt/geneos/packages/gateway/7.9.1
+gateway    localhost  7.11.2 (latest)  active_prod  1          2026-09-10T10:50:10Z  /opt/itrs/geneos/packages/gateway/7.11.2
+gateway    localhost  7.10.0                        0          2026-05-28T08:08:15Z  /opt/itrs/geneos/packages/gateway/7.10.0
+gateway    localhost  7.9.1            current      0          2026-05-06T11:02:15Z  /opt/itrs/geneos/packages/gateway/7.9.1
 ```
 
 >[!NOTE]
@@ -49,7 +49,7 @@ With no other arguments, the command downloads and installs the latest version o
 $ geneos package install netprobe -u email@example.com
 Password:
 geneos-netprobe-7.12.2-linux-x64.tar.gz 100% |███████████████████████████████████████████████████| (394/394 MB, 27 MB/s)         
-installed "geneos-netprobe-7.12.2-linux-x64.tar.gz" to "/opt/geneos/packages/netprobe/7.12.2"
+installed "geneos-netprobe-7.12.2-linux-x64.tar.gz" to "/opt/itrs/geneos/packages/netprobe/7.12.2"
 ```
 
 The `--update` or `-U` flag also updates the symbolic base version. The command then stops and restarts the instances that need it, unless they are protected. For more information, see the `geneos package update` command below.
@@ -59,7 +59,7 @@ The `--update` or `-U` flag also updates the symbolic base version. The command 
 >
 > ```bash
 > $ geneos package install -L /tmp/downloads/geneos-gateway-7.9.1-linux-x64.tar.gz 
-> installed "geneos-gateway-7.9.1-linux-x64.tar.gz" to "/opt/geneos/packages/gateway/7.9.1"
+> installed "geneos-gateway-7.9.1-linux-x64.tar.gz" to "/opt/itrs/geneos/packages/gateway/7.9.1"
 > ```
 > The `--download` or `-D` flag downloads the release but does not install it. You can then put the release in your software repository. The release is in the current directory or in the directory that you give.
 >
@@ -95,14 +95,14 @@ To remove old releases and to clean up the downloaded release files, use `geneos
 
 ```bash
 $ geneos package uninstall
-removed "/opt/geneos/packages/downloads/geneos-gateway-7.9.1-linux-x64.tar.gz"
-removed "/opt/geneos/packages/downloads/geneos-gateway-7.8.0-linux-x64.tar.gz"
+removed "/opt/itrs/geneos/packages/downloads/geneos-gateway-7.9.1-linux-x64.tar.gz"
+removed "/opt/itrs/geneos/packages/downloads/geneos-gateway-7.8.0-linux-x64.tar.gz"
 netprobe "localhost" is marked protected and uses version 7.11.2, skipping
 licd "perm" is marked protected and uses version 7.11.2, skipping
 gateway "Demo Gateway" is marked protected and uses version 7.11.2, skipping
-removed gateway release 7.9.1 from localhost:/opt/geneos/packages/gateway
-removed gateway release 7.8.0 from localhost:/opt/geneos/packages/gateway
+removed gateway release 7.9.1 from localhost:/opt/itrs/geneos/packages/gateway
+removed gateway release 7.8.0 from localhost:/opt/itrs/geneos/packages/gateway
 gateway "Demo Gateway@ubuntu" is marked protected and uses version 7.11.2, skipping
-removed gateway release 7.9.1 from ubuntu:/opt/geneos/packages/gateway
-removed gateway release 7.8.0 from ubuntu:/opt/geneos/packages/gateway
+removed gateway release 7.9.1 from ubuntu:/opt/itrs/geneos/packages/gateway
+removed gateway release 7.8.0 from ubuntu:/opt/itrs/geneos/packages/gateway
 ```

@@ -91,10 +91,10 @@ To see which Geneos instances exist, use the `list` command or its alias `ls`. T
 ```bash
 $ geneos ls
 Type      Name                 Host       Profile  Flags  Port  Version                     Home
-gateway   test1                localhost  -        AT     7038  active_prod:7.11.2           /opt/geneos/gateway/gateways/test1
-licd      perm                 localhost  -        PAT    7041  active_prod:7.11.2           /opt/geneos/licd/licds/perm
-netprobe  localhost            localhost  -        PAT    7036  active_prod:7.11.2           /opt/geneos/netprobe/netprobes/localhost
-san       hdci-ecr1adh01a      localhost  -        AT     7103  netprobe/active_prod:7.11.2  /opt/geneos/netprobe/sans/hdci-ecr1adh01a
+gateway   test1                localhost  -        AT     7038  active_prod:7.11.2           /opt/itrs/geneos/gateway/gateways/test1
+licd      perm                 localhost  -        PAT    7041  active_prod:7.11.2           /opt/itrs/geneos/licd/licds/perm
+netprobe  localhost            localhost  -        PAT    7036  active_prod:7.11.2           /opt/itrs/geneos/netprobe/netprobes/localhost
+san       hdci-ecr1adh01a      localhost  -        AT     7103  netprobe/active_prod:7.11.2  /opt/itrs/geneos/netprobe/sans/hdci-ecr1adh01a
 ```
 
 >[!NOTE]
@@ -120,10 +120,10 @@ To see which Geneos instances are running, use the `status` command or its alias
 ```bash
 $ geneos ps
 Type      Name                 Host       PID      Ports        User   Group  Starttime             Version                     Home
-gateway   test1                localhost  1017     [7038]       peter  peter  2023-11-15T11:31:06Z  active_prod:7.11.2           /opt/geneos/gateway/gateways/test1
-licd      perm                 localhost  1014     [7041 7853]  peter  peter  2023-11-15T11:31:06Z  active_prod:7.11.2           /opt/geneos/licd/licds/perm
-netprobe  localhost            localhost  1016     [7036]       peter  peter  2023-11-15T11:31:06Z  active_prod:7.11.2           /opt/geneos/netprobe/netprobes/localhost
-san       hdci-ecr1adh01a      localhost  1028     []           peter  peter  2023-11-15T11:31:06Z  netprobe/active_prod:7.11.2  /opt/geneos/netprobe/sans/hdci-ecr1adh01a
+gateway   test1                localhost  1017     [7038]       peter  peter  2023-11-15T11:31:06Z  active_prod:7.11.2           /opt/itrs/geneos/gateway/gateways/test1
+licd      perm                 localhost  1014     [7041 7853]  peter  peter  2023-11-15T11:31:06Z  active_prod:7.11.2           /opt/itrs/geneos/licd/licds/perm
+netprobe  localhost            localhost  1016     [7036]       peter  peter  2023-11-15T11:31:06Z  active_prod:7.11.2           /opt/itrs/geneos/netprobe/netprobes/localhost
+san       hdci-ecr1adh01a      localhost  1028     []           peter  peter  2023-11-15T11:31:06Z  netprobe/active_prod:7.11.2  /opt/itrs/geneos/netprobe/sans/hdci-ecr1adh01a
 ```
 
 >[!NOTE]

@@ -98,13 +98,13 @@ You can use the `geneos` command to deploy a Netprobe on a Linux endpoint that y
 * Starts the instance.
 
 ```bash
-geneos deploy netprobe -D /opt/geneos --start -A /mnt/geneos-releases
+geneos deploy netprobe -D /opt/itrs/geneos --start -A /mnt/geneos-releases
 ```
 
 By default, `geneos` names the instance after the host. The next example deploys a Self-Announcing Netprobe. The Netprobe connects to two Gateways. The command sets an attribute and a Type for the entities that the Netprobe creates:
 
 ```bash
-geneos deploy san -D /opt/geneos --start \
+geneos deploy san -D /opt/itrs/geneos --start \
     -A /mnt/geneos-releases \
     -g GW1:7038 -g GW2:7038 \
     -a ENVIRONMENT=PROD -t "Infrastructure Defaults"

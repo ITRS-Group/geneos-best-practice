@@ -92,7 +92,7 @@ The Gateway installation includes example files in `resources/hooks/examples/` a
 When the hooks are under version control, a new Gateway server receives them with the rest of the setup. The scripts in this guide use this layout:
 
 ```text
-~/geneos/gateway/               Git working tree
+/opt/itrs/geneos/gateway/       Git working tree
   .gitignore
   hooks/
     validate-setup
@@ -104,7 +104,7 @@ When the hooks are under version control, a new Gateway server receives them wit
 Create the repository and a `.gitignore` file that stores only the setup:
 
 ```bash
-cd ~/geneos/gateway
+cd /opt/itrs/geneos/gateway
 git init -b main
 cat > .gitignore <<'EOF'
 # ignore everything, then allow the setup files and hooks
@@ -123,7 +123,7 @@ git commit -m "Initial import of Gateway setup"
 Use the `geneos` command to set the Gateway option for each Gateway, and restart it:
 
 ```bash
-geneos set gateway NAME options="-hooks-dir $HOME/geneos/gateway/hooks"
+geneos set gateway NAME options="-hooks-dir /opt/itrs/geneos/gateway/hooks"
 geneos restart gateway NAME
 ```
 
@@ -199,7 +199,7 @@ Save it as `hooks/post-setup-apply` and make it executable with `chmod +x`:
 #!/bin/sh
 # post-setup-apply: commit the applied setup to Git and report versions
 
-REPO="$HOME/geneos/gateway"
+REPO="/opt/itrs/geneos/gateway"
 LOG="$REPO/hooks/post-setup-apply.log"
 USER_NAME="${_USER:-geneos}"
 
@@ -284,7 +284,7 @@ The Gateway applies the change before the review. The pull request records the c
 To restore an earlier setup, find the commit, restore the file and load the setup:
 
 ```bash
-cd ~/geneos/gateway
+cd /opt/itrs/geneos/gateway
 git log --oneline -- gateways/NAME/gateway.setup.xml
 git checkout COMMIT -- gateways/NAME/gateway.setup.xml
 geneos restart gateway NAME

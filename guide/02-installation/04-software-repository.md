@@ -79,7 +79,7 @@ Choose the method that matches the place where you keep the archives:
 * **From a shared drive**, set `geneos` to use the mounted directory. It looks for a suitable archive by its standard name. If it does not find an archive, it does not download one:
 
     ```bash
-    geneos deploy netprobe -D /opt/geneos --start -A /mnt/geneos-releases
+    geneos deploy netprobe -D /opt/itrs/geneos --start -A /mnt/geneos-releases
     geneos package install -A /mnt/geneos-releases netprobe
     geneos init all -L geneos.lic -A /mnt/geneos-releases -l
     ```

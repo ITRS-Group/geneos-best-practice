@@ -21,7 +21,25 @@ sudo useradd -m geneos
 
 ## Choosing the Geneos Directory
 
-Geneos keeps all software, configuration and persistent files in one directory tree. The policies and standards of your organization influence the choice of location. Typical locations are `/opt/itrs`, `/opt/geneos` or `/home/geneos`. This guide uses `/home/geneos`.
+Geneos keeps all software, configuration and persistent files in one directory tree. This guide uses `/opt/itrs/geneos` in all examples. It is a typical location for a production server. In the examples, replace it with the directory that you choose.
+
+The policies and standards of your organization influence the choice of location. These locations are common:
+
+| Directory | Use |
+| --- | --- |
+| `/opt/itrs/geneos` | A typical production installation. The same parent directory, `/opt/itrs`, can also hold other ITRS products. |
+| `/opt/geneos` | A shorter path that some organizations use for a Geneos-only server. |
+| `/home/geneos` | A home directory of a dedicated service account. This is common when the service account has no write access to `/opt`. |
+| `~/geneos` | A directory in the home directory of a user. Use it for a laboratory, such as the [demo system](./01-demo-system.md), and not for production. |
+
+Create the directory as an administrator, and make the service account the owner. For example:
+
+```bash
+sudo mkdir -p /opt/itrs/geneos
+sudo chown geneos:geneos /opt/itrs/geneos
+```
+
+Then run the `geneos` command as the service account. Give the directory as the last argument of `geneos init`. For an existing installation, set the environment variable `GENEOS_HOME`, or run `geneos config set geneos=/opt/itrs/geneos`.
 
 A typical Geneos installation contains these directories. Create them in this order, or let the `geneos` command create them:
 
@@ -36,7 +54,7 @@ The installation can start with a layout like this:
 ```mermaid
 %%{ init: { 'theme': 'neutral', 'flowchart': { 'curve': 'basis' } } }%%
 flowchart TB
-  home["/home/geneos"] ---> packages & gateway & netprobe & other[...] & tls
+  home["/opt/itrs/geneos"] ---> packages & gateway & netprobe & other[...] & tls
   packages ---> pg[gateway] & pl(licd) & pn[netprobe] & pw[web]
   gateway ---> gw[gateways] & gs[shared dirs]
   gw ---> Gateway1 & Gateway2 & othergw[...]
