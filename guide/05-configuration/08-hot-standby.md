@@ -72,17 +72,25 @@ Use these rules:
 
 If you have several pairs, choose one pair as the place where you make changes. The other pairs get the changed files from a shared location, from a URL or from version control. They reload the files when the files change. This way you edit each file in one place only.
 
-## Set Up the Standby Gateway
+## Use the Same Directory on Both Servers
 
 <a id="bp-hs-3"></a>
 >[!TIP]
->**BP-HS-3:** Configure the primary Gateway fully, including its hot standby section. Then use `geneos backup` to make a complete copy and `geneos restore` or `geneos init --restore` to build the standby from it. Avoid copying the files by hand.
+>**BP-HS-3:** Install both Gateways of a pair in the same Geneos directory (`GENEOS_HOME`), for example `/opt/itrs/geneos`, with the same operating system account. Give the directory to `geneos init` on the command, and do not use a different directory on the standby server.
+
+The setup and the Include files can contain paths in the Geneos directory. If the directory is the same on both servers, the paths are the same, and the standby is identical to the primary. A different directory means that you must find and repair every path that refers to the old directory, and a missed path is a fault that you find only during a failover. The `geneos` command can ask you for the directory if you do not give it, so state the directory on the command. This keeps the answer the same each time.
+
+## Set Up the Standby Gateway
+
+<a id="bp-hs-4"></a>
+>[!TIP]
+>**BP-HS-4:** Configure the primary Gateway fully, including its hot standby section. Then use `geneos backup` to make a complete copy and `geneos restore` or `geneos init --restore` to build the standby from it. Avoid copying the files by hand.
 
 A standby that is not the same as its primary can fail in a way that you find only during a real fault. A backup copies the setup, the Include files and the hot standby section together, and the restore changes the paths for the new server. A manual copy can miss a file, a link or a path. The hot standby section is the most important part. If it is missing or different, the pair does not work.
 
 Before you start, make sure that the standby server meets these conditions:
 
-* **Same layout.** The standby server uses the same Geneos directory (the `GENEOS_HOME` directory), `/opt/itrs/geneos` in this guide, and the same operating system account as the primary server. Do not use different directories. See [Host Preparation](../02-installation/02-host-preparation.md).
+* **Same layout.** The standby server uses the same Geneos directory (the `GENEOS_HOME` directory), `/opt/itrs/geneos` in this guide, and the same operating system account as the primary server. See BP-HS-3. See [Host Preparation](../02-installation/02-host-preparation.md).
 
 * **Ports open.** The firewall rules in the table above are in place.
 
@@ -126,7 +134,7 @@ Follow these steps:
         -A /mnt/geneos-releases /opt/itrs/geneos
     ```
 
-    The last argument is the Geneos directory. If you do not give it, `geneos` can ask you for it, so do not rely on the default. Use the same directory on the primary server and on the standby server. This is a strong recommendation. The setup and the Include files can contain paths in the directory, and the same paths keep the pair identical. The command installs the releases that the restored Gateway needs from your archive.
+    The last argument is the Geneos directory. Use the same directory as the primary server, as BP-HS-3 says. If you do not give it, `geneos` can ask you for it, so do not rely on the default. The command installs the releases that the restored Gateway needs from your archive.
 
     If the standby server already has an installation with a matching signing bundle, use `geneos restore` instead:
 
@@ -168,9 +176,9 @@ Do this procedure again each time that you build a new standby, for example afte
 
 ## Connect the Endpoints
 
-<a id="bp-hs-4"></a>
+<a id="bp-hs-5"></a>
 >[!TIP]
->**BP-HS-4:** List both Gateways of the pair in the configuration of every Floating and Self-Announcing Netprobe. The Netprobe finds the active Gateway itself.
+>**BP-HS-5:** List both Gateways of the pair in the configuration of every Floating and Self-Announcing Netprobe. The Netprobe finds the active Gateway itself.
 
 A standard Netprobe waits for a Gateway to connect to it. A Floating or Self-Announcing Netprobe is different. It opens the connection, so it must know where to connect. If the Netprobe knows only the primary Gateway, it cannot find the standby after a failover, and the endpoint stops reporting until you change it.
 
@@ -188,9 +196,9 @@ For a standard Netprobe, add both Gateways to the list of trusted Gateways on th
 
 ## Use a Pool of Gateways for Many Self-Announcing Netprobes
 
-<a id="bp-hs-5"></a>
+<a id="bp-hs-6"></a>
 >[!TIP]
->**BP-HS-5:** If your system has a large number of Self-Announcing Netprobes, consider a pool of active Gateways in place of hot standby pairs. Give every Gateway in the pool the same setup from version control, and place the Gateways in different data centers or zones.
+>**BP-HS-6:** If your system has a large number of Self-Announcing Netprobes, consider a pool of active Gateways in place of hot standby pairs. Give every Gateway in the pool the same setup from version control, and place the Gateways in different data centers or zones.
 
 A hot standby pair has one idle Gateway. This is a waste when the load is large, because all the Netprobes still connect to one active Gateway. A pool spreads the Netprobes over many Gateways that are all active.
 

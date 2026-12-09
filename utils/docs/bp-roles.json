@@ -207,9 +207,13 @@
       "System Administrator"
     ],
     "BP-HS-4": [
-      "Geneos Administrator"
+      "Geneos Administrator",
+      "System Administrator"
     ],
     "BP-HS-5": [
+      "Geneos Administrator"
+    ],
+    "BP-HS-6": [
       "Geneos Administrator"
     ]
   }
