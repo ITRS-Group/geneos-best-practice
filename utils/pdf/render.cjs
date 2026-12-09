@@ -551,4 +551,4 @@ if (require.main === module) {
   });
 }
 
-module.exports = { slugify, stripPrefix };
+module.exports = { slugify, stripPrefix, makeMarkdown, inlineText, escapeHtml };

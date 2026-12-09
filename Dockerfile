@@ -66,6 +66,7 @@ RUN set -eux; \
     fc-cache -f /usr/local/share/fonts/barlow
 
 COPY utils/pdf /app/pdf
-RUN chmod +x /app/pdf/build-pdfs.sh /app/pdf/render.cjs
+COPY utils/site /app/site
+RUN chmod +x /app/pdf/build-pdfs.sh /app/pdf/render.cjs /app/site/build-site.sh /app/site/site.cjs
 
 ENTRYPOINT ["/app/pdf/build-pdfs.sh"]

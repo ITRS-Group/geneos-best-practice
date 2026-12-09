@@ -127,6 +127,20 @@ make pdf PDF_SUBDIRS='guide/06-operations'
 
 To remove the generated PDFs, use `make pdf-clean`.
 
+## Web Site
+
+The guides are also published as a static web site on GitHub Pages at <https://itrs-group.github.io/geneos-best-practice/>. The site has a menu of all the guides, a list of the headings on each page, previous and next links, and links to the PDFs. It shows GitHub alerts (Note, Tip, Important, Warning and Caution) in the same way as GitHub, and it shows the Mermaid diagrams.
+
+To build the site on your computer, run:
+
+```shell
+make site
+```
+
+The `make site` command writes the site to `site/`. Open `site/index.html` in a browser. If `pdf/` has PDFs from `make pdf`, the site includes them and links to them. A link to a file that is not part of the site, such as a file in `legacy`, goes to the file in the GitHub repository. The build stops with an error when a link points to a heading that does not exist.
+
+The workflow `.github/workflows/pages.yml` builds the PDFs and the site and publishes them when a change reaches the `main` branch. For the first publication, set the source of GitHub Pages to "GitHub Actions" in the repository settings.
+
 >[!NOTE]
 >Earlier versions of these guides are in DOC and PDF format in the [Legacy](legacy/README.md) area. The current guides are live documents. The authors update them when Geneos has new features and when they learn better ways to use Geneos.
 
