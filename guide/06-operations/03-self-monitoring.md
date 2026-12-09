@@ -109,10 +109,10 @@ The Gateway shows its Netprobes in the `Netprobes` view of its own self-monitori
     </environment>
     ```
 
-2. **Define a sampler for the view.** Use the same plug-in as the default sampler, and give the list to `expectRows`:
+2. **Define a sampler for the view.** Name it `Netprobes`. Use the same plug-in as the default sampler, and give the list to `expectRows`:
 
     ```xml
-    <sampler name="Probes">
+    <sampler name="Netprobes">
         <expectRows>
             <var ref="EXPECTED_PROBES"/>
         </expectRows>
@@ -122,13 +122,13 @@ The Gateway shows its Netprobes in the `Netprobes` view of its own self-monitori
     </sampler>
     ```
 
-3. **Override the default sampler.** In the Operating Environment, use a Gateway sampler override. This replaces the default Netprobes sampler with your sampler. Under `operatingEnvironment`, `selfMonitoring`, add a `gatewaySamplerOverride`. For `what`, choose the entry for the Netprobes view, and for `how`, choose your sampler:
+3. **Override the default sampler.** In the Operating Environment, use a Gateway sampler override. This replaces the default Netprobes sampler with your sampler. Under `operatingEnvironment`, `selfMonitoring`, add a `gatewaySamplerOverride`. For `what`, choose `Netprobes`, and for `how`, choose your sampler:
 
     ```xml
     <gatewaySamplerOverride>
-        <what>Probes</what>
+        <what>Netprobes</what>
         <how>
-            <sampler ref="Probes"/>
+            <sampler ref="Netprobes"/>
         </how>
     </gatewaySamplerOverride>
     ```
@@ -137,7 +137,7 @@ The Gateway shows its Netprobes in the `Netprobes` view of its own self-monitori
 
 4. **Add a rule for the result.** Raise a severity when `Availability` is `absent`. Put the rule in your site file, next to the foundation rules.
 
-<!-- CHECK: expectRows on the Gateway-probeData view. The ITRS documentation says that Expect Rows works for dataviews that a Netprobe publishes, and not for dataviews that the Gateway creates itself. Test that a missing probe shows as absent in the Netprobes view. Confirm the "what" value for the Netprobes sampler in the override list, and the row names. -->
+<!-- CHECK: expectRows on the Gateway-probeData view. The ITRS documentation says that Expect Rows works for dataviews that a Netprobe publishes, and not for dataviews that the Gateway creates itself. Test that a missing probe shows as absent in the Netprobes view. Confirm the row names. -->
 
 >[!NOTE]
 >The Layer 1 Include file uses the same method for disks. Set `EXPECTED_PARTITIONS` to the list of partitions that must always be present, and the Disk view then shows a row for each of them. Use this method for any view where a missing row is a problem, such as a log file, a process or a mount point.
