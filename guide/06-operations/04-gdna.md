@@ -10,9 +10,9 @@
 
 ## What GDNA Is For
 
-<a id="bp-cov-1"></a>
+<a id="bp-gdna-1"></a>
 >[!TIP]
->**BP-COV-1:** Run GDNA against every Licence Daemon in your estate, and review the missing coverage at a regular time. Give one person the task to close each gap.
+>**BP-GDNA-1:** Run GDNA against every Licence Daemon in your estate, and review the missing coverage at a regular time. Give one person the task to close each gap.
 
 A gap in coverage is a server that Geneos does not watch, or watches only a little. It is silent, so nobody sees it until a failure that Geneos could have caught goes unnoticed. A regular review of the gaps turns a silent risk into a list of tasks.
 
@@ -88,9 +88,9 @@ GDNA can send an email with a summary and a spreadsheet of the report data. Set 
 
 ## Prerequisites
 
-<a id="bp-cov-2"></a>
+<a id="bp-gdna-2"></a>
 >[!TIP]
->**BP-COV-2:** Prepare the Licence Daemon before you install GDNA. Start it with the detailed report option, and, for release 7.8.0 or later, give it the public key of GDNA.
+>**BP-GDNA-2:** Prepare the Licence Daemon before you install GDNA. Start it with the detailed report option, and, for release 7.8.0 or later, give it the public key of GDNA.
 
 Without the detailed report, the Licence Daemon gives GDNA no data. Without the key, a Licence Daemon of release 7.8.0 or later refuses its requests. Both are easy to set and hard to find when they are missing.
 
@@ -150,9 +150,9 @@ Repeat the steps for each Licence Daemon that GDNA must read.
 
 ## Install GDNA
 
-<a id="bp-cov-3"></a>
+<a id="bp-gdna-3"></a>
 >[!TIP]
->**BP-COV-3:** Run GDNA on a server that is not one of the production Gateway servers, and connect it to the Health Gateway. Install it with Docker if you can. Test each step by hand before you run it as a service.
+>**BP-GDNA-3:** Run GDNA on a server that is not one of the production Gateway servers, and connect it to the Health Gateway. Install it with Docker if you can. Test each step by hand before you run it as a service.
 
 GDNA is a monitoring tool for the estate, like the Health Gateway. If it runs with the production Gateways, a fault in them can stop the coverage reports too. Docker gives a self-contained installation, with its own Gateway, Netprobe and Web Server, that is easy to start and to upgrade.
 

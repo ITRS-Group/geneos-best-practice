@@ -31,7 +31,7 @@ AREAS = {
     "VER": "Version Management",
     "HS": "Hot Standby",
     "MH": "Monitoring Health",
-    "COV": "Monitoring Coverage",
+    "GDNA": "Monitoring Coverage (GDNA)",
 }
 
 pat = re.compile(r'(?:<a id="(bp-[a-z0-9-]+)"></a>\n)?>\[!TIP\]\n>\*\*BP-([A-Z0-9]+)-(\d+):\*\* (.*)')
