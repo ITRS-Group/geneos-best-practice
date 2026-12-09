@@ -122,11 +122,11 @@ Follow these steps:
 
     ```bash
     geneos init --site acme --restore /tmp/gateway-NAME.tar.gz \
-        --signing-bundle /tmp/signing-bundle.pem --no-install \
+        --signing-bundle /tmp/signing-bundle.pem \
         -A /mnt/geneos-releases
     ```
 
-    <!-- CHECK: --no-install and -A together. By default init installs the releases that the restored component types need from --archive. Remove --no-install if the standby has no Gateway release yet. -->
+    The command installs the releases that the restored Gateway needs from your archive.
 
     If the standby server already has an installation with a matching signing bundle, use `geneos restore` instead:
 
