@@ -90,11 +90,24 @@ Before you start, make sure that the standby server meets these conditions:
 
 * **Releases available.** The standby server can reach your [software archives](../02-installation/04-software-repository.md).
 
+The standby must trust the same certificates as the primary. Read the warning below before you restore.
+
+>[!WARNING]
+>Do not let `geneos init` create its own local root and signing certificates on the standby server. A new signing chain does not match the chain that signed the primary Gateway, the Netprobes and the other components. The connections to and from the standby are then not validated, and they fail. Restore the signing bundle of the primary at the same time as the Gateway. Do this unless the standby server already has Geneos instances with a matching signing bundle.
+
 Follow these steps:
 
 1. **Finish the primary Gateway.** Set up the primary Gateway and test it. In the setup, enable hot standby. Give the host name and port of both Gateways. Set the `syncFiles` options as in the section above.
 
-2. **Make the backup.** Run the command on the primary server. Replace `NAME` with the name of the Gateway instance:
+2. **Export the signing bundle.** Run this command on the server that holds the signing certificate and private key. This is normally the primary server:
+
+    ```bash
+    geneos tls export --output signing-bundle.pem
+    ```
+
+    The bundle contains a private key. Protect it as you protect the backup. Skip this step and the matching restore option only if the standby server already has Geneos instances with the same signing bundle.
+
+3. **Make the backup.** Run the command on the primary server. Replace `NAME` with the name of the Gateway instance:
 
     ```bash
     geneos backup gateway NAME --shared --aes --size 0 \
@@ -103,26 +116,27 @@ Follow these steps:
 
     The `--shared` option adds the Include files. The `--aes` option adds the AES key file. The standby needs the same key to read the encrypted values in the setup. The `--size 0` option removes the file size limit, because the command skips files larger than 2 MiB by default.
 
-3. **Copy the backup.** Copy the file to the standby server with a method that protects it, such as `scp`. The archive contains your AES key. Delete the file from both servers when you finish.
+4. **Copy the files.** Copy the backup and the signing bundle to the standby server with a method that protects them, such as `scp`. The archive contains your AES key, and the bundle contains a private key. Delete both files from both servers when you finish.
 
-4. **Restore on the standby server.** If the standby server has no Geneos installation, use `geneos init`. Give the same site name as the primary:
+5. **Restore on the standby server.** If the standby server has no Geneos installation, use `geneos init`. Give the same site name as the primary and the signing bundle:
 
     ```bash
-    geneos init --site acme --restore /tmp/gateway-NAME.tar.gz --no-install \
+    geneos init --site acme --restore /tmp/gateway-NAME.tar.gz \
+        --signing-bundle /tmp/signing-bundle.pem --no-install \
         -A /mnt/geneos-releases
     ```
 
     <!-- CHECK: --no-install and -A together. By default init installs the releases that the restored component types need from --archive. Remove --no-install if the standby has no Gateway release yet. -->
 
-    If the standby server already has an installation, use `geneos restore` instead:
+    If the standby server already has an installation with a matching signing bundle, use `geneos restore` instead:
 
     ```bash
     geneos restore gateway NAME --shared /tmp/gateway-NAME.tar.gz
     ```
 
-5. **Issue the certificates.** The backup does not contain the instance certificates, because each server needs its own certificate for its own host name. Create the certificate for the standby Gateway from the same signing authority as the primary. See [TLS Certificates](../03-security/01-tls-certificates.md).
+6. **Check the certificates.** The backup does not contain the instance certificates, because each server needs its own certificate for its own host name. With the signing bundle in place, the standby gets certificates from the same signer as the primary. If a restore already created a local signing chain by mistake, import the bundle with `geneos tls import --force --file signing-bundle.pem`, and then run `geneos tls renew --force`. See [TLS Certificates](../03-security/01-tls-certificates.md).
 
-6. **Start the standby Gateway and check it.** Start it and read the log:
+7. **Start the standby Gateway and check it.** Start it and read the log:
 
     ```bash
     geneos start gateway NAME
@@ -131,7 +145,7 @@ Follow these steps:
 
     The log shows the role of the Gateway and the connection to its partner. Check that the primary Gateway shows the standby as connected.
 
-7. **Test a failover.** Stop the primary Gateway and make sure that the standby becomes active. Make sure that the endpoints connect to it. Then start the primary Gateway again and check that the pair is complete.
+8. **Test a failover.** Stop the primary Gateway and make sure that the standby becomes active. Make sure that the endpoints connect to it. Then start the primary Gateway again and check that the pair is complete.
 
 >[!NOTE]
 >The restore does not change the contents of `gateway.setup.xml`. If you restore into a different Geneos directory, use `geneos includes fix --dry-run` to find Include paths that refer to the old directory. Using the same directory on both servers avoids this step.
