@@ -81,13 +81,68 @@ The foundation Include file, `itrs.layer0.foundation.xml`, has rules for this. K
 
 A Self-Announcing Netprobe needs special care. The Gateway has no entry for it in advance, so it has no earlier record to show that the Netprobe is missing. The foundation Include file sets `disconnectedProbeTimeout` to 3600 seconds. <!-- CHECK: confirm that after this time the Gateway removes the disconnected probe and its alerts. --> After this time the Gateway can stop showing a Netprobe that has gone, and the problem disappears with it. Use these actions to keep the coverage:
 
-* **Expect the agents.** Keep an inventory of the servers that must have an agent, such as your configuration database. Compare it with the agents that are connected, and raise an alert for each server that is missing. Use an Expect Rows setting for summary views, so that a missing row is an alert and not an empty view.
+* **Expect the agents.** Keep an inventory of the servers that must have an agent, such as your configuration database. Give the list to the Gateway as expected rows, so that a missing agent is an alert and not an absent row. The next section shows how.
 
 * **Configure important servers in advance.** For a server that must always be monitored, use a standard Netprobe or a Floating Netprobe. The Gateway then has an entry for it and shows a problem when it is not connected. See [Installing Endpoint Agents](../02-installation/06-installing-endpoints.md).
 
 * **Do not snooze or suppress.** If you must snooze an alert for a Netprobe, set a short time and record the reason. The foundation Include file has a rule that warns about snoozes that last for more than a week.
 
 * **Find the cause.** An agent can be unreachable because of the server, the network, a firewall rule, an expired certificate or a stopped process. Check each of these causes. The Layer 3 [certificate](../03-security/01-tls-certificates.md) checks give warning before a certificate expires.
+
+### Expect the Agents with Expect Rows
+
+An Expect Rows setting tells a sampler which rows must be in a dataview. The Gateway adds an `Availability` column that shows `present` or `absent` for each expected row. A rule can then raise an alert for each row that is absent. Without it, a row that never arrives, or that disappears, gives no alert, because there is nothing to evaluate.
+
+The Gateway shows its Netprobes in the `Netprobes` view of its own self-monitoring Managed Entity, `<Gateway name> Info`. The `Gateway-probeData` plug-in creates the view, with a row for each Netprobe. Use these steps to give it the list of Netprobes that you expect:
+
+1. **Make a variable for the list.** Put a list of strings in the Operating Environment variables of your site file. Use the names of the Netprobes as the Gateway shows them. Keep one list for each Gateway, or for each group of Gateways:
+
+    ```xml
+    <environment name="Layer 0 - Foundation Local">
+        <var name="EXPECTED_PROBES">
+            <stringList>
+                <string>app-server-01</string>
+                <string>app-server-02</string>
+                <string>db-server-01</string>
+            </stringList>
+        </var>
+    </environment>
+    ```
+
+2. **Define a sampler for the view.** Use the same plug-in as the default sampler, and give the list to `expectRows`:
+
+    ```xml
+    <sampler name="Probes">
+        <expectRows>
+            <var ref="EXPECTED_PROBES"/>
+        </expectRows>
+        <plugin>
+            <Gateway-probeData/>
+        </plugin>
+    </sampler>
+    ```
+
+3. **Override the default sampler.** In the Operating Environment, use a Gateway sampler override. This replaces the default Netprobes sampler with your sampler. Under `operatingEnvironment`, `selfMonitoring`, add a `gatewaySamplerOverride`. For `what`, choose the entry for the Netprobes view, and for `how`, choose your sampler:
+
+    ```xml
+    <gatewaySamplerOverride>
+        <what>Probes</what>
+        <how>
+            <sampler ref="Probes"/>
+        </how>
+    </gatewaySamplerOverride>
+    ```
+
+    The sampler that you choose must use the same Gateway plug-in as the sampler that it replaces. This is the same method that the foundation Include file uses for its `Entities` sampler.
+
+4. **Add a rule for the result.** Raise a severity when `Availability` is `absent`. Put the rule in your site file, next to the foundation rules.
+
+<!-- CHECK: expectRows on the Gateway-probeData view. The ITRS documentation says that Expect Rows works for dataviews that a Netprobe publishes, and not for dataviews that the Gateway creates itself. Test that a missing probe shows as absent in the Netprobes view. Confirm the "what" value for the Netprobes sampler in the override list, and the row names. -->
+
+>[!NOTE]
+>The Layer 1 Include file uses the same method for disks. Set `EXPECTED_PARTITIONS` to the list of partitions that must always be present, and the Disk view then shows a row for each of them. Use this method for any view where a missing row is a problem, such as a log file, a process or a mount point.
+
+If the Gateway cannot show the missing agents in this way, compare the list of expected servers with the Netprobes that are connected, outside the Gateway, and raise the alert from that check. For example, use a script that reads the inventory and the `geneos` or REST output of the Gateway.
 
 ## Monitor the Gateway Process and the Server
 
