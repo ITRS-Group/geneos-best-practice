@@ -39,6 +39,9 @@ Make sure that you have these items before you build the system:
 
 ## Build It
 
+>[!NOTE]
+>**Large downloads and timeouts.** Step 2 downloads the packages from the ITRS site. A download stops if no data arrives for 60 seconds. To allow more time, set `ITRS_DOWNLOAD_TIMEOUT=5m` for the command. See [Preparing the Archives](./04-software-repository.md#preparing-the-archives) for more information.
+
 1. Install the `geneos` program. See [Getting the Tools](../01-introduction/03-getting-the-tools.md).
 
 2. Create the demo system. With an ITRS account, `geneos` downloads the packages that it needs and asks for your password:
@@ -46,9 +49,6 @@ Make sure that you have these items before you build the system:
     ```bash
     geneos init demo --username youremail@example.com
     ```
-
-    >[!NOTE]
-    >**Large downloads and timeouts.** A download stops if no data arrives for 60 seconds. To allow more time, set `ITRS_DOWNLOAD_TIMEOUT=5m` for the command. See [Preparing the Archives](./04-software-repository.md#preparing-the-archives) for more information.
 
     If you have the release archives in a directory, use them instead. The command then uses only that directory. If an archive is missing, the command fails and does not download it:
 
