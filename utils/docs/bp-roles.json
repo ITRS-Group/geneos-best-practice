@@ -297,6 +297,10 @@
     "BP-NAME-5": [
       "Monitoring Engineer",
       "Geneos Administrator"
+    ],
+    "BP-OPS-1": [
+      "Geneos Administrator",
+      "System Administrator"
     ]
   }
 }

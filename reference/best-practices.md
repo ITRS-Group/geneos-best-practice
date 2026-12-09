@@ -348,6 +348,12 @@ This index lists every numbered best practice statement in the guides, grouped b
 
    _Roles: Geneos Administrator_
 
+## Operations
+
+1. Protect every production instance with `geneos protect`, and use `--dry-run` before any command that matches more than one instance. ([BP-OPS-1](../guide/06-operations/01-operations-and-maintenance.md#bp-ops-1))
+
+   _Roles: Geneos Administrator, System Administrator_
+
 ## Monitoring Coverage (GDNA)
 
 1. Run GDNA against every Licence Daemon in your estate, and review the missing coverage at a regular time. Give one person the task to close each gap. ([BP-GDNA-1](../guide/06-operations/04-gdna.md#bp-gdna-1))

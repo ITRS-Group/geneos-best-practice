@@ -32,6 +32,7 @@ AREAS = {
     "VER": "Version Management",
     "HS": "Hot Standby",
     "MH": "Monitoring Health",
+    "OPS": "Operations",
     "GDNA": "Monitoring Coverage (GDNA)",
 }
 
