@@ -216,6 +216,20 @@ This index lists every numbered best practice statement in the guides, grouped b
 
    _Roles: Monitoring Engineer, Geneos Administrator_
 
+## Variables and Environments
+
+1. Make a setting a variable only when you can name who changes it, and why. Use a variable for values that differ between places that share the same monitoring. Keep fixed values fixed. ([BP-VAR-1](../guide/05-configuration/03-variables-and-environments.md#bp-var-1))
+
+   _Roles: Monitoring Engineer_
+
+2. Define each variable in one kind of place only, chosen for who must be able to override it. For a value that every Managed Entity must set, define it on the Managed Entity and give no default in the Type. For a default that some places override, define the default in the Environment of the Type, and override it in the Environment that you give when you add the Type. ([BP-VAR-2](../guide/05-configuration/03-variables-and-environments.md#bp-var-2))
+
+   _Roles: Monitoring Engineer_
+
+3. Create an Environment for each set of values that many Managed Entities share, such as a region, a tier or a kind of application. Do not create an Environment for each monitored endpoint. Put the values of one endpoint on its Managed Entity. ([BP-VAR-3](../guide/05-configuration/03-variables-and-environments.md#bp-var-3))
+
+   _Roles: Monitoring Engineer_
+
 ## Active Times
 
 1. In shared Include files, refer to an Active Time by a variable name. Set the value of the variable for each region on the Managed Entity, on a group, or in an Environment, and give every variable a default. Do not copy the monitoring configuration for each region. ([BP-AT-1](../guide/05-configuration/04-active-times.md#bp-at-1))

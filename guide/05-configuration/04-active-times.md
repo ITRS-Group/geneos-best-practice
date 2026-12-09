@@ -85,9 +85,9 @@ Set the variable where the region is known. Use one of these places:
 
 | Where | Use it when |
 | ----- | ----------- |
-| The Managed Entity | One server or application has its own hours. This is the most specific place. Profiles and generated configuration normally set it here. |
+| The Managed Entity | One server or application has its own hours, and the Type gives no default. Profiles and generated configuration normally set it here. |
 | A group of Managed Entities | Many Managed Entities share the hours, for example all the Managed Entities of the Tokyo data center. |
-| An Environment that a Type uses | The hours follow from the Type. Use a regional Type, such as `Region - Tokyo`, that holds the Environment, and attach it with the application Type. |
+| The Environment in `addTypes` | The hours follow from the region. Create an Environment such as `Region - Tokyo`, and give it in `addTypes` for the group that adds the application Type. This overrides a default in the Type. |
 
 For example, a Managed Entity in Tokyo has this variable, and the shared monitoring does not change:
 
@@ -100,7 +100,7 @@ For example, a Managed Entity in Tokyo has this variable, and the shared monitor
 ```
 
 >[!NOTE]
->**Precedence.** A variable that a Type Environment defines can take precedence over the same variable on a Managed Entity. If you give the default in a Type Environment, a value on the Managed Entity can have no effect. <!-- CHECK: confirm the precedence of Type Environment, group and Managed Entity variables for Active Time variables. --> Test one Managed Entity in each region, and look at the Active Time that the Gateway shows for the Sampler. To keep it simple, define each variable in one kind of place only: the default in the Environment of the shared Include file, and the regional value in a place with a higher precedence, or in a separate regional Environment.
+>**Precedence.** For a Sampler on a Type, the Type is searched before the Managed Entity. If the Type, or the Environment of the Type, defines the variable, a value on the Managed Entity has no effect. Give the regional value in the Environment that you name when you add the Type (`addTypes`), or define no default in the Type. See [How a Variable Gets Its Value](./03-variables-and-environments.md#how-a-variable-gets-its-value).
 
 Use these rules to keep the variables simple:
 
