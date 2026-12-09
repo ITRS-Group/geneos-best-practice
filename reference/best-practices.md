@@ -259,3 +259,25 @@ This index lists every numbered best practice statement in the guides, grouped b
 6. If your system has a large number of Self-Announcing Netprobes, consider a pool of active Gateways in place of hot standby pairs. Give every Gateway in the pool the same setup from version control, and place the Gateways in different data centers or zones. ([BP-HS-6](../guide/05-configuration/08-hot-standby.md#bp-hs-6))
 
    _Roles: Geneos Administrator_
+
+## Monitoring Health
+
+1. Monitor Geneos with a separate Health Gateway, on a different server from the Gateways that it watches. Use at least two independent Health Gateways, each with its own agents, and place them on different servers. ([BP-MH-1](../guide/06-operations/03-self-monitoring.md#bp-mh-1))
+
+   _Roles: Geneos Administrator, System Administrator_
+
+2. Treat every Netprobe that is not connected as an alert. Do not hide it, snooze it for a long time, or let the Gateway forget it. Keep a list of the agents that you expect, and alert on any that are missing. ([BP-MH-2](../guide/06-operations/03-self-monitoring.md#bp-mh-2))
+
+   _Roles: Geneos Administrator, Monitoring Engineer_
+
+3. Monitor each Gateway as a process and as a server. Check the CPU and memory of the Gateway process, the CPU, memory, disk and network of the server, and the load statistics of the Gateway. ([BP-MH-3](../guide/06-operations/03-self-monitoring.md#bp-mh-3))
+
+   _Roles: Geneos Administrator, System Administrator_
+
+4. Act on the Gateway self-monitoring alerts for the license, the hot standby pair, the database connection and the connections to other systems. Do not remove or lower them. ([BP-MH-4](../guide/06-operations/03-self-monitoring.md#bp-mh-4))
+
+   _Roles: Geneos Administrator_
+
+5. Deploy the Health Gateways and agents with the supplied profiles, from a profiles file under version control. Rebuild the agent profile each time that you add or remove a Geneos instance on a server. ([BP-MH-5](../guide/06-operations/03-self-monitoring.md#bp-mh-5))
+
+   _Roles: Geneos Administrator_

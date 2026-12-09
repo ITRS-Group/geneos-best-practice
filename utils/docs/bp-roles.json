@@ -215,6 +215,24 @@
     ],
     "BP-HS-6": [
       "Geneos Administrator"
+    ],
+    "BP-MH-1": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-MH-2": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-MH-3": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-MH-4": [
+      "Geneos Administrator"
+    ],
+    "BP-MH-5": [
+      "Geneos Administrator"
     ]
   }
 }
