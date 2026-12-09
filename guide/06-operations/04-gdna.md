@@ -129,16 +129,25 @@ Do these steps on the Licence Daemon server. The restart does not affect your Ga
     geneos restart licd
     ```
 
-3. **Create a key pair for GDNA.** For release 7.8.0 or later, create an RSA private key. Keep it secret. One key can serve many GDNA installations:
+3. **Create a key pair for GDNA.** For release 7.8.0 or later, create an RSA private key. Keep it secret. One key can serve many GDNA installations. Save it with the default name, `gdna-private-key.pem`, in the `geneos` directory of your user configuration directory, which is `~/.config/geneos`:
 
     ```bash
-    geneos tls create -K -k rsa -D - > gdna-private-key.pem
+    mkdir -p ~/.config/geneos
+    geneos tls create -K -k rsa -D - > ~/.config/geneos/gdna-private-key.pem
+    chmod 600 ~/.config/geneos/gdna-private-key.pem
     ```
 
-4. **Extract the public key.** Do this where the private key is:
+4. **Extract the public key.** Do this where the private key is. The `gdna pubkey` command looks for the key in the `licd-private-key` setting of the GDNA configuration. If the setting is empty, it uses the default file, `~/.config/geneos/gdna-private-key.pem`:
 
     ```bash
     gdna pubkey -o gdna.pub
+    ```
+
+    If GDNA is already installed, and its key is in a different place, set the path in the `gdna.licd-private-key` setting of its configuration file. The command then uses that key. The path can start with `~/`:
+
+    ```yaml
+    gdna:
+      licd-private-key: ~/keys/gdna-private-key.pem
     ```
 
 5. **Give the public key to the Licence Daemon.** Copy `gdna.pub` to the Licence Daemon server. Then run these commands. Use single quotes on the second command, so that the shell does not expand the variable:
