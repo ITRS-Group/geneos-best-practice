@@ -27,6 +27,7 @@ AREAS = {
     "SEV": "Severities",
     "INC": "Include Files",
     "VER": "Version Management",
+    "HS": "Hot Standby",
 }
 
 pat = re.compile(r'(?:<a id="(bp-[a-z0-9-]+)"></a>\n)?>\[!TIP\]\n>\*\*BP-([A-Z0-9]+)-(\d+):\*\* (.*)')

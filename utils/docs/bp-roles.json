@@ -193,6 +193,24 @@
     "BP-VER-4": [
       "Geneos Administrator",
       "Monitoring Engineer"
+    ],
+    "BP-HS-1": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-HS-2": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-HS-3": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-HS-4": [
+      "Geneos Administrator"
+    ],
+    "BP-HS-5": [
+      "Geneos Administrator"
     ]
   }
 }

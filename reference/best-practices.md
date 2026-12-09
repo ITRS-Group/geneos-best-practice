@@ -233,3 +233,25 @@ This index lists every numbered best practice statement in the guides, grouped b
 4. Make the `validate-setup` hook enforce your change policy, for example a required comment, and keep it fast. ([BP-VER-4](../guide/05-configuration/07-version-management.md#bp-ver-4))
 
    _Roles: Geneos Administrator, Monitoring Engineer_
+
+## Hot Standby
+
+1. Run the two Gateways of a pair on two different servers, and let every Gateway and every monitored endpoint reach both of them. Make sure that both Gateways can reach the same Licence Daemon. ([BP-HS-1](../guide/05-configuration/08-hot-standby.md#bp-hs-1))
+
+   _Roles: Geneos Administrator, System Administrator_
+
+2. Let only one Gateway pair synchronize shared Include files. Edit the files on that pair only. Set all other Gateways to reload their Include files automatically. ([BP-HS-2](../guide/05-configuration/08-hot-standby.md#bp-hs-2))
+
+   _Roles: Geneos Administrator, System Administrator_
+
+3. Configure the primary Gateway fully, including its hot standby section. Then use `geneos backup` to make a complete copy and `geneos restore` or `geneos init --restore` to build the standby from it. Avoid copying the files by hand. ([BP-HS-3](../guide/05-configuration/08-hot-standby.md#bp-hs-3))
+
+   _Roles: Geneos Administrator, System Administrator_
+
+4. List both Gateways of the pair in the configuration of every Floating and Self-Announcing Netprobe. The Netprobe finds the active Gateway itself. ([BP-HS-4](../guide/05-configuration/08-hot-standby.md#bp-hs-4))
+
+   _Roles: Geneos Administrator_
+
+5. If your system has a large number of Self-Announcing Netprobes, consider a pool of active Gateways in place of hot standby pairs. Give every Gateway in the pool the same setup from version control, and place the Gateways in different data centers or zones. ([BP-HS-5](../guide/05-configuration/08-hot-standby.md#bp-hs-5))
+
+   _Roles: Geneos Administrator_

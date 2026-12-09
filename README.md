@@ -68,6 +68,8 @@ The **guide** gives the topics in the order that you need them. The **reference*
 
   * [Gateway Configuration Version Management](./guide/05-configuration/07-version-management.md)
 
+  * [Hot Standby Gateways](./guide/05-configuration/08-hot-standby.md)
+
   * [Authentication and Security](./guide/03-security/02-authentication-and-security.md)
 
 * Operate and Upgrade
