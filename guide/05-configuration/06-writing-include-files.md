@@ -1,4 +1,4 @@
-# Geneos Best Practices - Writing Include Files for Distribution
+# Geneos Best Practice Guide - Writing Include Files for Distribution
 
 >[!NOTE]
 >**Audience:** Monitoring Engineers, who write Include files. Geneos Administrators, who distribute them, are consulted. See [Roles and Responsibilities](../../reference/roles-and-responsibilities.md).

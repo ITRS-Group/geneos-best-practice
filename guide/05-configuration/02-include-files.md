@@ -1,4 +1,4 @@
-# Geneos Best Practices - Gateway Configuration - Include Files
+# Geneos Best Practice Guide - Include Files
 
 >[!NOTE]
 >**Audience:** Monitoring Engineers, who own the content of Include files, and Geneos Administrators, who distribute them to Gateways. See [Roles and Responsibilities](../../reference/roles-and-responsibilities.md).
@@ -24,7 +24,7 @@ This page does not repeat the Geneos documentation. It gives a short description
 >[!TIP]
 >**BP-INC-2:** Use a consistent priority scheme across all Gateways, and use the same priority for the same Include file on all Gateways. This makes the configurations easier to manage and maintain.
 
-A consistent priority scheme gives the same merge result on every Gateway. Every Include file and the main setup file must have a unique priority value. A lower number is a higher priority, and the lowest value is 1. The main setup file has the default priority of 1. You can change this value. Each Include file that you add must have its own value. The priority value can be different on different Gateways, but this is not common and ITRS advises against it. You can put the priority in the file name, but you must still set the value in the configuration.
+A consistent priority scheme gives the same merge result on every Gateway. Every Include file and the main setup file must have a unique priority value. A lower number is a higher priority. The value must be an integer from 1 to 2,147,483,647, and 1 is the highest priority. The setting at the top of the `includes` section is the priority of the main setup file. It is 1 by default, and you can change it. Use values below 65,534 if you want to set them with the `geneos` command. Each Include file that you add must have its own value. The priority value can be different on different Gateways, but this is not common and ITRS advises against it. You can put the priority in the file name, but you must still set the value in the configuration.
 
 ```
 Main `gateway.setup.xml`, priority 1 (highest)
@@ -61,7 +61,7 @@ After the merge, the resulting `Entity` has attributes `A=1, B=2, C=3, D=4`. `B`
 
 You can also build a [Managed Entity Group](../../reference/glossary.md#managed-entity-group) hierarchy that mirrors your attributes from many Include files. Each file repeats the group path from the top. It uses group names that exactly match the attribute values, and it adds only its own groups and entities. See [Aligning the group hierarchy with the View Path](../04-planning/03-entity-attributes.md#aligning-the-group-hierarchy-with-the-view-path).
 
-This does not apply to configuration items that are not groups or folders, for example Samplers. The Gateway does not merge these items. It uses the higher priority definition and ignores the lower priority definition.
+This does not apply to configuration items that are not groups or folders, for example Samplers and Rules. The Gateway does not merge these items. If two files define an item with the same name in the same place in the hierarchy, the Gateway uses the higher priority definition and ignores the lower priority definition completely. To change one setting of such an item, copy the whole item to the file with the higher priority and then change it. If the same name appears in a different place, for example in a different Sampler group, the validation reports a conflicting name.
 
 This feature helps you to create a read-only base configuration in one Include file. You can then override specific settings in another Include file that has a higher priority. If you do not understand the merge process, it can cause unexpected results. This guide uses this feature later.
 
@@ -69,271 +69,285 @@ This feature helps you to create a read-only base configuration in one Include f
 
 The merge of Include files, and the merge of the content of configuration groups described above, is not the same as inheritance in the configuration. Merging happens first. Then the configuration items in a hierarchy of groups inherit settings from their parent groups. Inheritance is a separate process. Do not confuse it with merging.
 
----
-
-**TODO BELOW HERE**
-
 ## Categories of Include Files
 
-There are five kinds of Include files:
+<a id="bp-inc-5"></a>
+>[!TIP]
+>**BP-INC-5:** Keep the five categories of Include file separate. Never edit a functional Include file. Put your own settings in a shared configuration file, or in a local configuration file for one Gateway.
 
-1. Functional - Redistributable common functionality, read-only, versioned and upgradeable
+If one file holds both the supplied monitoring and your own changes, you cannot upgrade it without losing your changes. Separate files let you replace the supplied monitoring with a newer version and keep your own settings.
 
-2. Shared configuration - Common settings for your organization across multiple Gateways, editable but versioned
+There are five categories of Include file. The main Gateway setup file, which loads the Include files, does not belong to any of them:
 
-3. Local configuration - Custom settings for a single Gateway or Gateway server, editable
-
-4. Templates - Examples and starting points for new functionality, read-only and copyable
-
-5. Metadata - Normally externally generated information about the configuration and structure of your Geneos environment, read-only
-
-The main Gateway setup file, which loads the Include files, does not belong to any of these categories.
+| Category | What it holds | Who can edit it | The Cordial example |
+| -------- | ------------- | --------------- | ------------------- |
+| Functional | Types, Samplers, Rules, commands and default values for one monitoring function. | Nobody. It is read-only, versioned and replaced by an upgrade. | `itrs.layer1.server-health.xml` |
+| Shared configuration | The settings of your organization for many Gateways: groups, attributes, Types that you add, and changed variables. | The Monitoring Engineers. It is editable and under version control. | `acme-config.layer1.server-health.xml` |
+| Local configuration | Settings for one Gateway or one Gateway server. | The owner of that Gateway. | The main setup file and its local Include files. |
+| Template | An example or a starting point. You copy it and then change the copy. | Nobody edits the original. | `config.layer1.server-health.xml` in the archive |
+| Metadata | Information about your estate that another system generates, such as a list of servers from a CMDB. | Nobody edits it. A program writes it. | A file that a script or a configuration server generates |
 
 ### Functional
 
-A functional Include file contains specific monitoring functionality, and you can share it across multiple Gateways. These Include files are normally read-only and upgradeable. They give consistent monitoring across your environment.
+A functional Include file gives specific monitoring functionality, and you can share it across many Gateways. It gives consistent monitoring across your estate. Use these rules:
 
-* Read-only
+* **Read-only.** Make the file read-only, so that a user cannot change it by mistake. An upgrade replaces it.
 
-* Upgradeable
+* **Self-contained.** The file defines the defaults of its own variables, as far as the function allows. A user needs only to attach its Type to Managed Entities. See [Writing Include Files for Distribution](./06-writing-include-files.md).
 
-* Infrastructure, Application Baseline, Geneos self-monitoring
+* **One function.** The file holds one unit of function, such as the health of a server or the Geneos components. See [Monitoring Layers](../04-planning/01-monitoring-layers.md).
 
-* Specific tech solutions
+* **A clear name.** The supplied names follow the pattern `SOURCE.layerN.NAME.xml`, for example `itrs.layer2.programs-and-logs.xml`. The source is `itrs`, and the layer shows the layer of monitoring. Use your own source name for your own functional files, for example `acme.layer3.trading.xml`.
 
-* Naming: ORG.LAYER.PURPOSE.xml
+The optional holiday calendars are also a read-only, versioned source of Include files, with the source name `holidays`. See [Active Times](./04-active-times.md#holiday-calendars).
 
-* Located in `../../includes/...`
+### Shared Configuration
 
-### Shared configuration
+A shared configuration file holds your organization's choices for the functional files. For each functional file, there is normally one shared configuration file that has the matching name. It holds the Managed Entity Groups that get the Types, the attributes of those groups, and the changed variables in a `Local` Environment. These files are editable and reloadable, so a change is easy. They must be under version control and have one editing point. See [Gateway Configuration Version Management](./07-version-management.md).
 
-Shared configuration Include files provide common settings that you can use across multiple Gateways. These files are editable and reloadable, so updates are easy.
+The supplied name is `<site>-config.layerN.NAME.xml`, for example `acme-config.layer1.server-health.xml`. The `-config` part shows that this is a site file and not a functional file.
 
-* Editable
+### Local Configuration
 
-* Shared, reloadable
-
-* Should match base includes (like above) one-for-one
-
-* Located in `../../shared/...`
-
-### Local configuration
-
-Local configuration Include files belong to a single Gateway. They hold custom settings that are unique to that Gateway. These files are editable and reloadable.
-
-* Editable
-
-* Separate file(s) for auth access and partitioning functionality
-
-* Located in Gateway working directory
+A local configuration file belongs to one Gateway. It holds settings that are only true for that Gateway, such as its Probes and Managed Entities. Keep authentication and other access settings in separate files from the monitoring settings, so that you can protect them with different permissions. The `geneos` command also generates a local file, `instance.setup.xml`. It holds the Gateway name, the listening ports and the Gateway variables. Do not edit it. The command writes it again when you change the instance.
 
 ### Templates
 
-Template Include files give examples and starting points for new monitoring functionality. These files are normally read-only. Copy and change them to create new Include files.
+A template is an example or a starting point for new monitoring. You copy it and change the copy. The original stays as it is. The Cordial archive has a template, `config.*.xml`, for each functional file. The installation copies it once to your site directory with the site name, and never overwrites it afterwards. The template for the authentication settings is the only file for that function. There is no read-only authentication file, because authentication is specific to each site.
 
-* Examples
-
-* To be copied before editing
-
-* Some automation to generate
-
-* Located in other repo / directory, not directly loaded by gateways
+| Template | What it gives you |
+| -------- | ----------------- |
+| `config.layer0.authentication.xml` | Authentication on, two roles, and example users. Replace the example users before use. |
+| `config.layer0.foundation.xml` | An empty file for your own foundation settings. |
+| `config.layer1.server-health.xml` | A Managed Entity Group with its attributes and Type, and an empty `Layer 1 - Server Health Local` Environment. |
+| `config.layer2.programs-and-logs.xml` | A Managed Entity Group for the Application Baseline, and an empty `Local` Environment. |
+| `config.layer2.database-health.xml` | An empty file for your own database connections. |
+| `config.layer3.geneos.xml` | An example hierarchy of Managed Entities for Geneos, the variables of each component, and override Environments. |
 
 ### Metadata
 
-Metadata Include files give information about the configuration and structure of your Geneos environment. These files are normally read-only. Use them to document your configuration and to give context to other users.
+A metadata file gives information about the structure of your estate, so that the configuration follows the real systems. A program or a script generates it, for example from a CMDB or a list of servers. It can be a local file that is reloaded, or a file that the Gateway fetches from a URL. Nobody edits it by hand, because the next run replaces the change. Put it at a priority that fits its content. For example, a generated hierarchy of groups merges with the groups that your shared files define. See [Entity Attributes](../04-planning/03-entity-attributes.md).
 
-* Read-only
+## Where Include Files Live
 
-* Generated, reloadable
+<a id="bp-inc-6"></a>
+>[!TIP]
+>**BP-INC-6:** Refer to shared Include files through a stable link and a relative path, so that you can move the installation and upgrade a version without a change to any Gateway setup.
+
+A Gateway setup that names a version directory must change each time that you upgrade. A setup that names a link does not change. The link points to the current version, and the upgrade moves the link. A relative path keeps the setup valid when you move the installation or build a copy on another server.
+
+The `geneos` command and the Cordial archive give this layout for the site `acme`:
+
+```text
+/opt/itrs/geneos/gateway/
+├── includes/
+│   ├── itrs.layer1.server-health.xml -> itrs-v2.0.0/itrs.layer1.server-health.xml
+│   ├── itrs.layer3.geneos.xml -> itrs-v2.0.0/itrs.layer3.geneos.xml
+│   ├── itrs-v2.0.0/
+│   │   └── itrs.layer1.server-health.xml ...
+│   ├── holidays.layer0.eu.xml -> holidays-v2026.12.02/holidays.layer0.eu.xml
+│   └── acme-config/
+│       ├── acme-config.layer0.authentication.xml
+│       └── acme-config.layer1.server-health.xml
+└── gateways/
+    └── prod-gw1/
+        ├── gateway.setup.xml
+        └── instance.setup.xml
+```
 
-* Located in Gateway working directory / URL
+The setup of a Gateway in `gateways/prod-gw1` refers to a file as `../../includes/itrs.layer1.server-health.xml`. This is relative to the directory of the Gateway.
 
-## Specific Kinds of Include Files
+Use these commands for the lifecycle of the files:
 
-### Authentication
+```bash
+geneos includes install                  # install the files in the geneos program
+geneos includes list --gateway           # see which Gateways use which files, by priority
+geneos includes update                   # move the links to the new version
+geneos includes delete                   # remove versions that no Gateway uses
+geneos includes fix --dry-run            # find broken references that have one replacement
+```
 
-## Using Include Files
+* **Install.** `geneos includes install` puts a version of the functional files in a version directory, makes the links, and copies the templates once. It does not add a file to a Gateway or enable any monitoring.
 
-Locations:
+* **Update.** `geneos includes update` moves the links to a new version. It first checks that no Gateway uses a link that has no replacement in the new version. If one does, nothing changes. You can go back to an earlier version with `--version`.
 
-Use relative paths where possible, so that you can move the configuration files. You can also use URLs.
+* **Delete.** `geneos includes delete` removes only versions that no Gateway refers to.
 
-Priorities:
+* **Fix.** `geneos includes fix` repairs a broken reference that has exactly one replacement with the same name. Use `--dry-run` first.
 
-Group priorities by monitoring layer, for example 1000 and 2000. Put each Include file that does not override others, for example a local override, at the high end of the group.
+Test an upgrade on a Gateway that does not monitor production, and read the update notes. A new version of a functional file can add or rename items, and your site files can refer to the old names. See [Upgrades and Releases](../06-operations/02-upgrades-and-releases.md).
 
-Authentication/Access:
+A location can also be a URL. The Gateway fetches the file when it starts and when it reloads. A URL suits a metadata file or a file that you distribute from a central server. Use HTTPS, and set the certificate verification of the Include file to check the certificate against a certificate authority and the host name. A file that comes from a URL is read-only in the Gateway Setup Editor (GSE).
 
-Use authentication settings to protect read-only files from all users except Administrators or specific local user types.
+## Choosing Priorities
 
-Reloading: On, with [Active Times](../../reference/glossary.md#active-time) in production.
+BP-INC-2 asks for one priority scheme for all Gateways. Remember that a lower number wins. The most specific file must have the lowest number, and the supplied functional files must have the highest. Then each of your files can override the file that it extends.
 
-General Rules:
+This scheme follows the numbers that the supplied profiles use:
 
-* Put Probes and Entities only in the main setup file or a local Include file. Virtual Probes are an exception, but uniqueness constraints still apply.
+| Priority | Content | Example |
+| -------- | ------- | ------- |
+| 1 | The main setup file | `gateway.setup.xml` |
+| 2 to 99 | Authentication and access settings | `acme-config.layer0.authentication.xml` at 2 |
+| 100 to 199 | Files that `geneos` generates | `instance.setup.xml` at 150 |
+| 200 to 499 | Local files for one Gateway | Entities of this Gateway |
+| 500 to 999 | Shared configuration files, one for each layer | 500 for Layer 0, 510 for Layer 1, 520 for Layer 2, 530 for Layer 3 |
+| 1000 to 9999 | Reserved | |
+| 10000 and above | Functional files, one for each layer | 10000 for Layer 0, 10010 for Layer 1, 10020 for Layer 2, 10030 for Layer 3 |
 
-* Use built-in features, such as self-monitoring, where possible. Configure them in the main setup file or a local Include file.
+Use these rules:
 
-* Use meaningful and consistent names for items that appear in [XPaths](../../reference/glossary.md#xpath) or in Action and Effect environment variables, for example Probes, Samplers and Types.
+* **Pair the files.** Give a functional file and its shared configuration file numbers that follow the layer: 10010 and 510 for Layer 1. The shared file has the lower number, so it overrides the functional file.
 
-* Put variables in Environments where possible.
+* **Leave gaps.** Use steps of 10, so that you can add a file between two files without renumbering.
 
-* Use variables for key settings only, not for all settings.
+* **Use the same numbers on all Gateways.** A file keeps its number everywhere. A different number on a different Gateway gives a different result for the same file.
 
-* Generated Include files, such as `instance.setup.xml`, predefine all "macro" variables.
+* **Do not use the same number twice.** The priority is unique for each Gateway, across all Include files and groups.
 
-Writing Includes / main setup:
+* **Put your own functional files in the same range.** Give a Layer 3 application file a number above 10030, such as 10100, and its shared file a number in the range from 500 to 999.
 
-* Use matching groups to categorize different items. Base them on Entity hierarchies where appropriate.
+A short example of the `includes` section for a Gateway:
 
-* Design for overrides or for variables, but not for both.
+```xml
+<includes>
+    <priority>1</priority>
+    <include>
+        <priority>2</priority>
+        <required>true</required>
+        <location>../../includes/acme-config/acme-config.layer0.authentication.xml</location>
+    </include>
+    <include>
+        <priority>150</priority>
+        <required>false</required>
+        <location>instance.setup.xml</location>
+    </include>
+    <includeGroup name="ITRS Layer 1 - Server Health">
+        <include>
+            <priority>510</priority>
+            <required>true</required>
+            <location>../../includes/acme-config/acme-config.layer1.server-health.xml</location>
+        </include>
+        <include>
+            <priority>10010</priority>
+            <required>true</required>
+            <location>../../includes/itrs.layer1.server-health.xml</location>
+        </include>
+    </includeGroup>
+</includes>
+```
 
-* Use comments to explain the set-up, especially in templates.
+Use an Include group to keep the files of one function together in the GSE. A group has no effect on the merge. Only the priority of each file does.
 
-* Use Sampler Include files for the four common plugins, to consolidate monitored data for each layer and function.
+## Reloading and Required Files
 
-* Avoid many small files. Create units of functionality.
+<a id="bp-inc-7"></a>
+>[!TIP]
+>**BP-INC-7:** Set shared Include files to reload automatically, and in production give the reload an Active Time. Mark an Include file as required unless the Gateway can run without it.
 
-* Use the Include file merge rules to build empty group hierarchies, such as Entities, that you can use as templates in configuration Include files.
+A Gateway that reads an Include file only at start-up needs a restart for each change. Automatic reload applies a change without a restart. An Active Time makes the change happen in a window that you control, and not in the middle of a trading day.
 
-Sharing / Publishing
+* **Reload interval.** Set the interval, in seconds, in the `reloading` section of `includes`, or on one Include file. The Gateway checks the file after each interval, and it reloads the setup if the file changed. Set `applyToIncludes` to true if the setting must apply to the Include files and not only to the main setup file. A setting on one Include file overrides the general setting.
 
-* Each functional Include file must also create shared datasets with consistent names.
+* **Active Time.** Give the reload an Active Time, so that the Gateway reloads only in the window. A change then waits for the window.
 
-* Disable publishing for Samplers that aggregate data, for example dashboard views.
+* **Manual reload.** A `SIGUSR1` signal makes the Gateway reload its setup at once. Use it when a change must apply now.
 
-Editing and Hot Standby Sync
+* **Required files.** If a required file cannot be read, the Gateway does not apply the setup. If a file that is not required cannot be read, the Gateway gives a warning and continues. Make functional and shared files required, because a Gateway without them has no monitoring and no warning. Use "not required" only for a file that may not exist, such as a file that another process generates.
 
-* Edit all non-local Include files on only one Gateway. This Gateway must also be the only Gateway that synchronizes files, unless the synchronization is through a Version Control System (VCS) or URLs.
+```xml
+<includes>
+    <priority>1</priority>
+    <reloading>
+        <reloadInterval>300</reloadInterval>
+        <activeTime ref="Gateway - Reload Window"/>
+        <applyToIncludes>true</applyToIncludes>
+    </reloading>
+    <!-- includes -->
+</includes>
+```
 
-There are three common styles of Geneos Gateway Include files:
+>[!NOTE]
+>**Review before reload.** A Gateway that reloads automatically uses a change as soon as the file changes. Keep the shared files under version control, review each change before it reaches the shared location, and use a validation hook. See [Gateway Configuration Version Management](./07-version-management.md).
 
-1. **Monitoring Modules**
+## Protecting Include Files
 
-    The first is used to encapsulate functionality and to enable specific monitoring functionality. These styles of include file are intended to be re-used and shared across multiple Gateways, potentially including versioning with an release and update process. Include files like this will have  common features:
+<a id="bp-inc-8"></a>
+>[!TIP]
+>**BP-INC-8:** Protect the functional and shared Include files from change. Use file system permissions, and give most users only view access to them in the Gateway authentication settings.
 
-    1. **Self-contained**
-    
-        Apart from being used in Managed Entity or Managed Entity Group via a Type or Samplers, these Include files do not need set-up beyond domain specific settings. Where possible, put defaults in the Include file itself, as far as the functionality allows.
+An Include file that a user can edit in the GSE is no longer the file that you distributed. The Gateway permissions in the authentication section control who can view and who can apply each file. The file system permissions control the direct edits that the Gateway permissions do not see.
 
-    2. **Read-only**
+* **Setup permissions.** A role has a setup permission with the path of a file, or the main file. The access is `none`, `view`, `apply` or `forceApply`. Use `view` for functional and shared files, and `apply` only for the roles that own them. The path must be written in the same way as the location in the `includes` section. A relative location needs a relative path.
 
-        The Geneos Administrator who uses a shared Include file does not need to edit the file to use the functionality. Make the Include file read-only to prevent divergence from the original functions.
+* **Section permissions.** Enable these in the authentication settings if a role must edit only some sections, such as Rules. The GSE shows the other sections as read-only.
 
-2. **Templates**
+* **File system permissions.** Make functional files read-only for the account of the Gateway, and owned by the account that installs them. The Gateway permissions work only when a file is requested through the Gateway. They do not stop a direct edit on the server.
 
-    Unlike Monitoring Modules above, Template include files are intended for sharing examples of monitoring functionality and to act as starting points for you, the Geneos administrator, to take and customise to your requirements. The result of your changes may then become an include file that meets the requirements for a Monitoring Module and becomes self-contained and read-only.
+* **The authentication file.** Keep authentication in its own file, with the lowest numbers, and a role that nobody who edits other files can use to change it. Use the same AES key file on all Gateways that share it. The Cordial authentication template explains the roles that it supplies.
 
-3. **Functional Segregation**
+* **Do not lock yourself out.** If no user has permission to edit the setup, the Gateway reports a critical issue and you cannot apply a setup. Test a change to the permissions with an administrator who is logged in.
 
-    The second is to segregate functionality within a single Gateway. This segregation may be for a number of reasons, including:
+Read the details in the [Gateway Authentication Technical Reference](https://docs.itrsgroup.com/docs/geneos/6.7.0/security/access-controls/geneos_authentication_tr/index.html) and in the FAQ [How to configure user permissions for modifying include files only](https://docs.itrsgroup.com/docs/faq/geneos/115004022125-geneos-authentication-how-to-configure-user-permissions-for-modifying-include-files-only/index.html). See also [Authentication and Security](../03-security/02-authentication-and-security.md).
 
-    1. For access control, to prevent unauthorised users from making changes
+## Using Include Files Well
 
-    2. For administrative convenience, to make it easier to manage defined monitoring especially in a large environment
+These rules help the Include files in a large estate:
 
-## Previous
+* **Probes and Managed Entities belong to one Gateway.** Put Probes and Managed Entities only in the main setup file, in a local Include file, or in a generated file. Shared files hold groups, attributes and Types. A Managed Entity name must be unique in the whole setup, so a Managed Entity in a shared file is a conflict on every other Gateway. Virtual Probes are an exception, but the same name rules still apply.
 
-* Enable/Disable + Variables
+* **Use the built-in features.** Use the self-monitoring of the Gateway where you can. Configure it in the main setup file or a local file. See [Monitoring Health](../06-operations/03-self-monitoring.md).
 
-* No disabled content
+* **Name for XPaths and variables.** Use meaningful and consistent names for the items that appear in [XPaths](../../reference/glossary.md#xpath) or in the environment variables of Actions and Effects, for example Probes, Samplers and Types. See [Naming Conventions](../04-planning/02-naming-conventions.md).
 
-* Defaults for all variables
+* **Put variables in Environments.** Use variables for the key settings only. See [Variables and Environments](./03-variables-and-environments.md).
 
-* Rules fixed priority for overrides
+* **Design for overrides or for variables.** Choose one way for each setting. A setting that users change through a variable does not also need a copy of the Sampler. A setting that users change by copying the item does not also need a variable.
 
-* Virtual probes
+* **Use matching groups.** Use the same group names in every file, so that the Gateway merges them. Base them on the hierarchy of your attributes. Use the merge rules to build empty group hierarchies, such as Entities, that your shared files fill.
 
-* Generic naming
+* **Use Sampler Includes to share a Sampler.** The supplied Layer 3 files add their logs and processes to the `Logs` and `Processes` Samplers of Layer 2 with Sampler Includes. Each Managed Entity then has one `Logs` view and one `Processes` view, however many applications add to them.
 
-* Suggested Roles
+* **Fix the priority of Rules.** <!-- CHECK: confirm the effect of the priority of a Rule on which Rule wins. --> The supplied Rules all have the priority 10000. Give your own overriding Rules a different number, and keep the numbers in one scheme.
 
-* Alerting to Roles
+* **Comment the setup.** Explain the settings, especially in a template. Put a comment as the first item inside the element that it describes, so that the GSE shows it.
 
-* Sampler Include Base Samplers
+* **Do not leave content disabled.** A disabled item in a shared file is an item that nobody reads. Delete it, or keep it in version control.
 
-    * logs files
+* **Export data consistently.** Each functional file that publishes data creates data sets with consistent names. The supplied files export, for example, a `Layer 1 - Server Health` data set. Do not publish Samplers that only gather data for a dashboard view.
 
-    * processes
+* **One place to edit and one place to synchronize.** Edit each shared file on one Gateway only, and synchronize it from that Gateway only, unless the synchronization is by version control or by a URL. See [Hot Standby Gateways](./08-hot-standby.md#include-files-and-synchronization).
 
-* Static Vars
+* **Split a Gateway for a reason.** You can divide the setup of one Gateway into several files for access control, so that a user without permission cannot change a file. You can also divide it to make a large setup easier to manage. A file for access control must be small and clear in its purpose.
 
-    * FKM Tables
+## What the Supplied Files Contain
 
-        * Geneos Error / Ignore
+The supplied functional files cover Layers 0 to 3. Read the documentation of each file before you use it:
 
-        * Geneos-component specifics
+| File | Layer | What it supplies |
+| ---- | ----- | ---------------- |
+| `itrs.layer0.foundation.xml` | 0 | The self-monitoring of the Gateway, rules for its data, history periods, persistence, settings for Self-Announcing Netprobes, and Attribute Validation. Add it to every Gateway. See [Monitoring Health](../06-operations/03-self-monitoring.md). |
+| `itrs.layer1.server-health.xml` | 1 | CPU, disk, hardware and network Samplers and Rules, in one Type. |
+| `itrs.layer2.programs-and-logs.xml` | 2 | Empty `Logs`, `Processes` and Windows Services Samplers for other files to extend. |
+| `itrs.layer2.database-health.xml` | 2 | SQL toolkit Types and connections for MySQL, MariaDB, Oracle, PostgreSQL, SQL Server, SAP ASE and IBM Db2. It has no Rules. |
+| `itrs.layer3.geneos.xml` | 3 | Types, Samplers, Rules and commands for Geneos instances, components and Gateway load. |
 
-        * Java-aware
+The [documentation of each file](https://github.com/ITRS-Group/cordial/tree/main/pkg/includes/_docs) is in the Cordial repository. Each file has a version, `v2.0.0` at the start, that is independent of the version of the `geneos` command.
 
-    * Process Descriptors
+## Related Guides
 
-        * Geneos-component specifics
+* [Writing Include Files for Distribution](./06-writing-include-files.md): how to structure a file that other teams use.
 
-### Framework
+* [Variables and Environments](./03-variables-and-environments.md): how variables and Environments work in the files.
 
-* Standard Actions
+* [Gateway Configuration Version Management](./07-version-management.md): how to keep the files in version control.
 
-* Priming Namespaces
+* [Hot Standby Gateways](./08-hot-standby.md): how a pair shares and synchronizes Include files.
 
-    * ME Group with Attributes names for load
+* [Monitoring Layers](../04-planning/01-monitoring-layers.md): the layers that the file names show.
 
-* Defaults from default
+## Document Control
 
-    * Gateway Controlled Active Times
-
-    * Self-monitoring off ?
-
-    * Rule Threads N
-
-* Exported Samplers
-
-### Layer 0 ?
-
-* Monitor-the-monitor
-
-* Geneos Performance
-
-    * Processes
-
-    * Logs
-
-    * Load
-
-    * Rules
-
-### Layer 1
-
-* Infrastructure
-
-    * Hardware
-
-    * Networks
-
-### Layer 2
-
-* Processes
-
-* Files
-
-## Templates
-
-* Copy and change
-
-* Example Includes
-
-    * Complex Plugins
-
-    * Collection Agent
-
-    * Monitoring Containers
-
-    * Gateway-SQL for Dashboards
-
-    * Active Times - Typical Schedules
-
-    * ME Group Hierarchy with Attributes
-
-### Authentication
-
+| Version | Date       | Author        | Notes         |
+| ------- | ---------- | ------------- | ------------- |
+| 0.2     | 2026-12-09 | Peter Galbavy | Review against the Cordial documentation, and the unfinished sections written |

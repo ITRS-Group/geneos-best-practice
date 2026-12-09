@@ -251,6 +251,21 @@
     ],
     "BP-VAR-3": [
       "Monitoring Engineer"
+    ],
+    "BP-INC-5": [
+      "Monitoring Engineer",
+      "Geneos Administrator"
+    ],
+    "BP-INC-6": [
+      "Geneos Administrator"
+    ],
+    "BP-INC-7": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-INC-8": [
+      "Geneos Administrator",
+      "System Administrator"
     ]
   }
 }

@@ -216,6 +216,22 @@ This index lists every numbered best practice statement in the guides, grouped b
 
    _Roles: Monitoring Engineer, Geneos Administrator_
 
+5. Keep the five categories of Include file separate. Never edit a functional Include file. Put your own settings in a shared configuration file, or in a local configuration file for one Gateway. ([BP-INC-5](../guide/05-configuration/02-include-files.md#bp-inc-5))
+
+   _Roles: Monitoring Engineer, Geneos Administrator_
+
+6. Refer to shared Include files through a stable link and a relative path, so that you can move the installation and upgrade a version without a change to any Gateway setup. ([BP-INC-6](../guide/05-configuration/02-include-files.md#bp-inc-6))
+
+   _Roles: Geneos Administrator_
+
+7. Set shared Include files to reload automatically, and in production give the reload an Active Time. Mark an Include file as required unless the Gateway can run without it. ([BP-INC-7](../guide/05-configuration/02-include-files.md#bp-inc-7))
+
+   _Roles: Geneos Administrator, Monitoring Engineer_
+
+8. Protect the functional and shared Include files from change. Use file system permissions, and give most users only view access to them in the Gateway authentication settings. ([BP-INC-8](../guide/05-configuration/02-include-files.md#bp-inc-8))
+
+   _Roles: Geneos Administrator, System Administrator_
+
 ## Variables and Environments
 
 1. Make a setting a variable only when you can name who changes it, and why. Use a variable for values that differ between places that share the same monitoring. Keep fixed values fixed. ([BP-VAR-1](../guide/05-configuration/03-variables-and-environments.md#bp-var-1))
