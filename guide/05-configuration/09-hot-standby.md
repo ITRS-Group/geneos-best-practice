@@ -15,7 +15,7 @@ A hot standby pair has two Gateways that run at the same time. One is the active
 
 The setup of a Gateway has a hot standby section. It names the primary Gateway and the secondary Gateway, with a host name and a port for each. Each Gateway reads this section to learn its own role and the address of its partner. Because the pair shares one setup, this section is the same on both servers.
 
-[Figure 12](#figure-12) shows the connections of a hot standby pair and the ports that they use:
+[Figure 14](#figure-14) shows the connections of a hot standby pair and the ports that they use:
 
 ```mermaid
 %%{ init: { 'theme': 'neutral', 'flowchart': { 'curve': 'basis' } } }%%
@@ -36,7 +36,7 @@ flowchart LR
   U -->|"7038"| S
 ```
 
-<a id="figure-12"></a>**Figure 12.** The connections and ports of a hot standby pair.
+<a id="figure-14"></a>**Figure 14.** The connections and ports of a hot standby pair.
 
 ### Ports to Open
 
@@ -45,7 +45,7 @@ Plan the firewall rules for both Gateways. The default ports are in [Host Prepar
 | Connection | Default Port | Notes |
 | ---------- | ------------ | ----- |
 | Primary to secondary, and secondary to primary | The Gateway port, `7038` | <!-- CHECK: confirm that the pair uses the listening port of each Gateway, and that it follows the secure or insecure setting. --> Allow both directions. Each Gateway connects to the other. |
-| Each Gateway to the Licence Daemon | `7041` | Required for both Gateways. The standby must get its licenses, also when the primary has failed. See [Licensing](../02-installation/03-licensing.md). |
+| Each Gateway to the Licence Daemon | `7041` | Required for both Gateways. The standby must get its licences, also when the primary has failed. See [Licensing](../02-installation/03-licensing.md). |
 | Each Gateway to each standard Netprobe | `7036`, or the port of each Netprobe | Both Gateways connect to each Netprobe. Open the port from both Gateways. |
 | Floating and Self-Announcing Netprobes to each Gateway | `7038` | The Netprobe opens the connection. Open the port to both Gateways. |
 | Users to each Gateway | `7038` | Active Consoles and Web Servers must reach the Gateway that is active. Open the port to both Gateways. |
@@ -59,6 +59,8 @@ If you allow the insecure port, `7039`, during a migration to TLS, open it in th
 >**BP-HS-2:** Let only one Gateway pair synchronize shared Include files. Edit the files on that pair only. Set all other Gateways to reload their Include files automatically.
 
 Two Gateways that both write the same file can overwrite each other. The result is a setup that nobody expects. The rule of one writer avoids this problem.
+
+A Gateway can also collect shared Include files from a URL on a web server, with no synchronization between the pair. See [Include Files from a URL](./02-include-files.md#include-files-from-a-url).
 
 The hot standby section has a `syncFiles` group. It tells the primary Gateway which files to copy to the secondary Gateway:
 
@@ -98,7 +100,7 @@ Before you start, make sure that the standby server meets these conditions:
 
 * **Ports open.** The firewall rules in the table above are in place.
 
-* **The `geneos` command.** The `geneos` command is installed. See [Getting the Tools](../01-introduction/03-getting-the-tools.md).
+* **The `geneos` command.** The `geneos` command is installed. See [Getting the Tools](../01-introduction/04-getting-the-tools.md).
 
 * **Releases available.** The standby server can reach your [software archives](../02-installation/04-software-repository.md).
 

@@ -6,7 +6,7 @@
 This guide describes the tasks that you must do on a host before you install Geneos components on it.
 
 >[!IMPORTANT]
->**Request the license files now.** The license files must be ready before the deployment starts. Do the request while you prepare the hosts: decide which server runs the Licence Daemon, ask ITRS Support for the files, and track the request until you have them. Read [Licensing](./03-licensing.md) for the steps. The demo system needs no license, but a production system does.
+>**Request the licence files now.** The licence files must be ready before the deployment starts. Do the request while you prepare the hosts: decide which server runs the Licence Daemon, ask ITRS Support for the files, and track the request until you have them. Read [Licensing](./03-licensing.md) for the steps. The demo system needs no licence, but a production system does.
 
 ## User Accounts
 

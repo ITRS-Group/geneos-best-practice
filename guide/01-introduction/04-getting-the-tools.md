@@ -3,7 +3,7 @@
 >[!NOTE]
 >**Audience:** Geneos Administrators and System Administrators. See [Roles and Responsibilities](../../reference/roles-and-responsibilities.md).
 
-You get a license for Geneos from ITRS. `cordial` is a separate toolkit. The ITRS Professional Services team wrote it and released it as open source. It helps you run Geneos. These guides use it in all sections. This page explains what it is and how to get it.
+You get a licence for Geneos from ITRS. `cordial` is a separate toolkit. The ITRS Professional Services team wrote it and released it as open source. It helps you run Geneos. These guides use it in all sections. This page explains what it is and how to get it.
 
 <a id="bp-start-1"></a>
 >[!TIP]
@@ -96,7 +96,7 @@ chmod +x geneos
 >
 >* On some Linux distributions, use `wget` instead of `curl -OL` to do the same task.
 >
->* This tool is not the Geneos product release. ITRS Professional Services developed it to help you manage Geneos.
+>* This tool is separate from the Geneos product release. ITRS Professional Services developed it to help you manage Geneos.
 
 Run `geneos` at the command line. The standard help text shows, as in this example:
 

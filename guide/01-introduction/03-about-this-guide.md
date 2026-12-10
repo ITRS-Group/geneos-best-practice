@@ -7,7 +7,7 @@ This guide shows how we recommend that you install, configure, operate and maint
 
 ## What Best Practice Means Here
 
-Best practice is not a set of fixed rules and it is not the only method. In our experience, it is the approach that causes the fewest problems. This is true when an estate grows from a few servers to many thousands, and when the people who maintain it change. Use these objectives to judge each recommendation. The objectives are to:
+Best practice is a set of recommendations, and not the only method. In our experience, it is the approach that causes the fewest problems. This is true when an estate grows from a few servers to many thousands, and when the people who maintain it change. Use these objectives to judge each recommendation. The objectives are to:
 
 * make the Geneos configuration consistent, so that a new colleague can understand it;
 
@@ -30,7 +30,7 @@ If more than one valid approach exists, we explain the trade-offs and give a rec
 The guide follows the life of a Geneos installation. Read it in order the first time.
 
 >[!IMPORTANT]
->**Request the license files early.** Every production Geneos system needs license files from ITRS, and ITRS Support issues each file for one host. The deployment cannot start until you have the files. At the start of the project, decide which server runs the Licence Daemon, ask ITRS Support for the files, and put the request in the project plan. Read [Licensing](../02-installation/03-licensing.md) for the steps.
+>**Request the licence files early.** Every production Geneos system needs licence files from ITRS, and ITRS Support issues each file for one host. The deployment cannot start until you have the files. At the start of the project, decide which server runs the Licence Daemon, ask ITRS Support for the files, and put the request in the project plan. Read [Licensing](../02-installation/03-licensing.md) for the steps.
 
 | Section | What it covers |
 | ------- | -------------- |
@@ -69,9 +69,9 @@ The guides are for five roles. A role describes what a person does, not the job 
 
 Each guide begins with a statement of who it is for. The [Roles and Responsibilities](../../reference/roles-and-responsibilities.md) reference has the full responsibility matrix. It also shows where responsibilities overlap or differ between organizations.
 
-## What These Guides Do Not Cover
+## Scope of These Guides
 
-These guides do not show how to use the [Active Console](../../reference/glossary.md#active-console). They are for the people who manage the Geneos environment, not for the people who look at it.
+These guides are for the people who manage the Geneos environment. They focus on the Gateway, the Netprobe and their configuration. The ITRS documentation explains how to use the [Active Console](../../reference/glossary.md#active-console), for the people who look at the environment.
 
 >[!NOTE]
 >Previous versions of these guides were published as DOC and PDF files. They are in the [Legacy](../../legacy/README.md) area. The current guides are live documents. We update them when Geneos changes and when we learn more about how to use it.

@@ -41,7 +41,7 @@ You can install a Netprobe in more than one way. Choose the method that meets yo
 | RPM Package Manager (RPM) or `tar.gz` package, run as a `systemd` service | Linux | Your organization requires standard operating system tools to install software, or the Netprobe must follow existing service and file-layout standards. |
 | Windows installer, run as a Windows service | Windows | Always, for Windows servers. |
 
-Most organizations install most endpoints with the second or third method and follow the product documentation. This guide describes the correct practice for these methods. The `geneos` command is the quickest method on Linux. Many Geneos Administrators use it for the servers that they manage directly. This guide has a separate section for it.
+Most organizations install most endpoints with the second or third method and follow the product documentation. This guide describes the recommended practice for these methods. The `geneos` command is the quickest method on Linux. Many Geneos Administrators use it for the servers that they manage directly. This guide has a separate section for it.
 
 ## Before You Start
 
@@ -129,7 +129,7 @@ Each command applies to every instance in the environment, unless you give a com
 
 `geneos` does not start instances when the server starts. It also does not restart an instance that stops after a failure. Choose how your environment does these tasks.
 
-### Production: a systemd Unit File That Runs geneos
+### Production: Run geneos from a systemd Unit File
 
 Create one unit file for the whole environment. The unit file starts the instances when the server starts. It stops them in order when the server shuts down. The same unit file works for any environment that `geneos` manages. This includes the Gateways, [Licence Daemon](../../reference/glossary.md#licence-daemon) and Web Dashboard on a dedicated core server. The System Administrator installs the unit file once. In `User` and `Group`, replace `geneos` with the role account that owns the environment. Check the path to the `geneos` program:
 
@@ -160,7 +160,7 @@ Save the file as `/etc/systemd/system/geneos.service`. Then run `sudo systemctl 
 
 This unit file does not restart a single Netprobe that stops after a failure, because `systemd` does not supervise the instances individually. If you need automatic restart, use the `systemd` unit file in [Installing on Linux with Standard System Tools](#installing-on-linux-with-standard-system-tools). You can also add a scheduled `geneos start`, as the next section describes.
 
-### Non-production: cron
+### Non-production: Run geneos from cron
 
 If the role account has a crontab, the System Administrator does not need to install a `systemd` unit file. Add this line to the crontab of the role account:
 

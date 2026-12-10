@@ -5,7 +5,7 @@
 
 [Geneos](https://www.itrsgroup.com/products/geneos) is the ITRS monitoring product for the _Always-On Enterprise_. It has a particular focus on financial services. This page gives a short introduction for new readers. It does not replace the product documentation, which is the authority on what each feature does. For the full description, read [Geneos Architecture](https://docs.itrsgroup.com/docs/geneos/current/getting-started/architecture/index.html).
 
-## The Parts
+## The Components
 
 Geneos has a small number of components. Each component does one job. Learn these components first, because every guide refers to them.
 
@@ -15,7 +15,7 @@ Geneos has a small number of components. Each component does one job. Learn thes
 
 * **Active Console and Web Dashboard.** These are the user interfaces. Operators and Viewers use them to see the state of the estate and to do tasks on it.
 
-* **Licence Daemon.** Gives licenses to the Gateways and records their use. A production Gateway needs it.
+* **Licence Daemon.** Gives licences to the Gateways and records their use. A production Gateway needs it.
 
 * **Collection Agent.** This is a newer method to collect data. It runs with a Netprobe. This guide does not cover it yet.
 
@@ -37,7 +37,7 @@ flowchart LR
 >
 >A hospital has sensors that you install and connect to the control room in advance. In Geneos, a server with a Netprobe that you install in advance is like the hospital. A home registers itself when someone lives in it. A desktop computer is like the home, and it uses a [Self-Announcing Netprobe](../../reference/glossary.md#self-announcing-netprobe).
 
-## The Ideas You Will Meet
+## The Terms You Will Meet
 
 These four terms appear in all of the guides. Read each definition once now. The [Glossary](../../reference/glossary.md) describes each term and links to the official documentation.
 

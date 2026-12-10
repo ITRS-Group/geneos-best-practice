@@ -28,7 +28,7 @@ The design has these parts:
 
 * **A second, parallel Health Gateway.** A second Health Gateway has its own agents. A fault in one Health Gateway, or in its agents, does not stop all health monitoring.
 
-[Figure 13](#figure-13) shows the layout of the health monitoring with two Health Gateways:
+[Figure 15](#figure-15) shows the layout of the health monitoring with two Health Gateways:
 
 ```mermaid
 %%{ init: { 'theme': 'neutral', 'flowchart': { 'curve': 'basis' } } }%%
@@ -51,7 +51,7 @@ flowchart LR
   G -.- A2
 ```
 
-<a id="figure-13"></a>**Figure 13.** Health monitoring with two Health Gateways.
+<a id="figure-15"></a>**Figure 15.** Health monitoring with two Health Gateways.
 
 <!-- CHECK: two health agents on one server. The supplied health-agent profile names the agent after the host, so a second agent needs its own name, port and Gateway list. Confirm how to build the second agent from the profile. -->
 
@@ -65,7 +65,7 @@ Use these points when you plan the Health Gateways:
 
 * **Watch the watchers.** Make the Health Gateways monitor each other. Also add one check outside Geneos, for example a service check in another tool. This check raises an alert if both Health Gateways stop.
 
-## Avoid Ignoring Inaccessible Agents
+## Find Agents That You Cannot Reach
 
 <a id="bp-mh-2"></a>
 >[!TIP]
@@ -95,7 +95,7 @@ A Self-Announcing Netprobe needs special care. The Gateway has no entry for it i
 
 * **Find the cause.** An agent can be unreachable because of the server, the network, a firewall rule, an expired certificate or a stopped process. Check each of these causes. The Layer 3 [certificate](../03-security/01-tls-certificates.md) checks give warning before a certificate expires.
 
-### Expect the Agents with Expect Rows
+### Find Missing Agents with Expect Rows
 
 An Expect Rows setting tells a sampler which rows must be in a dataview. The Gateway adds an `Availability` column that shows `present` or `absent` for each expected row. A rule can then raise an alert for each row that is absent. Without it, a row that never arrives, or that disappears, gives no alert, because there is nothing to evaluate.
 
@@ -177,13 +177,13 @@ Cover these areas:
 
 <a id="bp-mh-4"></a>
 >[!TIP]
->**BP-MH-4:** Act on the Gateway self-monitoring alerts for the license, the hot standby pair, the database connection and the connections to other systems. Avoid removing or lowering them.
+>**BP-MH-4:** Act on the Gateway self-monitoring alerts for the licence, the hot standby pair, the database connection and the connections to other systems. Avoid removing or lowering them.
 
 The Gateway reports on its own state in the foundation Include file. These items fail quietly and have a large effect:
 
-* **Licence.** The `connected`, `licenceDaysRemaining` and `gracePeriodRemaining` rules warn before the license ends. If the Gateway loses its [Licence Daemon](../02-installation/03-licensing.md), it enters a grace period and later stops monitoring.
+* **Licence.** The `connected`, `licenceDaysRemaining` and `gracePeriodRemaining` rules warn before the licence ends. If the Gateway loses its [Licence Daemon](../02-installation/03-licensing.md), it enters a grace period and later stops monitoring.
 
-* **Hot standby.** A Gateway that is the secondary means that a failover happened. A pair that is not connected has no protection. See [Hot Standby Gateways](../05-configuration/08-hot-standby.md).
+* **Hot standby.** A Gateway that is the secondary means that a failover happened. A pair that is not connected has no protection. See [Hot Standby Gateways](../05-configuration/09-hot-standby.md).
 
 * **Database.** The `databaseConnectionStatus` rule and the `cacheFiles` rule show a logging database that is not available. Cache files accumulate on disk until the database returns.
 
@@ -223,7 +223,7 @@ Use the profiles in this way:
 
 4. Check that every server reports. Compare the list of agents on the Health Gateway with your inventory, as BP-MH-2 describes.
 
-The agent needs the `geneos` command on its server, because the Layer 3 samplers run it to list the instances, certificates and releases. Install it as [Getting the Tools](../01-introduction/03-getting-the-tools.md) describes.
+The agent needs the `geneos` command on its server, because the Layer 3 samplers run it to list the instances, certificates and releases. Install it as [Getting the Tools](../01-introduction/04-getting-the-tools.md) describes.
 
 ## Related Guides
 
@@ -233,7 +233,7 @@ The agent needs the `geneos` command on its server, because the Layer 3 samplers
 
 * [Profiles](../02-installation/07-profiles.md): how the supplied profiles work.
 
-* [Hot Standby Gateways](../05-configuration/08-hot-standby.md): how to protect a Gateway from a server fault.
+* [Hot Standby Gateways](../05-configuration/09-hot-standby.md): how to protect a Gateway from a server fault.
 
 * [Licensing](../02-installation/03-licensing.md): where to run the Licence Daemon.
 

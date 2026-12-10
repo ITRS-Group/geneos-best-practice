@@ -7,8 +7,8 @@
     "ITRS Professional Services (PG)"
   ],
   "source": "The Markdown files of the geneos-best-practice repository",
-  "disclaimer": "This is not an official ITRS Group publication. It is a team publication of ITRS Professional Services. Read it together with the official ITRS Geneos documentation.",
-  "confidentiality": "This document can be shared with clients and partners.",
+  "disclaimer": "This document is written and maintained by ITRS Professional Services. Read it together with the ITRS Geneos product documentation.",
+  "confidentiality": "This document is not company confidential.",
   "history": [
     {
       "version": "2.0",

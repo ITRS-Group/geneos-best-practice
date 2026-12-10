@@ -77,6 +77,8 @@ Each hook writes XML to standard output, and the Gateway reads it.
 
 * **`post-setup-apply`.** The hook writes a `setup` document that lists each file `path` with a `version`. The version can be any string, such as a Git commit hash. The Gateway records it and shows it in the Gateway-Includes plugin when you configure that plugin.
 
+A `Critical` issue blocks the change. In our tests, an `Error` issue was reported but did not block a reload of a remote Include file. Use `Critical` for each check that must stop a change.
+
 If a `validate-setup` hook fails or exits with a non-zero code, the Gateway raises a Critical validation issue and ignores any output. At start-up, the Gateway then does not start. On a save, the Gateway rejects the new setup and keeps the current one. The Gateway does not wait for `post-setup-apply`, so a slow Git push does not block the Gateway.
 
 The default time limit for `validate-setup` is two minutes. Use `-hooks-timeout` to change it. Keep your checks short, because a long time limit can slow the Gateway.
@@ -152,7 +154,7 @@ add_issue() {
 
 # 1. A save from the Setup Editor must have a comment
 if [ "${_VALIDATE_TYPE:-}" = "Save" ] && [ -z "${_COMMENT:-}" ]; then
-    add_issue Error "/gateway" \
+    add_issue Critical "/gateway" \
         "Enter a comment that says why you changed the setup"
 fi
 
@@ -297,5 +299,9 @@ The Gateway runs the `validate-setup` hook when it starts, and the `post-setup-a
 * [Include Files](./02-include-files.md) - explains the files that you store in the repository.
 
 * [Writing Include Files for Distribution](./06-writing-include-files.md) - explains how to share include files between sites.
+
+* [Include Files from a URL](./02-include-files.md#include-files-from-a-url) - explains how Gateways collect released Include files from a web server, as an alternative to a push.
+
+* [Promoting Changes with a Pipeline](./08-promotion-and-pipelines.md) - explains how to publish and promote released files from a pipeline.
 
 * [TLS Certificates](../03-security/01-tls-certificates.md) - explains which security files you must keep out of the repository.

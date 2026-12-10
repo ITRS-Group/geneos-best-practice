@@ -2,7 +2,7 @@
 
 This book collects the Geneos best practice guides in one document. It helps you to plan, build and run a Geneos monitoring estate in a way that is easy to maintain, to share and to repeat.
 
-The book does not replace the official ITRS documentation. It explains how to use the features well, and why one choice is better than another. It links to the official documentation for the details of each feature.
+The book complements the official ITRS documentation. It explains how to use the features well, and why one choice is better than another. It links to the official documentation for the details of each feature.
 
 ## Who Should Read It
 

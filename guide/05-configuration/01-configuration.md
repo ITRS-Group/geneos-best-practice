@@ -5,7 +5,7 @@
 
 This section explains how to build and maintain the configuration of a Gateway. This page is a map. It shows the order in which to work, and it links to the guide for each step.
 
-## The Idea Behind the Section
+## The Idea Behind This Part
 
 The configuration of a large estate must be shared, versioned and easy to change. A Gateway setup that you build by hand in one file does not have these qualities. The guides in this section describe one method that gives them:
 
@@ -33,7 +33,7 @@ Follow these steps in order. Each step uses the results of the steps before it.
 
 1. **Put the files under version control.** See [Version Management](./07-version-management.md).
 
-1. **Plan for failure.** If the Gateway must not be a single point of failure, see [Hot Standby](./08-hot-standby.md). To monitor the monitoring, see [Monitoring Health](../06-operations/03-self-monitoring.md).
+1. **Plan for failure.** If the Gateway must not be a single point of failure, see [Hot Standby](./09-hot-standby.md). To monitor the monitoring, see [Monitoring Health](../06-operations/03-self-monitoring.md).
 
 ## Related Guides
 

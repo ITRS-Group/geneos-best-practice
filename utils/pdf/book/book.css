@@ -98,7 +98,9 @@ table.history th:nth-child(3) { width: 34mm; }
 .toc-l3 a { color: #4a5164; }
 
 /* Content */
-.markdown-body p { text-align: left; }
+.markdown-body p, .markdown-body li { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+.markdown-body table p, .markdown-body table li, .markdown-body code, .markdown-body a { hyphens: manual; }
+.markdown-body table p, .markdown-body table li { text-align: left; }
 .markdown-body table { display: table; width: 100%; border-collapse: collapse; font-size: 9.5pt; }
 .markdown-body table th { background: #f2f5fb; }
 .markdown-body table th, .markdown-body table td { border: 1px solid #d0d7e2; padding: 4pt 7pt; vertical-align: top; overflow-wrap: anywhere; }
@@ -132,3 +134,7 @@ table.history th:nth-child(3) { width: 34mm; }
 .markdown-body span.cross-ref { color: inherit; }
 .markdown-body table th.whole, .markdown-body table td.whole { overflow-wrap: normal; }
 .markdown-body table th.nowrap, .markdown-body table td.nowrap { width: 1%; }
+
+/* keep a heading with the best practice statement that follows its anchor */
+.markdown-body p:has(> a[id]:only-child:empty) { break-after: avoid; margin: 0; line-height: 0; }
+.markdown-body a[id]:empty + .markdown-alert { break-before: avoid; }

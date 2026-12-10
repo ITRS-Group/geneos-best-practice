@@ -8,7 +8,7 @@
 >[!NOTE]
 >**The city comparison.** A city checks that each smoke detector works. It must also check that every building has a smoke detector. GDNA is the survey of buildings. Monitoring Health is the test of the detectors.
 
-## What GDNA Is For
+## The Purpose of GDNA
 
 <a id="bp-gdna-1"></a>
 >[!TIP]
@@ -37,7 +37,7 @@ GDNA measures coverage from the licence data of the Licence Daemon. The Licence 
 
 GDNA is a program, `gdna`, that collects live data from one or more Licence Daemons, changes it, and saves it in a SQLite database. It then makes reports from the database. This is an extract, transform and load pipeline. The data goes to a Netprobe, and from there to a Gateway, where the dashboards and the Dataviews show it.
 
-[Figure 14](#figure-14) shows the flow of data in GDNA:
+[Figure 16](#figure-16) shows the flow of data in GDNA:
 
 ```mermaid
 %%{ init: { 'theme': 'neutral', 'flowchart': { 'curve': 'basis' } } }%%
@@ -53,7 +53,7 @@ flowchart LR
   G -.->|"SMTP"| E
 ```
 
-<a id="figure-14"></a>**Figure 14.** The flow of data in GDNA.
+<a id="figure-16"></a>**Figure 16.** The flow of data in GDNA.
 
 The unit of coverage is the **server**, and not the Netprobe. A server has a host ID. For a Windows server, GDNA uses the MAC address of the main network interface. One server often has several Netprobes, with different access rights or for different Gateways. GDNA joins them, so that you see how well the server is monitored in total, even across many Gateways.
 
@@ -109,7 +109,7 @@ Check these items before you start:
 | Detailed reports | The Licence Daemon must run with `-report detail`. This applies to releases after 5.7.0. |
 | A key pair | For Licence Daemon release 7.8.0 or later, GDNA must authenticate with a private key. The Licence Daemon holds the matching public key. |
 | Release 7.0.0 or later | Use a Licence Daemon of release 7.0.0 or later for the operating system and Netprobe versions. Use Gateways of release 7.0.0 or later for more data about the Gateways. |
-| A Gateway and a Netprobe | GDNA publishes to a Netprobe that has the API plug-in, and so to a Gateway. The Docker image has its own. For a standalone installation, you need a Gateway, and licenses for one `api` Sampler and one `process` Sampler. |
+| A Gateway and a Netprobe | GDNA publishes to a Netprobe that has the API plug-in, and so to a Gateway. The Docker image has its own. For a standalone installation, you need a Gateway, and licences for one `api` Sampler and one `process` Sampler. |
 | A place to show the dashboards | A Web Dashboard Server connected to the Gateway, or an Active Console of a recent release. |
 | The `geneos` command | The instructions use it to manage the components. |
 | Docker | For the Docker method, `docker-ce` on a Linux server, and an account for the ITRS Docker registry. The tested release is `docker-ce` 29.2.1 on amd64. |

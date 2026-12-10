@@ -9,7 +9,7 @@ It is easy to install one component by hand. It is difficult to install the same
 >[!TIP]
 >**BP-PROF-1:** Define each standard deployment as a profile in a profiles file under version control. Deploy with the profile, not by hand. Change the profile, not the individual servers.
 
-## What a Profile Is
+## What Is a Profile
 
 A profile is a block of YAML. It names the instances to create, for example a Gateway, a Netprobe and a Licence Daemon. It also holds their settings: ports, environment, Include files, certificates and the licensing of the Gateway. When you apply a profile, `geneos` creates the instances that do not exist and updates the instances that exist. The same profile can build a new server or update an old server to the same state.
 
@@ -69,6 +69,6 @@ Follow these three rules to make profiles work correctly. Apply them when you wr
 
 * **Use a site name.** Gateway profiles refer to the [Include files](../05-configuration/02-include-files.md) under a name for your organization, the site. The same profile and the same paths then work on every server. Choose the site name one time and use it everywhere. See [Writing Include Files for Distribution](../05-configuration/06-writing-include-files.md).
 
-* **Put the licensing in the profile.** Set the `licdhost`, `licdport` and `licdsecure` settings of the Gateway in the profile. Then the build does not give any Gateway the wrong license location. See [Licensing](./03-licensing.md).
+* **Put the licensing in the profile.** Set the `licdhost`, `licdport` and `licdsecure` settings of the Gateway in the profile. Then the build does not give any Gateway the wrong licence location. See [Licensing](./03-licensing.md).
 
 * **Choose Transport Layer Security (TLS) one time.** A profile deploys with TLS unless you set otherwise. The profile records the choice, so a later rebuild keeps or restores it.

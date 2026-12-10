@@ -226,7 +226,7 @@ A numeric rule can have more than one threshold. The Licence rule `licenceDaysRe
 | Delay before `critical` only | The condition always needs a `warning`, but `critical` must mean that the condition has lasted, for example `probesDown`. |
 | Delay before both steps | The condition can be momentary, for example a connection status. |
 
-#### Not Falling
+#### Numbers That Are Not Falling
 
 Some numbers are bad only while they are not going down. `cacheFiles` in the Database Logging view is the count of cache files that wait to be written to the database. A count that is above zero but falling means that the Gateway is catching up. Escalating a recovery is wrong. The rule adds a second test to the numeric test. The value must be above zero, and its rate of change must be zero or more:
 

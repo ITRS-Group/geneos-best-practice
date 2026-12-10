@@ -304,7 +304,7 @@ Know these rules:
 
 * **Running instances stay.** Add `--stop` or `-S` to stop them first.
 
-Take a backup first if you might need the instance again. See [Hot Standby](../05-configuration/08-hot-standby.md) for `geneos backup`.
+Take a backup first if you might need the instance again. See [Hot Standby](../05-configuration/09-hot-standby.md) for `geneos backup`.
 
 ### `geneos rebuild`
 

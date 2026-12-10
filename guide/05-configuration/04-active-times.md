@@ -8,7 +8,7 @@ Active Times let you control your monitoring across the working day and over lon
 >[!NOTE]
 >**The city comparison.** The heating of a building must run during working hours. A cold office at three in the morning on a Sunday is not an emergency, but a fire alarm is relevant at every hour. Active Times let you set the same kind of rule for each part of your monitoring.
 
-## When NOT To Use Active Times
+## When Not to Use Active Times
 
 Avoid Active Times in this case:
 
@@ -127,7 +127,7 @@ A Rule can use an Active Time in two ways. They are different, and you can use b
 ```text
 if value > 90 then
     severity critical
-elseif value > 70 and within activetime "trading hours" then
+elseif value > 70 and within activetime "operational hours" then
     severity warning
 else
     severity ok

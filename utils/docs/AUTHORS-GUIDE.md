@@ -60,7 +60,7 @@ The city comparison notes and other analogies are explanations, so keep them pla
 
 ## Style
 
-* Use US English, except in ITRS product names, such as Licence Daemon.
+* Use US English, except in ITRS product names, such as Licence Daemon. Also follow the ITRS spelling "licence" for the noun ("licence file", "licences"). Use "license" for the verb, and keep code names such as `licenseFile` exactly as the product writes them.
 
 * Use plain ASCII for every Geneos label, and name attributes in capitals, with only letters, digits and underscores.
 

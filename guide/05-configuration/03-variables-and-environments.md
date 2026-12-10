@@ -208,7 +208,7 @@ The `Layer 3 - Geneos Local` Environment in the supplied Layer 3 configuration e
 
 An Environment is a collection of variables. A Type, a [Managed Entity](../../reference/glossary.md#managed-entity) or an `addTypes` entry can each refer to **one** Environment. A group cannot refer to an Environment directly, but a group can give one in `addTypes`.
 
-### One for Each Endpoint?
+### One Environment for Each Endpoint
 
 Usually not. An Environment for each endpoint makes many configuration items that are almost the same. Each one must be named, versioned, merged between Include files and reviewed. A Managed Entity already holds its own variables, so an Environment for one endpoint adds nothing that the Managed Entity could not hold. It also adds one more place where a value can hide.
 
@@ -261,7 +261,7 @@ Use these points when you design the structure:
 
 * **Use one name pattern.** A good name shows the kind of set and its value, such as `Region - Tokyo` or `Tier - Production`. See [Naming Conventions](../04-planning/02-naming-conventions.md).
 
-### How Many Environments Are Too Many?
+### Limit the Number of Environments
 
 The ITRS documentation gives no limit. These signs show that you have too many:
 

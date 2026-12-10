@@ -9,7 +9,7 @@ The first installation of Geneos is quick and simple. The number of options, ter
 
 There are three typical installation scenarios. Find the scenario that fits your task:
 
-* **Demo System.** Install a demo system on a single Linux server, virtual machine (VM) or Windows Subsystem for Linux 2 (WSL2) session, with no license. Use it to learn. See [Demo System](./01-demo-system.md). If you have not used Geneos before, do this first.
+* **Demo System.** Install a demo system on a single Linux server, virtual machine (VM) or Windows Subsystem for Linux 2 (WSL2) session, with no licence. Use it to learn. See [Demo System](./01-demo-system.md). If you have not used Geneos before, do this first.
 
 * **Core Components.** The Gateways, the local Netprobes that they use, the [Licence Daemon](../../reference/glossary.md#licence-daemon) and the Web Dashboard server. These normally run on dedicated servers. This guide describes how to install them.
 
@@ -22,7 +22,7 @@ After you try the demo system, plan the real installation. Decide these items fi
 | Decision | What to decide |
 | -------- | -------------- |
 | The servers | Where each core component runs, and the account, directory and ports on each server. See [Host Preparation](./02-host-preparation.md). |
-| The license | Where the Licence Daemon runs, and a license file for that host. A Gateway cannot do useful work without a license. See [Licensing](./03-licensing.md). |
+| The licence | Where the Licence Daemon runs, and a licence file for that host. A Gateway cannot do useful work without a licence. See [Licensing](./03-licensing.md). |
 | The names | Instance names, Gateway names and the site name. See [Naming Conventions](../04-planning/02-naming-conventions.md). |
 | The software | The archives to install from. They must be on a server that the installation can reach. See [Preparing the Archives](./04-software-repository.md). |
 | Trust | Who issues the certificates, and how. See [TLS Certificates](../03-security/01-tls-certificates.md). |
@@ -31,7 +31,7 @@ After you try the demo system, plan the real installation. Decide these items fi
 
 ## Install the `geneos` Command
 
-Install the `geneos` command on the server, as described in [Getting the Tools](../01-introduction/03-getting-the-tools.md). Assume that production servers have no Internet access. Stage the program in your [software archives](./04-software-repository.md) and copy it from there. Make sure that it runs:
+Install the `geneos` command on the server, as described in [Getting the Tools](../01-introduction/04-getting-the-tools.md). Assume that production servers have no Internet access. Stage the program in your [software archives](./04-software-repository.md) and copy it from there. Make sure that it runs:
 
 ```bash
 $ geneos version
@@ -42,7 +42,7 @@ The standard download is statically linked. If your user accounts come from a di
 
 ## Create the Initial Geneos Environment
 
-The `all` [profile](./07-profiles.md) builds a typical single-server system with Transport Layer Security (TLS). The system has a Gateway, a Netprobe, a Licence Daemon and a Web Dashboard server. On a production server, use the release archives from your repository and your license file:
+The `all` [profile](./07-profiles.md) builds a typical single-server system with Transport Layer Security (TLS). The system has a Gateway, a Netprobe, a Licence Daemon and a Web Dashboard server. On a production server, use the release archives from your repository and your licence file:
 
 ```bash
 geneos init all --licence geneos.lic \
@@ -78,11 +78,11 @@ For a server that starts the components again without operator action, run the c
 
 * [Host Preparation](./02-host-preparation.md): the accounts, directories and ports to prepare first.
 
-* [Licensing](./03-licensing.md): where to run the Licence Daemon and how to renew the license.
+* [Licensing](./03-licensing.md): where to run the Licence Daemon and how to renew the licence.
 
 * [Profiles](./07-profiles.md): how to make the installation repeatable on more servers.
 
-* [Getting the Tools](../01-introduction/03-getting-the-tools.md): how to download the `geneos` program without administrator privileges.
+* [Getting the Tools](../01-introduction/04-getting-the-tools.md): how to download the `geneos` program without administrator privileges.
 
 * [TLS Certificates](../03-security/01-tls-certificates.md): how to issue and trust the certificates for the components.
 

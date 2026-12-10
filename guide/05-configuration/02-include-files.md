@@ -40,7 +40,7 @@ Main `gateway.setup.xml`, priority 1 (highest)
 
 Plan how to divide the configuration between Include files before you have many of them. A separate Include file for each application is simple at first. As the number of applications grows, the number of Include files can become too large to manage. Group related applications in one Include file, for example those that belong to the same team, service or technology. In a few cases, one large Include file is correct. Larger Include files bring more complexity, a bigger effect from a single mistake and more opportunity for misconfiguration. See [Layer 3 - Applications](../04-planning/01-monitoring-layers.md#layer-3---applications).
 
-### Merging and then Validating
+### Merging and Validating
 
 The Gateway first merges the main setup file and all the enabled Include files, based on priority. Then it loads, validates and applies the resulting configuration. The order of this process is important. Some configuration items can have the same name, for example [samplers](../../reference/glossary.md#sampler), but be in different files and in a different folder hierarchy. These items cause errors about conflicting names during validation. The merge process does not check that items are valid. It only merges the files based on priority.
 
@@ -65,7 +65,7 @@ This does not apply to configuration items that are not groups or folders, for e
 
 This feature helps you to create a read-only base configuration in one Include file. You can then override specific settings in another Include file that has a higher priority. If you do not understand the merge process, it can cause unexpected results. This guide uses this feature later.
 
-### Merging is not inheritance
+### Merging Is Not Inheritance
 
 The merge of Include files, and the merge of the content of configuration groups described above, is not the same as inheritance in the configuration. Merging happens first. Then the configuration items in a hierarchy of groups inherit settings from their parent groups. Inheritance is a separate process. Do not confuse it with merging.
 
@@ -177,7 +177,7 @@ geneos includes fix --dry-run            # find broken references that have one 
 
 Test an upgrade on a Gateway that does not monitor production, and read the update notes. A new version of a functional file can add or rename items, and your site files can refer to the old names. See [Upgrades and Releases](../06-operations/02-upgrades-and-releases.md).
 
-A location can also be a URL. The Gateway fetches the file when it starts and when it reloads. A URL suits a metadata file or a file that you distribute from a central server. Use HTTPS, and set the certificate verification of the Include file to check the certificate against a certificate authority and the host name. A file that comes from a URL is read-only in the Gateway Setup Editor (GSE).
+A location can also be a URL. The Gateway then fetches the file from a web server. A URL suits a metadata file or a file that you distribute from a central server. See [Include Files from a URL](#include-files-from-a-url).
 
 ## Choosing Priorities
 
@@ -245,7 +245,7 @@ Use an Include group to keep the files of one function together in the GSE. A gr
 >[!TIP]
 >**BP-INC-7:** Set shared Include files to reload automatically, and in production give the reload an Active Time. Mark an Include file as required unless the Gateway can run without it.
 
-A Gateway that reads an Include file only at start-up needs a restart for each change. Automatic reload applies a change without a restart. An Active Time makes the change happen in a window that you control, and not during a trading day.
+A Gateway that reads an Include file only at start-up needs a restart for each change. Automatic reload applies a change without a restart. An Active Time makes the change happen in a window that you control, and not during the business operating hours.
 
 * **Reload interval.** Set the interval, in seconds, in the `reloading` section of `includes`, or on one Include file. The Gateway checks the file after each interval, and it reloads the setup if the file changed. Set `applyToIncludes` to true if the setting must apply to the Include files and not only to the main setup file. A setting on one Include file overrides the general setting.
 
@@ -253,7 +253,7 @@ A Gateway that reads an Include file only at start-up needs a restart for each c
 
 * **Manual reload.** A `SIGUSR1` signal makes the Gateway reload its setup at once. Use it when a change must apply now.
 
-* **Required files.** If a required file cannot be read, the Gateway does not apply the setup. If a file that is not required cannot be read, the Gateway gives a warning and continues. Make functional and shared files required, because a Gateway without them has no monitoring and no warning. Use "not required" only for a file that may not exist, such as a file that another process generates.
+* **Required files.** If a required file cannot be read, the Gateway does not apply the setup. If a file that is not required cannot be read, the Gateway writes errors to its log and continues without the file. Make functional and shared files required, because a Gateway without them has no monitoring and no warning. Use "not required" only for a file that may not exist, such as a file that another process generates.
 
 ```xml
 <includes>
@@ -269,6 +269,121 @@ A Gateway that reads an Include file only at start-up needs a restart for each c
 
 >[!NOTE]
 >**Review before reload.** A Gateway that reloads automatically uses a change as soon as the file changes. Keep the shared files under version control, review each change before it reaches the shared location, and use a validation hook. See [Gateway Configuration Version Management](./07-version-management.md).
+
+## Include Files from a URL
+
+<a id="bp-inc-9"></a>
+>[!TIP]
+>**BP-INC-9:** To let Gateways collect shared Include files from a central web server, use HTTPS with certificate verification and authentication, keep the main setup file local, and test the failure cases before you depend on it.
+
+A Gateway can read an Include file from a web server and not from its file system. The location of the file is then a *remote* location: the complete URL, with the protocol and, if needed, the port. For example: `https://config.example.internal:8443/setups/itrs.layer2.programs-and-logs.xml`. A publishing step puts each released file on the server, and each Gateway collects it. No agent or file copy runs on the Gateway server.
+
+This method moves the distribution from a push to a pull. [Choose Between a URL and a Push](#choose-between-a-url-and-a-push) compares them.
+
+### How Remote Include Files Work
+
+* **Read-only.** The Gateway downloads the file and never writes it. The Gateway Setup Editor (GSE) shows it as read-only. It loads the file through the Gateway, so the Gateway must be connected. A remote file has no path on the Gateway server.
+
+* **Where the URL goes.** Put the URL in the location of an Include file in the `includes` section of the main setup file. Only the main setup file can have an `includes` section. An Include file cannot include another file. The priority works as for a local file, and each priority must be unique (see [BP-INC-2](#bp-inc-2)).
+
+* **The `remote` section.** Set the transfer options in the `remote` section of an Include file, or of an Include group. All files in a group, and in its nested groups, use the settings of the group, unless the file has its own settings.
+
+| Setting | Meaning |
+| ------- | ------- |
+| Timeout | The time, in seconds, that the Gateway waits for the transfer to end. The default is 0, which means no time-out. Set a value. |
+| Credentials | A user name and a password. The password can be in plain text, or encrypted (`std` or `stdAES`). Use an encrypted password. |
+| Authentication | Basic and GSS-Negotiate (Kerberos) are both on by default. Select one. Kerberos needs the options `-kerberos-principal` and `-kerberos-keytab` on the Gateway command line, and it works on Linux only. |
+| Certificate verification | *None*, *Against authority*, or *Against authority and hostname*. Use the last one. It needs a file of CA certificates in PEM format. The default path on Linux is `/etc/pki/tls/certs/ca-bundle.crt`. Other Linux distributions use other paths. |
+| Proxy | The host, the port (80 for HTTP and 443 for HTTPS by default) and the type: HTTP, HTTP 1.0, SOCKS 4, SOCKS 4A, SOCKS 5 or SOCKS 5 Hostname. The authentication choices are the same as for the server. |
+
+The Gateway uses the cURL library for the transfer. The Gateway package includes its own copy in its `lib64` directory, so you install no library on the Gateway server.
+
+### Caching and an Unavailable Server
+
+The Gateway keeps a copy of each remote file in its cache. If it cannot use the file at the URL, it uses the cached copy.
+
+* **Location.** The cache is always the `cache` directory in the working directory of the Gateway. No option moves it. Keep the working directory on storage that survives a restart, or a Gateway that starts with an empty directory has no copy to use.
+
+* **Content.** The cache holds the setup files that the Gateway used before it stopped. The `-skip-cache` option makes the Gateway load its setup from the files on disk, and not from the cache.
+
+* **A restart while the server is down.** The Gateway starts with the cached copy. It writes errors to its log, for example `Remote Include download error: "URL" - Failed to connect` and `Unable to retrieve include file from "URL". Checking cache for previous version.` The Gateway starts although the log has errors, so a Gateway that runs an old copy shows no other sign.
+
+* **A first start with a required file.** If the cache is empty and the file is required, which is the default, the Gateway does not start. The log has `Could not load setup: Unable to use cached setup for URL` and `Setup validation failed - unable to start Gateway`. The `validate-setup` hook does not run.
+
+* **A first start with a file that is not required.** The Gateway starts without the file and writes the same errors, so none of the monitoring in that file runs. The Gateway collects the file at the first reload interval after the server comes back.
+
+* **A file that cannot be read.** If the Gateway downloads a file that is not well-formed XML, it writes the same `Unable to retrieve include file ... Checking cache for previous version` error, uses the cached copy and keeps running. The Gateway does not check everything in a file that is well-formed XML. A file with an element that the schema does not have loaded with no message. Check the files before you publish them.
+
+* **Old content.** When the Gateway uses the cache, it runs a version that can be old. Alert on the log lines above, and report the version that each Gateway runs. See [BP-VER-2](./07-version-management.md#bp-ver-2).
+
+* **A cache that is not valid.** The FAQ [Could not load remote setup for gateway](https://docs.itrsgroup.com/docs/faq/geneos/115004030689-geneos-how-to-fix-could-not-load-remote-setup-for-gateway-error-when-opening-gateway-setup-editor/index.html) gives this fix: stop the Gateway, delete the `cache` directory in its working directory, and start it again. Use it only if you must. It removes the copy that the Gateway uses when the server is down.
+
+### Reloading a Remote File
+
+A Gateway does not reload its setup unless it has a reason to. There are three ways to make it read a changed remote file:
+
+* **A reload interval.** Set `reloadInterval`, in seconds, in the `reloading` section of `includes`. Set `applyToIncludes` to true, or the interval applies to the main setup file only. An Active Time limits the reload to a window. See [BP-INC-7](#bp-inc-7).
+
+  At each interval, the Gateway sends an HTTP `HEAD` request for each remote file. It downloads the file only if the `Last-Modified` header shows a change. The Gateway then merges the file, runs the hooks and applies the setup. A file with a new date is found. A file that changes but keeps its date is not found. A web server that sends no `Last-Modified` header is never found to have a change, also when the size or the `ETag` header changes. Use a web server that sets `Last-Modified` from the date of the file, and publish each release as a file with a new date.
+
+  The Gateway reloads only a file that is *newer*. We tested a file with an older date than the one that the Gateway holds, and the Gateway did not load it. A rollback must therefore give the old content a new modification time. See [Roll Back a Release](./08-promotion-and-pipelines.md#roll-back-a-release).
+
+  If the reload has an Active Time, the Gateway waits for the window. In our tests, a change that arrived outside the window loaded when the window opened. See [Choose the Reload Settings](./08-promotion-and-pipelines.md#choose-the-reload-settings).
+
+  If the server cannot be reached at an interval, the Gateway writes nothing to its log and keeps the setup that it runs. Monitor the server, because the Gateway log does not show the failure.
+
+* **A command.** The `/GATEWAY:reloadSetup` command (the target XPath is `/geneos/gateway/directory`) reloads all files, or the file or the group that you name. The REST API has the same command. Check the result in the `Gateway-includesData` plug-in. A publishing step can run the command, so that Gateways do not wait for the interval. <!-- CHECK: test /GATEWAY:reloadSetup with a remote file, and confirm that it downloads the file again as the signal does -->
+
+* **A signal.** A `SIGUSR1` signal makes the Gateway reload its setup files at once. It downloads each remote file again, also when its date has not changed. It ignores Active Times.
+
+If a reload cannot use a downloaded file, the Gateway keeps the setup that it runs. See "A file that cannot be read" above.
+
+### The Main Setup File from a URL
+
+The Gateway documentation describes remote files as Include files only. The main setup file cannot come from a URL. If the `-setup` option has a URL, the Gateway writes `Setup filename specified on the command line is invalid` and starts with the file `gateway.setup.xml` in its working directory, which can be a different setup. The `geneos` command refuses to start a Gateway whose setup is a URL, with the error `file does not exist`.
+
+Keep the main setup file on the Gateway server. Put in it the Gateway identity, the Probes, the operating environment, and the `includes` section with the URLs. The Gateway then starts without a web server. The main file is also the one place that sets the URLs, the credentials and the priorities.
+
+### Version Management and Hooks
+
+* **Keep Git as the source.** The web server holds a released commit of the repository, not a branch that people can change. A publishing step copies the released files to the server. See [BP-VER-1](./07-version-management.md#bp-ver-1).
+
+* **Hooks.** The `validate-setup` hook runs at start-up, when a user saves a setup, at a rollback, on a validation signal and at each reload of a remote file. The hook receives the merged setup with the new content. For a reload at an interval, `_VALIDATE_TYPE` is `Automatic Reload`, and for a `SIGUSR1` signal it is `SIGUSR1`. The `post-setup-apply` hook runs after the Gateway applies the reload, with `_COMMENT` set to `Triggered by reload interval` or `Triggered by USR1 signal`. A `validate-setup` hook that exits with a non-zero code stops the reload, and the Gateway keeps the setup that it runs. A hook that reports an issue with the severity `Error` does not stop it: the Gateway applies the setup. Use `Critical`, or a non-zero exit code, to stop a reload. Also validate each file before the publishing step publishes it, because the first check of the Gateway is after the file is on the server. Do not use the `post-setup-apply` hook as the only record of the version that runs. Report the version in another way.
+
+* **Hot standby.** Each Gateway of a pair collects the files itself. Both must reach the server, and both must run the same version. Publish the new version, reload the standby Gateway first, check it, and then reload the primary Gateway. See [Hot Standby Gateways](./09-hot-standby.md#include-files-and-synchronization).
+
+### Choose Between a URL and a Push
+
+| Question | Include files from a URL | Files pushed to each Gateway server |
+| -------- | ------------------------ | ----------------------------------- |
+| How does a change arrive? | The Gateway collects it at an interval, on a command or on a signal. | A pipeline copies the files, and then reloads or restarts the Gateway. |
+| What must be reachable? | The web server, from every Gateway. Also the CA certificates and the credentials. | Every Gateway server, from the pipeline (SSH, an agent, or the remote support of the `geneos` command). |
+| What if the central system is down? | The Gateway uses the cached copy. A first start with no cache can fail. | The files are on the disk of the Gateway. Nothing depends on the pipeline when the Gateway runs. |
+| Who can change what runs? | Anyone who can write to the web server. Protect the server as you protect production. | Anyone who can write to the Gateway directory. |
+| How do you see the version? | One place shows what is published. Read what each Gateway runs from each Gateway. | The version on each disk is a file and a commit hash. |
+| Gateway hooks | They run on each reload of a remote file. | They run on the files on disk. <!-- CHECK: the reload case of a pushed file is not confirmed --> |
+
+Use a URL when many Gateways must collect the same shared files, a pipeline cannot reach the Gateway servers, and you have a protected web server that is always available. Use a push when the hooks of the Gateway must check the files on disk, or when a Gateway must start with no central service.
+
+### Recommendations for a URL
+
+* **Protect the web server.** Give it the same controls as production: HTTPS, access control, a log of changes, and write access for the publishing account only.
+
+* **Verify the server.** Set the certificate verification to *Against authority and hostname*, and install the CA certificates of your organization on each Gateway server.
+
+* **Authenticate each Gateway.** Use an encrypted password or Kerberos. Never put a credential in the URL.
+
+* **Set the time-out and the reload.** Set a time-out, a reload interval with `applyToIncludes`, and an Active Time in production. Check that the web server sends a `Last-Modified` header, because the interval reload uses it to find a change.
+
+* **Mark files as required with care.** Make an Include file required only if the Gateway cannot run without it. Decide this for each file, and test it.
+
+* **Keep the cache.** Keep the working directory of the Gateway, with its `cache` directory, on storage that survives a restart.
+
+* **Publish versions that do not change.** Use a path with the version in it, for example `/releases/1.4.0/`, and change the URL in the main setup file to move to a new version. Or publish to one path, and use the reload to control when the change arrives. Use the same method on all Gateways.
+
+* **Alert on drift.** The Gateway log shows a failed transfer at a restart, but not at a reload interval. Monitor the web server, alert on the errors `Unable to retrieve include file` in the Gateway log, and alert on a Gateway that runs a different version from the published version.
+
+* **Test the failures in a test environment.** Test a server that is down at start-up and during a reload, a certificate that is not valid, a wrong password, a file that is not well-formed, a changed file, and a roll-back.
 
 ## Protecting Include Files
 
@@ -316,7 +431,7 @@ These rules help the Include files in a large estate:
 
 * **Export data consistently.** Each functional file that publishes data creates data sets with consistent names. The supplied files export, for example, a `Layer 1 - Server Health` data set. Do not publish Samplers that only gather data for a dashboard view.
 
-* **One place to edit and one place to synchronize.** Edit each shared file on one Gateway only, and synchronize it from that Gateway only, unless the synchronization is by version control or by a URL. See [Hot Standby Gateways](./08-hot-standby.md#include-files-and-synchronization).
+* **One place to edit and one place to synchronize.** Edit each shared file on one Gateway only, and synchronize it from that Gateway only, unless the synchronization is by version control or by a URL. See [Hot Standby Gateways](./09-hot-standby.md#include-files-and-synchronization).
 
 * **Split a Gateway for a reason.** You can divide the setup of one Gateway into several files for access control, so that a user without permission cannot change a file. You can also divide it to make a large setup easier to manage. A file for access control must be small and clear in its purpose.
 
@@ -342,6 +457,6 @@ The [documentation of each file](https://github.com/ITRS-Group/cordial/tree/main
 
 * [Gateway Configuration Version Management](./07-version-management.md): how to keep the files in version control.
 
-* [Hot Standby Gateways](./08-hot-standby.md): how a pair shares and synchronizes Include files.
+* [Hot Standby Gateways](./09-hot-standby.md): how a pair shares and synchronizes Include files.
 
 * [Monitoring Layers](../04-planning/01-monitoring-layers.md): the layers that the file names show.

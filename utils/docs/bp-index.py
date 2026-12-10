@@ -31,6 +31,7 @@ AREAS = {
     "VAR": "Variables and Environments",
     "AT": "Active Times",
     "VER": "Version Management",
+    "PIPE": "Promotion and Pipelines",
     "UPG": "Upgrades and Releases",
     "HS": "Hot Standby",
     "MH": "Monitoring Health",

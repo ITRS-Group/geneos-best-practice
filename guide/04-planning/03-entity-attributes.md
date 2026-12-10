@@ -47,7 +47,7 @@ Geneos also exports attributes outside Geneos (see [Uses](#uses-of-entity-attrib
 
 * in plain ASCII characters only, as are all labels in Geneos (see [Spelling and language](#spelling-and-language))
 
-### Spelling and language
+### Spelling and Language
 
 Your organization's policy decides the spelling and language of attribute names and values. Write the policy down and apply it everywhere, because `DATACENTER` and `DATACENTRE` are different attributes to Geneos. The table shows the likely pairs where the spelling differs by region:
 
@@ -59,7 +59,7 @@ Your organization's policy decides the spelling and language of attribute names 
 
 This guide uses US spelling. If your policy is British spelling, change the spelling in the examples.
 
-The exception is the name of a Geneos product, component or feature. It must match the official ITRS documentation, regardless of your policy for other words. For example, the ITRS documentation names the component the _Licence Daemon_ and the plugin _Licence Usage_. The profiles of the `geneos` command generate the attribute `LICENCE_DAEMON` for it. Do not change it to `LICENSE_DAEMON`, although this guide otherwise uses US spelling. The ITRS documentation uses "license" in some generic text, log output and cell names such as `licenseFile`. These uses are not the name of the component.
+The exception is the name of a Geneos product, component or feature. It must match the official ITRS documentation, regardless of your policy for other words. For example, the ITRS documentation names the component the _Licence Daemon_ and the plugin _Licence Usage_. The profiles of the `geneos` command generate the attribute `LICENCE_DAEMON` for it. Do not change it to `LICENSE_DAEMON`. This guide also uses the product spelling "licence" for the noun in all text, for example "licence file", although it otherwise uses US spelling. The ITRS documentation uses "licence" in some generic text, log output and cell names such as `licenseFile`. These uses are not the name of the component.
 
 >[!IMPORTANT]
 >If your organization works in a language other than English, you can use names and values in that language, for example `STANDORT` or `RECHENZENTRUM`. Geneos supports only plain ASCII for all of its labels, not only attribute names and values. Do not use accented or non-Latin characters (`é`, `ü`, `ß`, `ñ`, `日本`). Transliterate them (`ue` for `ü`, `ss` for `ß`) or use the English term instead.
@@ -87,7 +87,7 @@ Use one agreed pair of values, such as `True` and `False`, for Boolean-style att
 
 To start, use the attributes below. Begin with the primary list and then add the secondary and tertiary attributes as required. The [taxonomy](#recommended-taxonomy) gives a longer list of suggested names and their uses.
 
-The attributes form two small hierarchies, shown in the list below. Avoid gaps in them: set a level only if the level above it is set. The one deliberate exception is that infrastructure entities set `COMPONENT` without `APPLICATION` (see [When to set APPLICATION](#when-to-set-application)). Gaps change where entities appear in the State Tree (see [below](#state-tree-hierarchy-in-active-console-via-the-view-path-setting)). Set the levels in this order:
+The attributes form two small hierarchies, shown in the list below. Avoid gaps in them: set a level only if the level above it is set. The one deliberate exception is that infrastructure entities set `COMPONENT` without `APPLICATION` (see [When to set APPLICATION](#when-to-set-application)). Gaps change where entities appear in the State Tree (see [below](#state-tree-hierarchy-from-the-view-path-setting)). Set the levels in this order:
 
 * `CATEGORY` > `SUBCATEGORY`
 
@@ -125,7 +125,7 @@ Choose values that fit your environment and use cases. Consistent attribute name
 
 For example, a trading platform can use `APPLICATION=Trading`, `COMPONENT=Web Servers` and `SUBCOMPONENT=Front End`. An Oracle database can use `APPLICATION=Oracle`, `COMPONENT=Instances` and `SUBCOMPONENT=Pluggable Databases`.
 
-#### When to set APPLICATION
+#### When to Set APPLICATION
 
 <a id="bp-attr-7"></a>
 >[!TIP]
@@ -144,7 +144,7 @@ Use these rules for each of the [monitoring layers](01-monitoring-layers.md):
 `APPLICATION` is therefore required when `CATEGORY` is not `Infrastructure`. The Attribute Validation check below applies one list of required attributes to every entity, so it cannot check this conditional rule. Avoid adding `APPLICATION` to the required list. Instead, set it through your Include file structure, on the Managed Entity Group that holds the entities of each application.
 
 >[!NOTE]
->An infrastructure entity with no `APPLICATION` skips that level in a View Path such as `ENVIRONMENT`, `CATEGORY`, `APPLICATION`, `COMPONENT`. It appears as `Production` > `Infrastructure` > `System` > entity. This is safe if every entity in the Infrastructure branch skips the level in the same way. It is also safe only if no value at the skipped level can also be a value at the next level. See [State Tree Hierarchy](#state-tree-hierarchy-in-active-console-via-the-view-path-setting) for how Geneos handles missing levels.
+>An infrastructure entity with no `APPLICATION` skips that level in a View Path such as `ENVIRONMENT`, `CATEGORY`, `APPLICATION`, `COMPONENT`. It appears as `Production` > `Infrastructure` > `System` > entity. This is safe if every entity in the Infrastructure branch skips the level in the same way. It is also safe only if no value at the skipped level can also be a value at the next level. See [State Tree Hierarchy](#state-tree-hierarchy-from-the-view-path-setting) for how Geneos handles missing levels.
 
 ### Tertiary
 
@@ -154,7 +154,7 @@ Use these rules for each of the [monitoring layers](01-monitoring-layers.md):
 | `DASHBOARD` | Dashboard filter name for synthesized views | The name of the dashboard filter used for synthesized views                               |
 | `GATEWAY`   | Gateway name                                | The Gateway an entity reports to, useful when merging many Gateways in one Active Console |
 
-## Enforcing the policy with Attribute Validation
+## Enforcing the Policy with Attribute Validation
 
 A taxonomy is useful only if you apply it, and the easiest way to apply it is to check it. The Layer 0 Foundation Include file (`itrs.layer0.foundation.xml`) has an _Attribute Validation_ [sampler](../../reference/glossary.md#sampler) in the _Gateway Validation Tools_ group. See the [Foundation include documentation](https://github.com/ITRS-Group/cordial/blob/main/pkg/includes/_docs/itrs.layer0.foundation.md#attribute-validation). The sampler reads the attributes of every Managed Entity on the Gateway. It produces one row for each entity with these columns:
 
@@ -164,11 +164,11 @@ A taxonomy is useful only if you apply it, and the easiest way to apply it is to
 | `status`  | `OK` if all required attributes are present, otherwise `Missing` |
 | `missing` | The names of the missing attributes, comma separated             |
 
-An entity that is missing an attribute also appears in the wrong place in the State Tree, as described [below](#state-tree-hierarchy-in-active-console-via-the-view-path-setting). The check therefore protects the View Path and your policy. The sampler checks only that each required attribute exists. It does not check values, so value consistency depends on your naming policy.
+An entity that is missing an attribute also appears in the wrong place in the State Tree, as described [below](#state-tree-hierarchy-from-the-view-path-setting). The check therefore protects the View Path and your policy. The sampler checks only that each required attribute exists. It does not check values, so value consistency depends on your naming policy.
 
 The list of required attributes comes from the variable `requiredAttributes` in the global [Operating Environment](../../reference/glossary.md#operating-environment). It is an _external config file_ variable and is empty by default. Every entity shows `OK` until you set the variable.
 
-### Example: a minimal working set
+### Example: A Minimal Working Set
 
 In this example, your policy says that every entity must have the three primary attributes. In your site [Include file](../../reference/glossary.md#include-file) or the main setup file, override the `requiredAttributes` variable. Set its content to one attribute name per line:
 
@@ -189,7 +189,7 @@ An entity with no `LOCATION` then appears as in this table:
 
 Define the variable once, in the Include file that all Gateways share, so that all Gateways check the same policy. See [Include Files](../05-configuration/02-include-files.md) and [Variables and Environments](../05-configuration/03-variables-and-environments.md) for where to put it and how priorities decide which definition applies.
 
-### Rolling it out
+### Rolling Out the Policy
 
 <a id="bp-attr-8"></a>
 >[!TIP]
@@ -211,15 +211,15 @@ Do these steps in this order:
 
 Attributes have four uses. Read the section for each use that applies to your plan:
 
-1. [State Tree Hierarchy](#state-tree-hierarchy-in-active-console-via-the-view-path-setting): the View Path setting builds the hierarchy in the Active Console.
+1. [State Tree Hierarchy](#state-tree-hierarchy-from-the-view-path-setting): the View Path setting builds the hierarchy in the Active Console.
 
 1. [Fast filtering of XPath targets](#fast-filtering-of-xpath-targets): an XPath selects entities by their attributes.
 
-1. [Parameters to Actions and Effects](#passed-as-parameters-to-actions-and-effects): scripts receive each attribute as an environment variable.
+1. [Parameters to Actions and Effects](#parameters-for-actions-and-effects): scripts receive each attribute as an environment variable.
 
 1. [ITRS Analytics](#sent-to-itrs-analytics): the Gateway sends each attribute as a metric.
 
-### State Tree Hierarchy in Active Console via the View Path setting
+### State Tree Hierarchy from the View Path Setting
 
 The View Path in the Active Console lets the user build a hierarchy of entities in the State Tree window. Attribute names identify the levels and their order. The attribute values are the names of the nodes in the State Tree. Without a View Path, the State Tree does not show the Managed Entity Groups or any other hierarchy. It is a flat, ordered list of Managed Entities. The attributes create the hierarchy. Operators never see the group structure in the Gateway configuration.
 
@@ -235,7 +235,7 @@ Skipped levels can therefore produce two folders with the same name that Geneos 
 
 The supplied Foundation include uses `ENVIRONMENT`, `CATEGORY`, `APPLICATION` and `COMPONENT` as the levels of its severity views. A longer path gives a deeper tree. Use `SUBCOMPONENT` for filtering. Add it to a View Path only where the extra level helps.
 
-### Fast filtering of XPath targets
+### Fast Filtering of XPath Targets
 
 Geneos uses XPaths extensively to select data from the live directory of monitored data. Use attributes in the XPaths of these configuration sections to select entities without wildcard matches on names:
 
@@ -247,7 +247,7 @@ Geneos uses XPaths extensively to select data from the live directory of monitor
 
 * Dashboard modifiers
 
-### Passed as parameters to Actions and Effects
+### Parameters for Actions and Effects
 
 When the Gateway runs an action from a rule, or an effect when an alert fires, it passes a set of name/value pairs. They contain information about the data item that triggered it, including internal parameters and all the attributes set on the entity. Each pair is exported as an environment variable of the form `NAME=VALUE`. A script therefore sees an attribute `LOCATION` with the value `London` as `LOCATION=London`.
 
@@ -268,7 +268,7 @@ You can set attributes in three places in Geneos. Use the first for most entitie
 
 1. [Dynamic Entities](#dynamic-entities): the place for entities that the Gateway creates from external data.
 
-### Gateway configuration
+### Gateway Configuration
 
 In the main Gateway configuration file, you can set attributes on these elements:
 
@@ -280,7 +280,7 @@ Merging and inheritance in the Gateway configuration file mean that the attribut
 
 This is the most common way to set attributes and the recommended method for most users. Create a hierarchy of Managed Entity Groups that reflects your chosen attributes. Entities then inherit the attributes, and you set each attribute only once.
 
-#### Aligning the group hierarchy with the View Path
+#### Aligning the Group Hierarchy with the View Path
 
 <a id="bp-attr-9"></a>
 >[!TIP]
@@ -328,13 +328,13 @@ This method also works with Include files. Groups with the same name at the same
 
 The same method applies to Dynamic Mapping Groups for Dynamic Entities. Set the same attributes as Local Attributes at the matching levels.
 
-### Self-Announcing Netprobe configuration
+### Self-Announcing Netprobe Configuration
 
 A Self-Announcing [Netprobe](../../reference/glossary.md#netprobe) (SAN) can declare its own entities and set attributes on them. The SAN configuration must therefore follow the same naming and value policy as the Gateway configuration. Set the attributes on each entity in the SAN configuration. You can also tell a SAN which Types to apply.
 
 The `deploy` command and the profile support of the `geneos` command build SAN configurations for you. The `--attribute NAME=VALUE` option adds your policy attributes, such as `ENVIRONMENT` and `LOCATION`, to every entity that the command creates. You can repeat the option. See the profile documentation in the [cordial repository](https://github.com/ITRS-Group/cordial/blob/main/tools/geneos/internal/component/profile/profile.md).
 
-#### Attributes Added by the `geneos` Command Profiles
+#### Attributes That the `geneos` Command Profiles Add
 
 The supplied profiles also add attributes to the entities that they create for installed Geneos components:
 

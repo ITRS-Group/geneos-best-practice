@@ -5,7 +5,7 @@
 
 This guide shows the recommended ways to install, configure, operate and maintain [Geneos](https://www.itrsgroup.com/products/geneos). The ITRS Professional Services team wrote most of it. The team has many years of experience with Geneos.
 
-New readers start with [Geneos in Brief](./guide/01-introduction/01-geneos-in-brief.md) and [About This Guide](./guide/01-introduction/02-about-this-guide.md). Then they read the guide in order.
+New readers start with [Geneos in Brief](./guide/01-introduction/01-geneos-in-brief.md) and [About This Guide](./guide/01-introduction/03-about-this-guide.md). Then they read the guide in order.
 
 >[!IMPORTANT]
 >These guides do not show how to use the [Active Console](./reference/glossary.md#active-console). They are for the people who manage the Geneos environment.
@@ -20,9 +20,11 @@ The **guide** gives the topics in the order that you need them. The **reference*
 
   * [Geneos in Brief](./guide/01-introduction/01-geneos-in-brief.md)
 
-  * [About This Guide](./guide/01-introduction/02-about-this-guide.md)
+  * [Best Practice in Brief](./guide/01-introduction/02-best-practice-in-brief.md)
 
-  * [Getting the Tools](./guide/01-introduction/03-getting-the-tools.md)
+  * [About This Guide](./guide/01-introduction/03-about-this-guide.md)
+
+  * [Getting the Tools](./guide/01-introduction/04-getting-the-tools.md)
 
 * Install and Set Up
 
@@ -68,7 +70,9 @@ The **guide** gives the topics in the order that you need them. The **reference*
 
   * [Gateway Configuration Version Management](./guide/05-configuration/07-version-management.md)
 
-  * [Hot Standby Gateways](./guide/05-configuration/08-hot-standby.md)
+  * [Promoting Changes with a Pipeline](./guide/05-configuration/08-promotion-and-pipelines.md)
+
+  * [Hot Standby Gateways](./guide/05-configuration/09-hot-standby.md)
 
   * [Authentication and Security](./guide/03-security/02-authentication-and-security.md)
 
@@ -100,7 +104,7 @@ The guide has one version for all chapters. The version, the date, the author an
 | ------- | ---------- | ------------------------------ | ----------- |
 | 2.0     | 2026-12-10 | ITRS Professional Services (PG) | First unified edition. The earlier guides (version 1.x) are in [legacy](./legacy/). |
 
-Copyright 2026 ITRS Group. All Rights Reserved. This document is not confidential.
+Copyright 2026 ITRS Group. All Rights Reserved. This document is not company confidential.
 
 ## PDF Generation
 
@@ -137,7 +141,7 @@ make pdf PDF_TARGET=sections
 
 To remove the generated PDFs, use `make pdf-clean`.
 
-## Web Site
+## Website
 
 The guides are also published as a static web site on GitHub Pages at <https://itrs-group.github.io/geneos-best-practice/>. The site has a menu of all the guides, a list of the headings on each page, previous and next links, and links to the PDFs. It shows GitHub alerts (Note, Tip, Important, Warning and Caution) in the same way as GitHub, and it shows the Mermaid diagrams.
 
@@ -156,7 +160,7 @@ The workflow `.github/workflows/pages.yml` builds the PDFs and the site and publ
 
 ## ITRS Resources
 
-Read these guides together with the official ITRS Geneos documentation.
+Read these guides together with the ITRS Geneos product documentation.
 
 ### Documentation and Releases
 

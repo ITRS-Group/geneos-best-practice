@@ -194,6 +194,34 @@
       "Geneos Administrator",
       "Monitoring Engineer"
     ],
+    "BP-PIPE-1": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-PIPE-2": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-PIPE-3": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-PIPE-4": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-PIPE-5": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-PIPE-6": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-PIPE-7": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
     "BP-HS-1": [
       "Geneos Administrator",
       "System Administrator"
@@ -264,6 +292,10 @@
       "Monitoring Engineer"
     ],
     "BP-INC-8": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-INC-9": [
       "Geneos Administrator",
       "System Administrator"
     ],

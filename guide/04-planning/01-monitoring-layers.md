@@ -189,7 +189,7 @@ Follow these design guidelines:
 
 * **Agreed thresholds.** Agree with the business what is normal and what is not. These thresholds describe the business. You cannot take them from the technology.
 
-* **Active Times.** Use [Active Times](../../reference/glossary.md#active-time) so that Rules apply only when activity is expected, such as trading hours. Include weekends and holidays, so that a quiet period is not reported as a failure.
+* **Active Times.** Use [Active Times](../../reference/glossary.md#active-time) so that Rules apply only when activity is expected, such as business operating hours. Include weekends and holidays, so that a quiet period is not reported as a failure.
 
 * **Presentation.** Show the results to the people who use them, often in dashboards for [Viewers](../../reference/roles-and-responsibilities.md). Keep the severities meaningful. See [Severities](./04-severities.md).
 

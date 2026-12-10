@@ -17,7 +17,7 @@ A Gateway can use one of five levels of authentication. The levels range from no
 | Local users and groups | Named users that the Gateway holds, with a password each. | Small systems, and the break-glass account. |
 | Single Sign-On | Named users that an identity provider authenticates. | Production. |
 
-### Authentication Off
+### No Authentication
 
 A Gateway that has no `authentication` section does not ask users to log in. Every user who connects has full administrator access to all features. A Gateway that the `geneos` command creates starts this way, unless you add an authentication file.
 

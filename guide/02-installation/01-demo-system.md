@@ -3,7 +3,7 @@
 >[!NOTE]
 >**Audience:** Anyone new to Geneos, and Geneos Administrators and Monitoring Engineers who want a safe place to try changes. See [Roles and Responsibilities](../../reference/roles-and-responsibilities.md).
 
-The fastest way to learn Geneos is to run it. This guide shows how to build a small, separate system on one Linux server, virtual machine (VM) or Windows Subsystem for Linux 2 (WSL2) session. The build takes a few minutes. It needs no license file and does not affect any other system. Use the demo system as a laboratory. In it you can see what the guides describe, and you can test changes before you make them in a real system.
+The fastest way to learn Geneos is to run it. This guide shows how to build a small, separate system on one Linux server, virtual machine (VM) or Windows Subsystem for Linux 2 (WSL2) session. The build takes a few minutes. It needs no licence file and does not affect any other system. Use the demo system as a laboratory. In it you can see what the guides describe, and you can test changes before you make them in a real system.
 
 <a id="bp-demo-1"></a>
 >[!TIP]
@@ -13,7 +13,7 @@ The fastest way to learn Geneos is to run it. This guide shows how to build a sm
 
 The `demo` [profile](./07-profiles.md) in the `geneos` command creates these items. Look for each item when the build ends:
 
-* **Gateway.** A Gateway named `Demo Gateway`. The Gateway starts in the Geneos demo mode, which needs no license.
+* **Gateway.** A Gateway named `Demo Gateway`. The Gateway starts in the Geneos demo mode, which needs no licence.
 
 * **Netprobe.** A [Netprobe](../../reference/glossary.md#netprobe) on the same host. The Netprobe collects data about that host.
 
@@ -29,7 +29,7 @@ Make sure that you have these items before you build the system:
 
 * **A host.** A 64-bit x86 Linux server, VM or WSL2 session with a few gigabytes of free disk space and normal user access. You do not need `root`, a special account or a specific directory. The default directory is `geneos` in your home directory.
 
-* **The `geneos` program.** Install it first. See [Getting the Tools](../01-introduction/03-getting-the-tools.md).
+* **The `geneos` program.** Install it first. See [Getting the Tools](../01-introduction/04-getting-the-tools.md).
 
 * **Software source.** Use an [ITRS account](https://www.itrsgroup.com/?register=1) if the host can reach the ITRS download site. If it cannot, use release archives that you downloaded before. See [Preparing the Archives](./04-software-repository.md).
 
@@ -37,12 +37,12 @@ Make sure that you have these items before you build the system:
 
 * **Network access.** Make sure that your desktop can reach the secure port of the Gateway, 7038, and the port of the Web Dashboard, 8443. A WSL2 session normally needs no change. A server or VM can need a firewall rule. See [Host Preparation](./02-host-preparation.md).
 
-## Build It
+## Build the Demo System
 
 >[!NOTE]
 >**Large downloads and timeouts.** Step 2 downloads the packages from the ITRS site. A download stops if no data arrives for 60 seconds. To allow more time, set `ITRS_DOWNLOAD_TIMEOUT=5m` for the command. See [Preparing the Archives](./04-software-repository.md#preparing-the-archives) for more information.
 
-1. Install the `geneos` program. See [Getting the Tools](../01-introduction/03-getting-the-tools.md).
+1. Install the `geneos` program. See [Getting the Tools](../01-introduction/04-getting-the-tools.md).
 
 2. Create the demo system. With an ITRS account, `geneos` downloads the packages that it needs and asks for your password:
 
@@ -67,7 +67,7 @@ Make sure that you have these items before you build the system:
 
     The command starts the components, but a start can fail. If a component does not run, start it with `geneos start`. Follow the logs with `geneos logs -f`.
 
-## Connect to It
+## Connect to the Demo System
 
 Open the Active Console, go to *Settings* and *Connections*, and add a connection to the host that runs the Gateway. Use port 7038. The Gateway shows a Managed Entity for the host. Under it, Dataviews show CPU, memory, disks, network and processes.
 
@@ -75,7 +75,7 @@ The `geneos` command creates the certificates with a private CA. Your desktop do
 
 You can also open the Web Dashboard in a browser, at port 8443 of the same host. If you build with `--insecure`, the ports are 7039 and 8080, and `geneos` makes no certificates. Use `--insecure` only for a test that you delete after use.
 
-## Things to Try
+## Suggested Tasks
 
 A laboratory is useful only when you use it. These suggestions are in the order that you need them:
 
@@ -89,13 +89,13 @@ A laboratory is useful only when you use it. These suggestions are in the order 
 
 * **Try the commands.** Do these tasks with no risk: stop, restart and examine components, replace certificates with `geneos tls`, and upgrade a component. See [Operations and Maintenance](../06-operations/01-operations-and-maintenance.md).
 
-## Limits of the Demo
+## Limits of the Demo System
 
 Demo mode is for learning. Avoid using it to monitor a real system. The Gateway accepts only two Netprobes, and you cannot rename it. Some features are restricted. If you connect a third Netprobe, the Gateway can refuse it. To connect the third Netprobe, first disconnect the second Netprobe. The [Gateway licensing](https://docs.itrsgroup.com/docs/geneos/current/administration/gateway_licensing/index.html) documentation lists the restrictions for your version.
 
-When you need more, build a real system with a license. See [Licensing](./03-licensing.md).
+When you need more, build a real system with a licence. See [Licensing](./03-licensing.md).
 
-## Starting Again
+## Start Again
 
 You can delete a laboratory easily. Stop the components, and delete the installation directory:
 

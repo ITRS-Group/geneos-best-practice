@@ -3,7 +3,7 @@
 >[!NOTE]
 >**Audience:** Everyone. See [Roles and Responsibilities](./roles-and-responsibilities.md).
 
-This glossary gives a short description of the Geneos features and terms that the guides refer to, with a link to the official ITRS documentation for each. The descriptions are only an introduction. If they differ from the official documentation, the official documentation is correct. The links go to the `current` version of each page. Make sure that a feature is available in the Geneos version that you run.
+This glossary gives a short description of the Geneos features and terms that the guides refer to, with a link to the official ITRS documentation for each. The descriptions are a short introduction. The official documentation has the full detail, and it is the reference if a description differs. The links go to the `current` version of each page. Make sure that a feature is available in the Geneos version that you run.
 
 For an overview of how the components fit together, see [Geneos Architecture](https://docs.itrsgroup.com/docs/geneos/current/getting-started/architecture/index.html).
 
@@ -13,7 +13,7 @@ A script or program that the user supplies and that the Gateway runs in response
 
 * Official documentation: [Gateway Rules, Actions, and Alerts](https://docs.itrsgroup.com/docs/geneos/current/processing/monitoring-and-alerts/geneos_rulesactionsalerts_tr/index.html)
 
-* In this guide: [Passed as parameters to Actions and Effects](../guide/04-planning/03-entity-attributes.md#passed-as-parameters-to-actions-and-effects)
+* In this guide: [Passed as parameters to Actions and Effects](../guide/04-planning/03-entity-attributes.md#parameters-for-actions-and-effects)
 
 ## Active Console
 
@@ -109,7 +109,7 @@ The ITRS platform that a Gateway can send Geneos data to ("IAX"). The Gateway se
 
 ## Licence Daemon
 
-The Geneos component, often called `licd`, that holds the Geneos license. Gateways connect to it to get their licenses. The attribute for it is `LICENCE_DAEMON`, with the spelling that the official documentation uses.
+The Geneos component, often called `licd`, that holds the Geneos licence. Gateways connect to it to get their licences. The attribute for it is `LICENCE_DAEMON`, with the spelling that the official documentation uses.
 
 * Official documentation: [Geneos Licence Daemon](https://docs.itrsgroup.com/docs/geneos/current/administration/licence-daemon/index.html)
 
@@ -185,7 +185,7 @@ The Active Console window that shows the monitored estate. In _logical_ mode it 
 
 * Official documentation: [State tree dockable](https://docs.itrsgroup.com/docs/geneos/current/visualization/active-console/view-customization/state-tree-dockable/index.html)
 
-* In this guide: [State Tree Hierarchy](../guide/04-planning/03-entity-attributes.md#state-tree-hierarchy-in-active-console-via-the-view-path-setting)
+* In this guide: [State Tree Hierarchy](../guide/04-planning/03-entity-attributes.md#state-tree-hierarchy-from-the-view-path-setting)
 
 ## Type
 
@@ -199,7 +199,7 @@ The Active Console workspace setting (_Workspace settings_, _General_, _Viewpath
 
 * Official documentation: [State tree dockable](https://docs.itrsgroup.com/docs/geneos/current/visualization/active-console/view-customization/state-tree-dockable/index.html)
 
-* In this guide: [State Tree Hierarchy](../guide/04-planning/03-entity-attributes.md#state-tree-hierarchy-in-active-console-via-the-view-path-setting)
+* In this guide: [State Tree Hierarchy](../guide/04-planning/03-entity-attributes.md#state-tree-hierarchy-from-the-view-path-setting)
 
 ## XPath
 

@@ -524,7 +524,7 @@ ${rows}
 </table>
 <h2>Status of This Document</h2>
 <p>${escapeHtml(config.disclaimer)}</p>
-<p>The names ITRS and Geneos, and the ITRS logo, belong to ITRS Group. The authors use them to name the products that this document describes. The text is set in the Barlow font, which is available under the SIL Open Font License.</p>
+<p>The text is set in the Barlow font, which is available under the SIL Open Font License.</p>
 </section>`;
 }
 

@@ -49,7 +49,7 @@ Use a pattern that makes the role of the Gateway clear. These items are normally
 
 1. An instance number, if there is more than one Gateway for the same role.
 
-For example, `Retail_Payments_Prod_01`. Two Gateways in a [hot standby](../05-configuration/08-hot-standby.md) pair have the same Gateway name, because they are one logical Gateway.
+For example, `Retail_Payments_Prod_01`. Two Gateways in a [hot standby](../05-configuration/09-hot-standby.md) pair have the same Gateway name, because they are one logical Gateway.
 
 The instance name that you use with the `geneos` command can be different from the Gateway name that is set with `gatewayname`. Use a short instance name that is easy to type, and set the Gateway name to the full pattern.
 

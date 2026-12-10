@@ -22,7 +22,7 @@ A shared meaning for each severity lets Operators respond in the same way on eve
 | `ok`        | Checked, and within expected bounds                                  | None                                            |
 | `warning`   | Degraded, or heading for a failure, but not yet affecting service    | Look at it in normal working hours. No incident |
 | `critical`  | An actual failure, or a loss of service that is about to occur      | Act now; raise an incident                      |
-| `undefined` | Not judged, either by mistake or by choice (see [below](#undefined)) | Depends on which; see [below](#undefined)       |
+| `undefined` | Not judged, either by mistake or by choice (see [below](#the-undefined-severity)) | Depends on which; see [below](#the-undefined-severity)       |
 
 `undefined` is the starting state of every cell, before any Rule sets a severity.
 
@@ -56,7 +56,7 @@ The aim is a view that is _all green or grey in normal operations_. On this view
 
 1. **Fix the Rule**, if the threshold, delay or target is wrong, so that the item goes red only for conditions that need action.
 
-1. **Remove the severity** with the Rule, or leave the cell `undefined`, if nobody ever acts on the item. See [Undefined](#undefined).
+1. **Remove the severity** with the Rule, or leave the cell `undefined`, if nobody ever acts on the item. See [Undefined](#the-undefined-severity).
 
 1. **Snooze it**, if the condition is real and Operators must ignore it for a period, or until a change occurs.
 
@@ -82,7 +82,7 @@ A severity-based snooze can behave in an unexpected way if the severity changes 
 
 For a regular, planned window, such as a nightly batch or weekly maintenance, use [Active Times](../../reference/glossary.md#active-time) in the Rule. Avoid snoozing by hand each time.
 
-## Undefined
+## The Undefined Severity
 
 <a id="bp-sev-5"></a>
 >[!TIP]
