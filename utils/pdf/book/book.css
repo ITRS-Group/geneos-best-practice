@@ -9,6 +9,8 @@
   padding: 0;
   margin: 0;
   box-sizing: border-box;
+  /* Without ligatures the PDF keeps the text of "fi" and "fl" for search and copy after the PDF/A conversion. */
+  font-variant-ligatures: none;
 }
 
 .markdown-body a { color: #0055ff; text-decoration: none; }
@@ -112,3 +114,21 @@ table.history th:nth-child(3) { width: 34mm; }
   border-left: 5px solid #1a7f37;
   padding: 6pt 12pt;
 }
+
+/* Diagrams. The renderer sets the size of each diagram. A diagram stays on one page,
+   with its caption. */
+.markdown-body img.diagram { display: block; margin: 8pt auto 4pt auto; max-width: 100%; max-height: none; break-inside: avoid; }
+.markdown-body p:has(> img.diagram) { break-inside: avoid; margin: 0; text-align: center; }
+.markdown-body p:has(> img.diagram):has(+ p.figure-caption) { break-after: avoid; }
+.markdown-body p.figure-caption { text-align: center; font-size: 9.5pt; color: #4a5164; margin: 0 0 12pt 0; break-before: avoid; }
+.markdown-body p.figure-caption strong { color: #070032; }
+.markdown-body p.landscape-page { page: landscape; break-before: page; margin: 0; }
+.markdown-body p.landscape-page:not(:has(+ p.landscape-caption)) { break-after: page; }
+.markdown-body p.landscape-caption { page: landscape; break-after: page; }
+.markdown-body p.landscape-page > img.diagram { margin: 0 auto; }
+
+/* Table cells that must not wrap (set by the renderer). */
+.markdown-body table th.nowrap, .markdown-body table td.nowrap { white-space: nowrap; overflow-wrap: normal; }
+.markdown-body span.cross-ref { color: inherit; }
+.markdown-body table th.whole, .markdown-body table td.whole { overflow-wrap: normal; }
+.markdown-body table th.nowrap, .markdown-body table td.nowrap { width: 1%; }

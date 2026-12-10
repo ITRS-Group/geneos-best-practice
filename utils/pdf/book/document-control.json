@@ -1,0 +1,20 @@
+{
+  "version": "2.0",
+  "date": "2026-12-10",
+  "status": "In review",
+  "copyright": "Copyright 2026 ITRS Group. All Rights Reserved.",
+  "authors": [
+    "ITRS Professional Services (PG)"
+  ],
+  "source": "The Markdown files of the geneos-best-practice repository",
+  "disclaimer": "This is not an official ITRS Group publication. It is a team publication of ITRS Professional Services. Read it together with the official ITRS Geneos documentation.",
+  "confidentiality": "This document can be shared with clients and partners.",
+  "history": [
+    {
+      "version": "2.0",
+      "date": "2026-12-10",
+      "author": "ITRS Professional Services (PG)",
+      "notes": "First unified edition. It joins the guides for installation, security, planning, configuration and operations into one guide, with one version for all the chapters. The earlier guides (version 1.x) are in the legacy directory."
+    }
+  ]
+}

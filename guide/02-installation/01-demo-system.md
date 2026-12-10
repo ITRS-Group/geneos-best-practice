@@ -117,9 +117,3 @@ rm -rf ~/.config/geneos
 Then run `geneos init demo` again.
 
 If the same account manages other Geneos installations, do not delete the configuration directory. The deletion breaks those installations also. A demo installation is the same as any other installation. After you delete a real installation in this way, you cannot recover it.
-
-## Document Control
-
-| Version | Date       | Author        | Notes           |
-| ------- | ---------- | ------------- | --------------- |
-| 1.0     | 2026-12-09 | Peter Galbavy | Initial version |

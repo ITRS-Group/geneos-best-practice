@@ -299,9 +299,3 @@ The Gateway runs the `validate-setup` hook when it starts, and the `post-setup-a
 * [Writing Include Files for Distribution](./06-writing-include-files.md) - explains how to share include files between sites.
 
 * [TLS Certificates](../03-security/01-tls-certificates.md) - explains which security files you must keep out of the repository.
-
-## Document Control
-
-| Version | Date       | Author        | Notes         |
-| ------- | ---------- | ------------- | ------------- |
-| 0.1     | 2026-12-09 | Peter Galbavy | First draft   |

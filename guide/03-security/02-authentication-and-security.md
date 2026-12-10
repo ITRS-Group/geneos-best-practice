@@ -336,9 +336,3 @@ Check the Toolkit plugin first. Its settings can write a script to the host. Thi
 * [Include Files](../05-configuration/02-include-files.md): how to keep the authentication file separate.
 
 * [Demo System](../02-installation/01-demo-system.md): the laboratory system and its authentication.
-
-## Document Control
-
-| Version | Date       | Author        | Notes           |
-| ------- | ---------- | ------------- | --------------- |
-| 0.1     | 2026-12-09 | Peter Galbavy | Initial draft   |

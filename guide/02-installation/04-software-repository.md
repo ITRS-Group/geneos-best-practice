@@ -106,9 +106,3 @@ A checksum shows that an archive is complete and unchanged. The previous release
 Add each new release to the repository when you approve it. Keep the checksum file up to date. Remove the versions that no server uses. Remove a version only after you confirm that no server needs to go back to it.
 
 Update the `geneos` command when you update the rest of Geneos. Stage new versions of the `geneos` program as archives, in the same way. See [Upgrades and Releases](../06-operations/02-upgrades-and-releases.md).
-
-## Document Control
-
-| Version | Date       | Author        | Notes           |
-| ------- | ---------- | ------------- | --------------- |
-| 1.0     | 2026-12-07 | Peter Galbavy | Initial version |

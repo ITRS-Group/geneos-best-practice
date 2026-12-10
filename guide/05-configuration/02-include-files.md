@@ -345,9 +345,3 @@ The [documentation of each file](https://github.com/ITRS-Group/cordial/tree/main
 * [Hot Standby Gateways](./08-hot-standby.md): how a pair shares and synchronizes Include files.
 
 * [Monitoring Layers](../04-planning/01-monitoring-layers.md): the layers that the file names show.
-
-## Document Control
-
-| Version | Date       | Author        | Notes         |
-| ------- | ---------- | ------------- | ------------- |
-| 0.2     | 2026-12-09 | Peter Galbavy | Review against the Cordial documentation, and the unfinished sections written |

@@ -28,7 +28,7 @@ Recovery is always immediate. Only the change to a worse severity is delayed.
 
 ### Severity States
 
-The diagram shows the states of one Dataview cell and what moves it from one state to the next. "N" and "M" are the delays, counted in samples.
+[Figure 10](#figure-10) shows the states of one Dataview cell and what moves it from one state to the next. "N" and "M" are the delays, counted in samples.
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontFamily": "system-ui, -apple-system, Segoe UI, sans-serif", "fontSize": "14px", "lineColor": "#6b7280", "primaryColor": "#f3f4f6", "primaryBorderColor": "#9ca3af", "primaryTextColor": "#111827"}}}%%
@@ -53,11 +53,15 @@ stateDiagram-v2
     class Critical critical
 ```
 
+<a id="figure-10"></a>**Figure 10.** The severity states of a Dataview cell and what moves a cell between them.
+
 A cell starts as `undefined`, because no rule has set a severity yet. The route from `undefined` depends on the rule. Some rules use `undefined` as a normal answer, for example for an empty value. These rules wait the full N samples, like the route from `ok`. Other rules do not use `undefined` as a normal answer. These rules go directly to `warning` on the first bad sample. A cell is `undefined` only after a Gateway restart, and the first sample is then the best information available.
 
 ### How the Rule Decides
 
 Geneos runs the rule when the cell is updated. The rule has no memory other than the severity that it reads. This makes the rule simple. The severity is the state, and the rule asks only a few questions.
+
+[Figure 11](#figure-11) shows the questions in order:
 
 ```mermaid
 %%{init: {"theme": "neutral", "flowchart": {"curve": "basis", "nodeSpacing": 20, "rankSpacing": 25}}}%%
@@ -71,6 +75,8 @@ flowchart LR
   W -->|"critical"| N["no change"]
   W -->|"other"| D["wait N,<br/>then warning"]
 ```
+
+<a id="figure-11"></a>**Figure 11.** The questions that the escalating rule asks, in order.
 
 Each "wait, then set" is a Geneos transaction with a `delay`. The rule can run again before the delay ends and take a different path, for example because the value is now good. Then the Gateway cancels the transaction and the update does not happen. In this way, a short problem clears without an alert.
 
@@ -254,9 +260,3 @@ Keep the structure the same, because the layers of the Cordial Include files dep
 * **Delay in a transaction.** A `<delay>` has an effect only inside a `<transaction>` that has an `<update>`.
 
 After a change, test the rule on a Sampler that you can control, for example a Toolkit Sampler that prints a value from a file. Change the value to check each step. Check that the severity returns to `ok` when the value is good. Check that a short problem does not change the severity from `ok`.
-
-## Document Control
-
-| Version | Date       | Author        | Notes |
-| ------- | ---------- | ------------- | ----- |
-| 1.0     | 2026-12-07 | Peter Galbavy | Initial version. Describes the escalating rule, with textual and numeric examples. |

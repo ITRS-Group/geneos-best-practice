@@ -102,9 +102,3 @@ Check these items before you distribute an Include file. Each item says what you
 * **Attributes.** The stub group sets the attributes that your [attribute policy](../04-planning/03-entity-attributes.md) requires, as high in the hierarchy as possible.
 
 * **Priorities.** The priorities follow your [priority scheme](./02-include-files.md).
-
-## Document Control
-
-| Version | Date       | Author        | Notes                                                   |
-| ------- | ---------- | ------------- | ------------------------------------------------------- |
-| 1.0     | 2026-12-08 | Peter Galbavy | Ported from the new-guide draft and updated for Cordial |

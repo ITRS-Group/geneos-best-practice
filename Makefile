@@ -1,6 +1,5 @@
 PDF_IMAGE ?= geneos-best-practice-docs
 PDF_OUTPUT ?= pdf
-PDF_SUBDIRS ?=
 PDF_TARGET ?= all
 SITE_OUTPUT ?= site
 
@@ -13,7 +12,6 @@ pdf: pdf-image
 		--mount type=bind,source="$(CURDIR)",target=/work,readonly \
 		--mount type=bind,source="$(CURDIR)/$(PDF_OUTPUT)",target=/output \
 		--env HOME=/tmp \
-		--env PDF_SUBDIRS="$(PDF_SUBDIRS)" \
 		--env PDF_TARGET="$(PDF_TARGET)" \
 		"$(PDF_IMAGE)"
 

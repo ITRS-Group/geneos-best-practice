@@ -5,6 +5,9 @@
 
 This guide describes the tasks that you must do on a host before you install Geneos components on it.
 
+>[!IMPORTANT]
+>**Request the license files now.** The license files must be ready before the deployment starts. Do the request while you prepare the hosts: decide which server runs the Licence Daemon, ask ITRS Support for the files, and track the request until you have them. Read [Licensing](./03-licensing.md) for the steps. The demo system needs no license, but a production system does.
+
 ## User Accounts
 
 Create a new user account for Geneos. Do all the steps in this guide as that user. As is normal for UNIX/Linux user accounts, create a group with a similar name.
@@ -49,19 +52,21 @@ A typical Geneos installation contains these directories. Create them in this or
 
 * **`tls`.** This directory holds the certificates if you use Secure Communications. This is the recommended practice.
 
-The installation can start with a layout like this:
+The installation can start with the layout in [Figure 2](#figure-2):
 
 ```mermaid
-%%{ init: { 'theme': 'neutral', 'flowchart': { 'curve': 'basis' } } }%%
-flowchart TB
-  home["/opt/itrs/geneos"] ---> packages & gateway & netprobe & other[...] & tls
-  packages ---> pg[gateway] & pl(licd) & pn[netprobe] & pw[web]
-  gateway ---> gw[gateways] & gs[shared dirs]
-  gw ---> Gateway1 & Gateway2 & othergw[...]
-  netprobe ---> np[netprobes] & ns[sans] & nsh[shared dirs]
-  np ---> n1[Infra] & n2[App]
-  tls ---> geneos-chain.pem
+%%{ init: { 'theme': 'neutral', 'flowchart': { 'curve': 'basis', 'nodeSpacing': 20, 'rankSpacing': 40 } } }%%
+flowchart LR
+  home["/opt/itrs/geneos"] --> packages & gateway & netprobe & other[...] & tls
+  packages --> pg[gateway] & pl(licd) & pn[netprobe] & pw[web]
+  gateway --> gw[gateways] & gs[shared dirs]
+  gw --> Gateway1 & Gateway2 & othergw[...]
+  netprobe --> np[netprobes] & ns[sans] & nsh[shared dirs]
+  np --> n1[Infra] & n2[App]
+  tls --> geneos-chain.pem
 ```
+
+<a id="figure-2"></a>**Figure 2.** A starting layout for the Geneos directory.
 
 The rest of this guide describes the contents of each directory.
 

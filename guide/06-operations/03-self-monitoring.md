@@ -28,6 +28,8 @@ The design has these parts:
 
 * **A second, parallel Health Gateway.** A second Health Gateway has its own agents. A fault in one Health Gateway, or in its agents, does not stop all health monitoring.
 
+[Figure 13](#figure-13) shows the layout of the health monitoring with two Health Gateways:
+
 ```mermaid
 %%{ init: { 'theme': 'neutral', 'flowchart': { 'curve': 'basis' } } }%%
 flowchart LR
@@ -48,6 +50,8 @@ flowchart LR
   G -.- A1
   G -.- A2
 ```
+
+<a id="figure-13"></a>**Figure 13.** Health monitoring with two Health Gateways.
 
 <!-- CHECK: two health agents on one server. The supplied health-agent profile names the agent after the host, so a second agent needs its own name, port and Gateway list. Confirm how to build the second agent from the profile. -->
 
@@ -236,9 +240,3 @@ The agent needs the `geneos` command on its server, because the Layer 3 samplers
 * [Installing Endpoint Agents](../02-installation/06-installing-endpoints.md): how an agent joins a Gateway.
 
 * [TLS Certificates](../03-security/01-tls-certificates.md): how to keep the certificates valid.
-
-## Document Control
-
-| Version | Date       | Author        | Notes         |
-| ------- | ---------- | ------------- | ------------- |
-| 0.2     | 2026-12-09 | Peter Galbavy | Rewritten with the Health profiles and the Layer 3 Include file |

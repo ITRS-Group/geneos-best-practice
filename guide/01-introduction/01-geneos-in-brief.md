@@ -19,7 +19,7 @@ Geneos has a small number of components. Each component does one job. Learn thes
 
 * **Collection Agent.** This is a newer method to collect data. It runs with a Netprobe. This guide does not cover it yet.
 
-The arrows in the diagram show which component opens each connection.
+The arrows in [Figure 1](#figure-1) show which component opens each connection.
 
 ```mermaid
 %%{ init: { 'theme': 'neutral', 'flowchart': { 'curve': 'basis' } } }%%
@@ -29,6 +29,8 @@ flowchart LR
   GW -->|connects to| NP2["Netprobe<br/>(sensors on another server)"]
   SAN["Self-Announcing Netprobe<br/>(for example on a desktop)"] -->|connects to| GW
 ```
+
+<a id="figure-1"></a>**Figure 1.** Geneos components and the connections between them.
 
 >[!NOTE]
 >**The city comparison.** You can compare your IT estate to a city. The infrastructure (servers, networks and storage) is like the utilities of the city. The monitoring agents are like sensors in buildings. The Gateway is like the control room. It collects the readings and raises an alarm when a reading is abnormal.

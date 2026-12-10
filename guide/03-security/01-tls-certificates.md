@@ -30,6 +30,8 @@ The `geneos` command can run a private certificate authority for your Geneos env
 
 * **A trust bundle.** The file `ca-bundle.pem` holds every CA certificate that the environment trusts. It always includes the root certificate that `geneos` created. It can also include your organization's CAs and any other CA that your components must trust. The file `ca-bundle.db` is a Java truststore that `geneos` builds from it for the Java components.
 
+[Figure 4](#figure-4) shows how the certificates relate:
+
 ```mermaid
 %%{ init: { 'theme': 'neutral', 'flowchart': { 'curve': 'basis' } } }%%
 flowchart TB
@@ -40,6 +42,8 @@ flowchart TB
   B["Trust bundle, ca-bundle.pem<br/>lists the roots that clients trust,<br/>including the root certificate"]
   style B fill:#fff,stroke:#999,stroke-dasharray: 4 3
 ```
+
+<a id="figure-4"></a>**Figure 4.** How the certificates relate: the root certificate, the signing certificate and the trust bundle.
 
 ### Private Keys and Certificate Files
 
@@ -455,9 +459,3 @@ These components can use the Java default truststore, `cacerts`, instead of the 
 ## Further Reading
 
 The UK National Cyber Security Centre has a guide to [building and managing an in-house public key infrastructure](https://www.ncsc.gov.uk/collection/in-house-public-key-infrastructure). If you are new to certificates, start with its introduction to Public Key Infrastructure (PKI).
-
-## Document Control
-
-| Version | Date       | Author        | Notes |
-| ------- | ---------- | ------------- | ----- |
-| 1.0     | 2026-12-07 | Peter Galbavy | Added concepts, trust bundle, export, import, create, info and verification sections. |

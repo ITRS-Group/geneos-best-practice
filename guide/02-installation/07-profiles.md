@@ -72,9 +72,3 @@ Follow these three rules to make profiles work correctly. Apply them when you wr
 * **Put the licensing in the profile.** Set the `licdhost`, `licdport` and `licdsecure` settings of the Gateway in the profile. Then the build does not give any Gateway the wrong license location. See [Licensing](./03-licensing.md).
 
 * **Choose Transport Layer Security (TLS) one time.** A profile deploys with TLS unless you set otherwise. The profile records the choice, so a later rebuild keeps or restores it.
-
-## Document Control
-
-| Version | Date       | Author        | Notes           |
-| ------- | ---------- | ------------- | --------------- |
-| 1.0     | 2026-12-09 | Peter Galbavy | Initial version |

@@ -373,6 +373,8 @@ An unencrypted connection can expose the monitoring data. A connection from an u
 
 * **Firewall.** Allow the Netprobe port through the host firewall and the network firewalls from these Gateways only.
 
+[Figure 3](#figure-3) shows the path of a connection from the Gateways to a Netprobe:
+
 ```mermaid
 %%{ init: { 'theme': 'neutral', 'flowchart': { 'curve': 'basis' } } }%%
 flowchart LR
@@ -388,6 +390,8 @@ flowchart LR
   S -->|TLS, port 7036| FW
   FW --> NP
 ```
+
+<a id="figure-3"></a>**Figure 3.** Connections from the Gateways to a Netprobe through the firewall.
 
 If a host must run without TLS as an agreed exception, record the exception.
 
@@ -505,10 +509,6 @@ The ITRS Geneos documentation has the full details for each platform. Use these 
 
 * [Plugins that require root access](https://docs.itrsgroup.com/docs/geneos/7.12.0/security/access-controls/plug-ins-that-require-root-access/index.html): which plugins need elevated access.
 
-## Document Control
+## Source
 
 This guide is based on the *Netprobe Deployment Recommendation* (version 1.2, November 2026), a document by Chinmay Patil, ITRS Professional Services. Chinmay's document is the source of the installation recommendations, settings and checks in this guide. This guide rewrites and extends them.
-
-| Version | Date       | Author        | Notes |
-| ------- | ---------- | ------------- | ----- |
-| 1.0     | 2026-12-07 | Peter Galbavy | Initial version, based on a document by Chinmay Patil. Added the `geneos` deployment option, role guidance and best practice statements. |

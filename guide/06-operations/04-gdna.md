@@ -37,6 +37,8 @@ GDNA measures coverage from the licence data of the Licence Daemon. The Licence 
 
 GDNA is a program, `gdna`, that collects live data from one or more Licence Daemons, changes it, and saves it in a SQLite database. It then makes reports from the database. This is an extract, transform and load pipeline. The data goes to a Netprobe, and from there to a Gateway, where the dashboards and the Dataviews show it.
 
+[Figure 14](#figure-14) shows the flow of data in GDNA:
+
 ```mermaid
 %%{ init: { 'theme': 'neutral', 'flowchart': { 'curve': 'basis' } } }%%
 flowchart LR
@@ -50,6 +52,8 @@ flowchart LR
   G --> N --> GW --> W
   G -.->|"SMTP"| E
 ```
+
+<a id="figure-14"></a>**Figure 14.** The flow of data in GDNA.
 
 The unit of coverage is the **server**, and not the Netprobe. A server has a host ID. For a Windows server, GDNA uses the MAC address of the main network interface. One server often has several Netprobes, with different access rights or for different Gateways. GDNA joins them, so that you see how well the server is monitored in total, even across many Gateways.
 
@@ -317,9 +321,3 @@ As an alternative, use **Tools** and **Refactor Paths** in the Active Console, w
 * [Licensing](../02-installation/03-licensing.md): where to run the Licence Daemon that GDNA reads.
 
 * [GDNA in the Cordial repository](https://github.com/ITRS-Group/cordial/tree/main/gdna): the complete installation guide, the reports and the filters.
-
-## Document Control
-
-| Version | Date       | Author        | Notes         |
-| ------- | ---------- | ------------- | ------------- |
-| 0.1     | 2026-12-09 | Peter Galbavy | First draft   |

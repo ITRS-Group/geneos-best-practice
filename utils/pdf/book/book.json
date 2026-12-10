@@ -2,26 +2,31 @@
   "title": "Geneos Best Practice Guide",
   "subtitle": "How to plan, build and run a Geneos monitoring estate",
   "tag": "ITRS Professional Services",
-  "version": "0.1",
-  "status": "Draft for team review",
-  "authors": ["Peter Galbavy"],
-  "source": "The Markdown files of the geneos-best-practice repository",
-  "disclaimer": "This is not an official ITRS Group publication. It is a team publication of ITRS Professional Services. Read it together with the official ITRS Geneos documentation.",
-  "history": [
-    {
-      "version": "0.1",
-      "date": "2026-12-09",
-      "author": "Peter Galbavy",
-      "notes": "First combined edition. It joins the guides for installation, security, planning, configuration and operations into one book."
-    }
-  ],
   "parts": [
-    { "title": "Introduction", "dir": "guide/01-introduction" },
-    { "title": "Installation", "dir": "guide/02-installation" },
-    { "title": "Security", "dir": "guide/03-security" },
-    { "title": "Planning", "dir": "guide/04-planning" },
-    { "title": "Configuration", "dir": "guide/05-configuration" },
-    { "title": "Operations", "dir": "guide/06-operations" }
+    {
+      "title": "Introduction",
+      "dir": "guide/01-introduction"
+    },
+    {
+      "title": "Installation",
+      "dir": "guide/02-installation"
+    },
+    {
+      "title": "Security",
+      "dir": "guide/03-security"
+    },
+    {
+      "title": "Planning",
+      "dir": "guide/04-planning"
+    },
+    {
+      "title": "Configuration",
+      "dir": "guide/05-configuration"
+    },
+    {
+      "title": "Operations",
+      "dir": "guide/06-operations"
+    }
   ],
   "appendices": [
     "reference/best-practices.md",

@@ -47,10 +47,10 @@ Geneos searches a fixed list of places and stops at the first place that defines
 
 ### A Sampler on a Type
 
-When a Managed Entity or a group adds a Type, the Samplers of the Type look for a variable in this order:
+When a Managed Entity or a group adds a Type, the Samplers of the Type look for a variable in the order in [Figure 6](#figure-6):
 
 ```mermaid
-%%{ init: { 'theme': 'neutral', 'flowchart': { 'curve': 'basis' } } }%%
+%%{ init: { 'theme': 'neutral', 'flowchart': { 'curve': 'basis', 'wrappingWidth': 420, 'nodeSpacing': 30, 'rankSpacing': 30 } } }%%
 flowchart TD
   A["1. The Environment given when the Type<br/>was added to the Managed Entity or group<br/>(addTypes)"]
   B["2. A variable in the Type"]
@@ -67,14 +67,16 @@ flowchart TD
   F -->|"not defined"| G
 ```
 
+<a id="figure-6"></a>**Figure 6.** The order in which Geneos looks for a variable for a Sampler with a Type.
+
 The first place that defines the variable wins. The ITRS documentation lists the first three places for a Sampler on a Type, and then continues with the Managed Entity places. The nine worked examples in the ITRS scoping FAQ agree with this order. See [Variable Scoping and Resolution](https://docs.itrsgroup.com/docs/faq/geneos/115002983893-geneos-variable-scoping-and-resolution/index.html).
 
 ### A Sampler Directly on a Managed Entity
 
-A Sampler that is on a Managed Entity or group, without a Type, has a shorter list. The places of the Type are not searched:
+A Sampler that is on a Managed Entity or group, without a Type, has a shorter list, shown in [Figure 7](#figure-7). The places of the Type are not searched:
 
 ```mermaid
-%%{ init: { 'theme': 'neutral', 'flowchart': { 'curve': 'basis' } } }%%
+%%{ init: { 'theme': 'neutral', 'flowchart': { 'curve': 'basis', 'wrappingWidth': 420, 'nodeSpacing': 30, 'rankSpacing': 30 } } }%%
 flowchart TD
   A["1. A variable on the Managed Entity,<br/>or inherited from its groups"]
   B["2. The Environment of the Managed Entity"]
@@ -85,13 +87,15 @@ flowchart TD
   C -->|"not defined"| D
 ```
 
+<a id="figure-7"></a>**Figure 7.** The order in which Geneos looks for a variable for a Sampler with no Type.
+
 A Sampler in a Sampler Include that is still not resolved repeats the search for the place where the Sampler Include is used.
 
 A Rule finds a variable in the same order. For example, define a variable in the Environment of a Type, on a Managed Entity and in the Operating Environment, and use it in a Rule. The Rule uses the value from the Environment of the Type. <!-- CHECK: this result comes from a test of one Rule. The ITRS scoping FAQ gives the order only for Samplers and Sampler Includes. Actions are not tested. -->
 
 ### Where an Override Does Not Work
 
-Because the Type is searched before the Managed Entity, some overrides have no effect. These are the "dead ends". Geneos shows no error when you set a value in a dead end. The value is simply never used.
+Because the Type is searched before the Managed Entity, some overrides have no effect. These are the "dead ends". Geneos shows no error when you set a value in a dead end. The value is simply never used. [Figure 8](#figure-8) shows where this happens:
 
 ```mermaid
 %%{ init: { 'theme': 'neutral', 'flowchart': { 'curve': 'basis' } } }%%
@@ -120,6 +124,8 @@ flowchart LR
   MV ==>|"overrides"| ME
   ME ==>|"overrides"| OV
 ```
+
+<a id="figure-8"></a>**Figure 8.** Overrides that work, and the dead ends that have no effect.
 
 A solid arrow means that the first place overrides the second. A dotted arrow means that the first place tries to override the second and has no effect. Use this table to see all the cases:
 
@@ -220,7 +226,7 @@ An exception is an endpoint that really needs a unique set of values, such as a 
 
 ### Environment Groups and Nested Environments
 
-Geneos gives you two ways to arrange Environments. They have different purposes:
+Geneos gives you two ways to arrange Environments. They have different purposes, shown in [Figure 9](#figure-9):
 
 ```mermaid
 %%{ init: { 'theme': 'neutral', 'flowchart': { 'curve': 'basis' } } }%%
@@ -238,6 +244,8 @@ flowchart TD
     P --> C2["Child: SQLServer"]
   end
 ```
+
+<a id="figure-9"></a>**Figure 9.** Environment groups and nested Environments.
 
 * **Environment groups organize.** An environment group is a folder. It holds Environments, and it holds other environment groups. It has no variables, and it has no effect on which value a variable gets. Use groups to keep a long list of Environments in order, for example one group for each layer or for each region. The ITRS documentation says that groups improve the ease of setup management.
 
@@ -282,9 +290,3 @@ A small number of Environments, each with a clear purpose, is better than many. 
 * [Variable Scoping and Resolution](https://docs.itrsgroup.com/docs/faq/geneos/115002983893-geneos-variable-scoping-and-resolution/index.html): the ITRS article that gives the search order and nine worked examples.
 
 * [User Variables and Environments](https://docs.itrsgroup.com/docs/geneos/7.8.0/processing/gateway-administration/gateway_user_variables_and_environments/index.html): the ITRS reference for the variable types and the Environments.
-
-## Document Control
-
-| Version | Date       | Author        | Notes         |
-| ------- | ---------- | ------------- | ------------- |
-| 0.2     | 2026-12-09 | Peter Galbavy | When to use variables, scoping with dead ends, and Environments |

@@ -10,7 +10,7 @@ Monitoring Layers describe the scope and depth of monitoring in your organizatio
 
 ## The Layers
 
-Each layer builds on the layers below it. You can trust a layer only if the layers beneath it are healthy.
+Each layer builds on the layers below it. You can trust a layer only if the layers beneath it are healthy. [Figure 5](#figure-5) shows the layers.
 
 ```mermaid
 %%{init: {"theme": "base", "themeVariables": {"fontFamily": "system-ui, -apple-system, Segoe UI, sans-serif", "fontSize": "14px"}}}%%
@@ -29,6 +29,8 @@ block-beta
   class L2 mid
   class L1,L0 base
 ```
+
+<a id="figure-5"></a>**Figure 5.** The monitoring layers, from the foundation to business activity.
 
 The green layers are the platform and the infrastructure. The blue layer is the baseline that every application shares. The grey layers are specific to the applications, services and business of your organization.
 

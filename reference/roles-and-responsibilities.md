@@ -35,7 +35,7 @@ Uses the Geneos user interfaces ([Active Console](./glossary.md#active-console) 
 
 Has read-only access to the user interfaces, usually to dashboards for an application team. A Viewer cannot act on Geneos items. Most Viewers do not need to read these guides.
 
-The diagram shows how the roles relate to each other and to the Geneos Gateways.
+[Figure 15](#figure-15) shows how the roles relate to each other and to the Geneos Gateways.
 
 ```mermaid
 %%{ init: { 'theme': 'neutral', 'flowchart': { 'curve': 'basis' } } }%%
@@ -47,6 +47,8 @@ flowchart LR
   GW -->|"read-only Dataviews"| VW["Viewer"]
   OP -.->|"noisy or missing alerts"| ME
 ```
+
+<a id="figure-15"></a>**Figure 15.** How the roles relate to each other and to the Gateways.
 
 ## Responsibility Matrix
 

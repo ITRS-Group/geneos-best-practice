@@ -94,35 +94,45 @@ The **guide** gives the topics in the order that you need them. The **reference*
 
 ## Document History
 
-| Version | Date       | Authors       | Description     |
-| ------- | ---------- | ------------- | --------------- |
-| 1.0     | 2026-09-10 | Peter Galbavy | Initial release |
+The guide has one version for all chapters. The version, the date, the author and the history are in `utils/pdf/book/document-control.json`. The guides do not have their own document control tables.
+
+| Version | Date       | Author                         | Description |
+| ------- | ---------- | ------------------------------ | ----------- |
+| 2.0     | 2026-12-10 | ITRS Professional Services (PG) | First unified edition. The earlier guides (version 1.x) are in [legacy](./legacy/). |
+
+Copyright 2026 ITRS Group. All Rights Reserved. This document is not confidential.
 
 ## PDF Generation
 
-To build one PDF for each Markdown document and one combined book, run:
+To build the PDFs, run:
 
 ```shell
 make pdf
 ```
 
-The `make pdf` command writes the PDFs to `pdf/`. It uses the Barlow font, GitHub alert handling, Mermaid support and qpdf compression. Each page has the ITRS logo and the tag "ITRS Professional Services" in the header. The footer has the document title and the page number. The PDFs are a team publication, not an official ITRS Group publication, and the book says so on its cover and on its Document Control page.
+The `make pdf` command writes these files to `pdf/`:
 
-The per-file PDFs keep their Markdown base names and output structure. For example, `guide/05-configuration/02-include-files.md` becomes `pdf/guide/05-configuration/02-include-files.pdf`. A link to another Markdown file becomes a link to the matching PDF.
+* `geneos-best-practice-guide.pdf`: the whole guide.
 
-The book is `pdf/geneos-best-practice-guide.pdf`. It has a cover, a Document Control page, a one-page introduction and a table of contents with page numbers. The guides follow in order, in parts. Each part and each chapter starts on a new page, and the PDF has bookmarks for all of them. Every link between guides is an internal link to the chapter or section. The book lists the best practice index, the glossary and the roles as appendices. Change the cover text, the version, the parts and the order of the chapters in `utils/pdf/book/book.json`. The introduction is `utils/pdf/book/introduction.md`. Set `BOOK_VERSION` and `BOOK_DATE` to override the version and date.
+* `geneos-best-practice-NN-NAME.pdf`: one PDF for each part of the guide, for example `geneos-best-practice-02-installation.pdf`.
 
-To build only the book, or only the per-file PDFs, use:
+* `geneos-best-practice-reference.pdf`: the reference pages.
+
+There is no PDF for each chapter. The chapters keep the same numbers in the part PDFs and in the whole guide. A link to a chapter in another part opens the PDF of that part.
+
+The PDFs use the Barlow font, GitHub alert handling and Mermaid support. Each page has the ITRS logo and the tag "ITRS Professional Services" in the header. The footer has the title of the guide with its version, for example "Geneos Best Practice Guide v2.0 (in review)", and the page number. The PDFs are a team publication, not an official ITRS Group publication, and the cover says so. They carry a copyright notice, and they are not confidential.
+
+The whole guide has a cover, a Document Control page, a one-page introduction and a table of contents with page numbers. The guides follow in order, in parts. Each part and each chapter starts on a new page, and the PDF has bookmarks for all of them. Every link between guides is an internal link to the chapter or section. The best practice index, the glossary and the roles are the appendices. The cover text, the parts and the order of the chapters are in `utils/pdf/book/book.json`. The version, the status (for example "In review"; empty for a release), the date, the author, the copyright notice and the history are in `utils/pdf/book/document-control.json`. The introduction is `utils/pdf/book/introduction.md`. Set `BOOK_VERSION` and `BOOK_DATE` to override the version and date.
+
+A diagram is never split between two pages, and the build keeps diagrams small enough that a page break before a diagram leaves at most about a third of a page empty. A wide diagram that would be too small to read on a portrait page goes on its own landscape page.
+
+The build makes the PDFs smaller with Ghostscript and converts them to PDF/A-2b for archives. The PDF/A conversion keeps the bookmarks and the links. It removes the accessibility tags that Chrome adds.
+
+To build only the whole guide, or only the part PDFs, use:
 
 ```shell
 make book
-make pdf PDF_TARGET=files
-```
-
-The build does not include other subdirectories until they are ready for publication. To include more directories recursively in the per-file PDFs, set a colon-separated list:
-
-```shell
-make pdf PDF_SUBDIRS='guide/06-operations'
+make pdf PDF_TARGET=sections
 ```
 
 To remove the generated PDFs, use `make pdf-clean`.

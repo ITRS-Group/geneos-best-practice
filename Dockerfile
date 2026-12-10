@@ -45,6 +45,8 @@ RUN --mount=type=cache,id=docs-apt-cache,target=/var/cache/apt,sharing=locked \
         libxkbcommon0 \
         libxrandr2 \
         libxss1 \
+        ghostscript \
+        poppler-utils \
         qpdf
 
 RUN --mount=type=cache,target=/root/.npm,sharing=locked \

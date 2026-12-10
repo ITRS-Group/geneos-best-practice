@@ -28,7 +28,7 @@ The guides are for the people who work with Geneos: Geneos Administrators, Monit
 
 Each guide gives its main advice as a numbered statement, for example **BP-INC-5**. A statement is in a green box at the start of its section. A short explanation of the reason follows it. The appendix [Best Practice Index](best-practices.md) lists all the statements, with the roles that are responsible for them.
 
-Best practice is often a choice, and your estate can have good reasons to choose differently. Write down your decision when you do. This book is a draft: the page Document Control shows the version and the history.
+Best practice is often a choice, and your estate can have good reasons to choose differently. Write down your decision when you do. This book is a draft: the page Document Control shows the version and the history, and the copyright notice.
 
 ## Conventions
 

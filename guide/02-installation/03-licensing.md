@@ -3,6 +3,9 @@
 >[!NOTE]
 >**Audience:** Geneos Administrators, who obtain and deploy the license. System Administrators provide the server that the license runs on. See [Roles and Responsibilities](../../reference/roles-and-responsibilities.md).
 
+>[!IMPORTANT]
+>**Plan for the license files at the start of the project.** Getting the license files is a step in the deployment process, and the steps after it depend on it. Decide where the Licence Daemon runs, ask ITRS Support for the files, and track the request until you have them. Do this in parallel with [host preparation](./02-host-preparation.md), and in time for the installation date. A Gateway that has no license cannot do its work.
+
 A production Geneos system needs a license. Every Gateway gets its licenses from a [Licence Daemon](../../reference/glossary.md#licence-daemon) (`licd`). The Licence Daemon reads a license file that ITRS issues. This guide explains how to get that file, where to run the daemon, and what happens when the Gateway cannot reach the daemon. A [demo system](./01-demo-system.md) needs none of this.
 
 ## How Licensing Works
@@ -104,9 +107,3 @@ When ITRS Support sends a new file, replace the old file while no change is in p
 2. Restart the daemon: `geneos restart licd NAME`
 
 The import does not restart the daemon. After the restart, the connected Gateways and Netprobes reconnect and send their requests again. The Gateways use their cache while the daemon restarts, so the restart is quick and safe. Renew the license before the old license expires. Renew it when no change to the monitoring is in progress.
-
-## Document Control
-
-| Version | Date       | Author        | Notes           |
-| ------- | ---------- | ------------- | --------------- |
-| 1.0     | 2026-12-09 | Peter Galbavy | Initial version |

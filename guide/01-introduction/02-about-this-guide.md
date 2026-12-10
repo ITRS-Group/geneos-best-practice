@@ -29,6 +29,9 @@ If more than one valid approach exists, we explain the trade-offs and give a rec
 
 The guide follows the life of a Geneos installation. Read it in order the first time.
 
+>[!IMPORTANT]
+>**Request the license files early.** Every production Geneos system needs license files from ITRS, and ITRS Support issues each file for one host. The deployment cannot start until you have the files. At the start of the project, decide which server runs the Licence Daemon, ask ITRS Support for the files, and put the request in the project plan. Read [Licensing](../02-installation/03-licensing.md) for the steps.
+
 | Section | What it covers |
 | ------- | -------------- |
 | [Introduction](./01-geneos-in-brief.md) | Geneos in brief, this page, and where to get the tools |

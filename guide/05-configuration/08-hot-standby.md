@@ -15,6 +15,8 @@ A hot standby pair has two Gateways that run at the same time. One is the active
 
 The setup of a Gateway has a hot standby section. It names the primary Gateway and the secondary Gateway, with a host name and a port for each. Each Gateway reads this section to learn its own role and the address of its partner. Because the pair shares one setup, this section is the same on both servers.
 
+[Figure 12](#figure-12) shows the connections of a hot standby pair and the ports that they use:
+
 ```mermaid
 %%{ init: { 'theme': 'neutral', 'flowchart': { 'curve': 'basis' } } }%%
 flowchart LR
@@ -33,6 +35,8 @@ flowchart LR
   U -->|"7038"| P
   U -->|"7038"| S
 ```
+
+<a id="figure-12"></a>**Figure 12.** The connections and ports of a hot standby pair.
 
 ### Ports to Open
 
@@ -243,9 +247,3 @@ Use the table to choose between the two designs:
 * [Gateway Configuration Version Management](./07-version-management.md): how to keep the setup in version control.
 
 * [TLS Certificates](../03-security/01-tls-certificates.md): how to issue the certificate for the standby Gateway.
-
-## Document Control
-
-| Version | Date       | Author        | Notes         |
-| ------- | ---------- | ------------- | ------------- |
-| 0.1     | 2026-12-09 | Peter Galbavy | First draft   |

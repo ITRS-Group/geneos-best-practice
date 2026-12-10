@@ -70,6 +70,8 @@ The city comparison notes and other analogies are explanations, so keep them pla
 
 * Leave a blank line before and after every list item.
 
+* Give every diagram a numbered caption, and refer to the diagram by its number in the text before it. Put the caption on the line after the diagram, in this form: `<a id="figure-3"></a>**Figure 3.** The text of the caption.` Refer to it with `[Figure 3](#figure-3)`. The figure numbers run through the whole guide, in reading order, and do not restart in each part. The PDF build stops if a number is out of order.
+
 ## Using AI Tools
 
 AI tools help with drafting, but they can add errors. Check every command, option and claim against the product or the official documentation before you publish.
