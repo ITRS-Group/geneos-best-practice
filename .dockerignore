@@ -1,0 +1,10 @@
+.git
+.gitignore
+.github
+.markdownlint.json
+.vscode
+pdf
+site
+build
+node_modules
+**/*.pdf

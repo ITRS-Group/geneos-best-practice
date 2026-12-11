@@ -1,0 +1,365 @@
+{
+  "roles": [
+    "System Administrator",
+    "Geneos Administrator",
+    "Monitoring Engineer",
+    "Operator",
+    "Viewer"
+  ],
+  "statements": {
+    "BP-START-1": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-ATTR-1": [
+      "Monitoring Engineer",
+      "Geneos Administrator"
+    ],
+    "BP-ATTR-2": [
+      "Monitoring Engineer"
+    ],
+    "BP-ATTR-3": [
+      "Monitoring Engineer"
+    ],
+    "BP-ATTR-4": [
+      "Monitoring Engineer",
+      "Geneos Administrator"
+    ],
+    "BP-ATTR-5": [
+      "Monitoring Engineer",
+      "Geneos Administrator"
+    ],
+    "BP-ATTR-6": [
+      "Monitoring Engineer"
+    ],
+    "BP-ATTR-7": [
+      "Monitoring Engineer"
+    ],
+    "BP-ATTR-8": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-ATTR-9": [
+      "Monitoring Engineer"
+    ],
+    "BP-SEV-1": [
+      "Monitoring Engineer",
+      "Geneos Administrator"
+    ],
+    "BP-SEV-2": [
+      "Monitoring Engineer"
+    ],
+    "BP-SEV-3": [
+      "Monitoring Engineer",
+      "Operator"
+    ],
+    "BP-SEV-4": [
+      "Operator",
+      "Monitoring Engineer"
+    ],
+    "BP-SEV-5": [
+      "Monitoring Engineer"
+    ],
+    "BP-SEV-6": [
+      "Monitoring Engineer"
+    ],
+    "BP-SEV-7": [
+      "Monitoring Engineer",
+      "Geneos Administrator"
+    ],
+    "BP-SEV-8": [
+      "Monitoring Engineer",
+      "Geneos Administrator"
+    ],
+    "BP-INC-1": [
+      "Monitoring Engineer",
+      "Geneos Administrator"
+    ],
+    "BP-INC-2": [
+      "Monitoring Engineer",
+      "Geneos Administrator"
+    ],
+    "BP-INC-3": [
+      "Monitoring Engineer",
+      "Geneos Administrator"
+    ],
+    "BP-INC-4": [
+      "Monitoring Engineer",
+      "Geneos Administrator"
+    ],
+    "BP-INC-10": [
+      "Monitoring Engineer",
+      "Geneos Administrator"
+    ],
+    "BP-ENDP-1": [
+      "System Administrator",
+      "Geneos Administrator"
+    ],
+    "BP-ENDP-2": [
+      "System Administrator",
+      "Monitoring Engineer",
+      "Geneos Administrator"
+    ],
+    "BP-ENDP-3": [
+      "System Administrator",
+      "Geneos Administrator"
+    ],
+    "BP-ENDP-4": [
+      "System Administrator",
+      "Geneos Administrator"
+    ],
+    "BP-ENDP-5": [
+      "System Administrator"
+    ],
+    "BP-ENDP-6": [
+      "System Administrator",
+      "Geneos Administrator"
+    ],
+    "BP-REPO-1": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-REPO-2": [
+      "Geneos Administrator"
+    ],
+    "BP-REPO-3": [
+      "Geneos Administrator"
+    ],
+    "BP-TLS-1": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-TLS-2": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-TLS-3": [
+      "Geneos Administrator"
+    ],
+    "BP-TLS-4": [
+      "Geneos Administrator"
+    ],
+    "BP-TLS-5": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-DEMO-1": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-LIC-1": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-LIC-2": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-PROF-1": [
+      "Geneos Administrator"
+    ],
+    "BP-TLS-6": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-TLS-7": [
+      "Geneos Administrator"
+    ],
+    "BP-AUTH-1": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-AUTH-2": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-AUTH-3": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-AUTH-4": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-NSEC-1": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-VER-1": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-VER-2": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-VER-3": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-VER-4": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-PIPE-1": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-PIPE-2": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-PIPE-3": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-PIPE-4": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-PIPE-5": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-PIPE-6": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-PIPE-7": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-HS-1": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-HS-2": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-HS-3": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-HS-4": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-HS-5": [
+      "Geneos Administrator"
+    ],
+    "BP-HS-6": [
+      "Geneos Administrator"
+    ],
+    "BP-MH-1": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-MH-2": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-MH-3": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-MH-4": [
+      "Geneos Administrator"
+    ],
+    "BP-MH-5": [
+      "Geneos Administrator"
+    ],
+    "BP-AT-1": [
+      "Monitoring Engineer"
+    ],
+    "BP-AT-2": [
+      "Monitoring Engineer"
+    ],
+    "BP-AT-3": [
+      "Monitoring Engineer"
+    ],
+    "BP-VAR-1": [
+      "Monitoring Engineer"
+    ],
+    "BP-VAR-2": [
+      "Monitoring Engineer"
+    ],
+    "BP-VAR-3": [
+      "Monitoring Engineer"
+    ],
+    "BP-INC-5": [
+      "Monitoring Engineer",
+      "Geneos Administrator"
+    ],
+    "BP-INC-6": [
+      "Geneos Administrator"
+    ],
+    "BP-INC-7": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-INC-8": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-INC-9": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-GDNA-1": [
+      "Geneos Administrator"
+    ],
+    "BP-GDNA-2": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-GDNA-3": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-NAME-1": [
+      "Monitoring Engineer",
+      "Geneos Administrator"
+    ],
+    "BP-NAME-2": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-NAME-3": [
+      "Geneos Administrator",
+      "Monitoring Engineer"
+    ],
+    "BP-NAME-4": [
+      "Monitoring Engineer",
+      "Geneos Administrator"
+    ],
+    "BP-NAME-5": [
+      "Monitoring Engineer",
+      "Geneos Administrator"
+    ],
+    "BP-OPS-1": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-AUTH-5": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-UPG-1": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-UPG-2": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-UPG-3": [
+      "Geneos Administrator",
+      "System Administrator"
+    ],
+    "BP-UPG-4": [
+      "Geneos Administrator",
+      "System Administrator"
+    ]
+  }
+}
