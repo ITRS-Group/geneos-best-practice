@@ -139,7 +139,7 @@ table.history th:nth-child(3) { width: 34mm; }
 .markdown-body p:has(> a[id]:only-child:empty) { break-after: avoid; margin: 0; line-height: 0; }
 .markdown-body a[id]:empty + .markdown-alert { break-before: avoid; }
 
-/* Severity labels in the first column of a table */
+/* Severity labels: a code span that holds one severity */
 code.sev { font-weight: 600; border: 0; border-radius: 4px; padding: 0.1em 0.5em; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 code.sev-critical { background: #c62828; }
 code.sev-warning { background: #f2b705; color: #1f1f1f; }

@@ -100,6 +100,8 @@ The language after the opening fence decides how the web site shows the block.
 
 * Give every code and configuration block a language: `bash`, `console`, `xml`, `yaml`, `ini`, `cron` for crontab lines or `rule` for Geneos rule text. The web site adds a Copy button to these blocks.
 
+* A code span that holds only one severity, such as `critical`, is drawn as a colored label. Use it only for the severity, not for the same word in another meaning.
+
 * Use `text`, or no language, for text that a reader must not copy, such as a directory tree or a list of names. These blocks have no Copy button.
 
 * Start a command with `$ ` when a user types it, as in `$ geneos ls`. The web site shows the prompt but does not select or copy it, and it does not copy the lines of output that follow the command. A command that continues on the next line with `\` keeps its next line.
