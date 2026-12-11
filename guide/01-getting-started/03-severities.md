@@ -6,7 +6,7 @@
 >[!IMPORTANT]
 >Severity is the most important idea in Geneos monitoring. You must understand this chapter to get good results from Geneos. The chapters on planning, configuration and operations refer back to it. Read it before you go on.
 
-Severity is the signal that Operators act on. Every Dataview cell has a severity, and [Rules](../05-configuration/05-rules.md) set it. Operators see it, Actions and notifications act on it, and it rolls up to the [Managed Entity](../../reference/glossary.md#managed-entity). If a severity has different meanings on different Gateways, in different Include files or for different teams, Operators lose trust in it. Notifications become noise, and teams raise incidents for the wrong things.
+Severity is the signal that Operators act on. Any Dataview cell can have a severity, and [Rules](../05-configuration/05-rules.md) set it. Operators see it, Actions and notifications act on it, and it rolls up to the [Managed Entity](../../reference/glossary.md#managed-entity). Other data items, such as a Dataview or a Managed Entity, can also have a severity of their own, but this is rare. They usually take their severity from the items below them. See [Why Operators Stop Seeing Severities](#why-operators-stop-seeing-severities). If a severity has different meanings on different Gateways, in different Include files or for different teams, Operators lose trust in it. Notifications become noise, and teams raise incidents for the wrong things.
 
 Geneos monitors by exception. Operators react when the monitoring raises an exception. They treat all exceptions of the same severity in the same way. This works only if the severities have the same meaning everywhere.
 
