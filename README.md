@@ -14,7 +14,7 @@ For the best experience, read the guide on the web site: **<https://itrs-group.g
 
 The site has search, a contents drawer, light and dark themes, diagrams that you can zoom, and a copy button on each code block. It also has the Document Control and Upcoming Changes pages.
 
-New readers start with the [Introduction](./guide/01-getting-started/01-introduction.md) and [Geneos in Brief](./guide/01-getting-started/02-geneos-in-brief.md). Then they read the guide in order.
+New readers start with the Introduction and Geneos in Brief, then read the guide in order. The site has the full contents list.
 
 ## Download the PDFs
 
@@ -30,104 +30,6 @@ The PDFs have the same text as the web site. Use them to read offline or to prin
 | [Part 5: Configuration](https://github.com/ITRS-Group/geneos-best-practice/raw/main/pdf/geneos-best-practice-05-configuration.pdf) | Include files, variables, rules, version management and pipelines |
 | [Part 6: Operations](https://github.com/ITRS-Group/geneos-best-practice/raw/main/pdf/geneos-best-practice-06-operations.pdf) | Daily operation, upgrades, monitoring health and coverage |
 | [Reference](https://github.com/ITRS-Group/geneos-best-practice/raw/main/pdf/geneos-best-practice-reference.pdf) | Roles, glossary and the best practice index |
-
-## Contents
-
-The guide has six parts, in the order that you need them. The reference holds the detail.
-
-### Guide
-
-* Getting Started
-
-  * [Introduction](./guide/01-getting-started/01-introduction.md)
-
-  * [Geneos in Brief](./guide/01-getting-started/02-geneos-in-brief.md)
-
-  * [Best Practice in Brief](./guide/01-getting-started/03-best-practice-in-brief.md)
-
-  * [Getting the Tools](./guide/01-getting-started/04-getting-the-tools.md)
-
-* Installation
-
-  * [Introduction](./guide/02-installation/01-introduction.md)
-
-  * [Demo System](./guide/02-installation/02-demo-system.md)
-
-  * [Host Preparation](./guide/02-installation/03-host-preparation.md)
-
-  * [Licensing](./guide/02-installation/04-licensing.md)
-
-  * [Software Archives](./guide/02-installation/05-software-repository.md)
-
-  * [Installation of Core Components](./guide/02-installation/06-installing.md)
-
-  * [Installing Netprobes](./guide/02-installation/07-installing-endpoints.md)
-
-  * [Profiles](./guide/02-installation/08-profiles.md)
-
-* Security
-
-  * [Introduction](./guide/03-security/01-introduction.md)
-
-  * [TLS Certificates](./guide/03-security/02-tls-certificates.md)
-
-  * [Authentication](./guide/03-security/03-authentication.md)
-
-  * [Netprobe Security](./guide/03-security/04-netprobe-security.md)
-
-* Planning
-
-  * [Introduction](./guide/04-planning/01-introduction.md)
-
-  * [Monitoring Layers](./guide/04-planning/02-monitoring-layers.md)
-
-  * [Naming Conventions](./guide/04-planning/03-naming-conventions.md)
-
-  * [Entity Attributes](./guide/04-planning/04-entity-attributes.md)
-
-  * [Severities](./guide/04-planning/05-severities.md)
-
-* Configuration
-
-  * [Introduction](./guide/05-configuration/01-introduction.md)
-
-  * [Include Files](./guide/05-configuration/02-include-files.md)
-
-  * [Variables and Environments](./guide/05-configuration/03-variables-and-environments.md)
-
-  * [Active Times](./guide/05-configuration/04-active-times.md)
-
-  * [Rules](./guide/05-configuration/05-rules.md)
-
-  * [Writing Include Files for Distribution](./guide/05-configuration/06-writing-include-files.md)
-
-  * [Gateway Configuration Version Management](./guide/05-configuration/07-version-management.md)
-
-  * [Promoting Changes with a Pipeline](./guide/05-configuration/08-promotion-and-pipelines.md)
-
-  * [Hot Standby Gateways](./guide/05-configuration/09-hot-standby.md)
-
-* Operations
-
-  * [Introduction](./guide/06-operations/01-introduction.md)
-
-  * [Operations and Maintenance](./guide/06-operations/02-operations-and-maintenance.md)
-
-  * [Upgrades and Releases](./guide/06-operations/03-upgrades-and-releases.md)
-
-  * [Monitoring Health](./guide/06-operations/04-self-monitoring.md)
-
-  * [Monitoring Coverage with GDNA](./guide/06-operations/05-gdna.md)
-
-### Reference
-
-* [Roles and Responsibilities](./reference/roles-and-responsibilities.md)
-
-* [Glossary](./reference/glossary.md)
-
-* [Best Practice Index](./reference/best-practices.md)
-
-* [Author's Guide](./utils/docs/AUTHORS-GUIDE.md)
 
 ## Upcoming Changes and Earlier Editions
 
