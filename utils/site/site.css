@@ -339,3 +339,10 @@ dialog#zoom-dialog:fullscreen { width: 100vw; height: 100vh; border-radius: 0; b
 .prompt { user-select: none; -webkit-user-select: none; color: var(--muted); font-weight: 700; }
 .prompt-root { color: #cf222e; }
 html[data-theme="dark"] .prompt-root { color: #ff7b72; }
+
+/* Severity labels in the first column of a table */
+code.sev { font-weight: 600; border: 0; border-radius: 4px; padding: 0.1em 0.5em; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+code.sev-critical { background: #c62828; }
+code.sev-warning { background: #f2b705; color: #1f1f1f; }
+code.sev-ok { background: #2e7d32; }
+code.sev-undefined { background: #6b7280; }

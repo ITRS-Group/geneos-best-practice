@@ -23,7 +23,7 @@ The PDFs have the same text as the web site. Use them to read offline or to prin
 | Download | Contents | Size |
 |----------|----------|------|
 | [Whole guide](./pdf/geneos-best-practice-guide.pdf?raw=true) | All six parts and the reference | 3.7 MB |
-| [Part 1: Getting Started](./pdf/geneos-best-practice-01-getting-started.pdf?raw=true) | How to use this guide, what Geneos is, what severities mean and how to get the tools | 364 KB |
+| [Part 1: Getting Started](./pdf/geneos-best-practice-01-getting-started.pdf?raw=true) | How to use this guide, what Geneos is, what severities mean and how to get the tools | 369 KB |
 | [Part 2: Installation](./pdf/geneos-best-practice-02-installation.pdf?raw=true) | Hosts, licensing, software archives, core components and Netprobes | 716 KB |
 | [Part 3: Security](./pdf/geneos-best-practice-03-security.pdf?raw=true) | TLS certificates, authentication and Netprobe security | 502 KB |
 | [Part 4: Planning](./pdf/geneos-best-practice-04-planning.pdf?raw=true) | Monitoring layers, names, attributes and severities | 557 KB |

@@ -20,12 +20,16 @@ This guide recommends one meaning for each severity. Your organization can choos
 
 A shared meaning for each severity lets Operators respond in the same way on every Gateway. The table shows the recommended meanings.
 
-| Severity    | Meaning                                                              | Expected response                               |
-| ----------- | -------------------------------------------------------------------- | ----------------------------------------------- |
-| `ok`        | Checked, and within expected bounds                                  | None                                            |
-| `warning`   | Degraded, or heading for a failure, but not yet affecting service    | Look at it in normal working hours. No incident |
-| `critical`  | An actual failure, or a loss of service that is about to occur      | Act now; raise an incident                      |
-| `undefined` | Not judged, either by mistake or by choice (see [below](#the-undefined-severity)) | Depends on which; see [below](#the-undefined-severity)       |
+| Severity    | Value | Meaning                                                              | Expected response                               |
+| ----------- | ----- | -------------------------------------------------------------------- | ----------------------------------------------- |
+| `ok`        | 1     | Checked, and within expected bounds                                  | None                                            |
+| `warning`   | 2     | Degraded, or heading for a failure, but not yet affecting service    | Look at it in normal working hours. No incident |
+| `critical`  | 3     | An actual failure, or a loss of service that is about to occur       | Act now; raise an incident                      |
+| `undefined` | 0     | Not judged, either by mistake or by choice (see [below](#the-undefined-severity)) | Depends on which; see [below](#the-undefined-severity) |
+
+The value is the number that Rules use for the severity. Rules treat a severity as an integer, so a comparison such as `severity > ok` works. A higher number is a worse severity, except for `undefined`, which has the value 0 and means that nobody judged the item.
+
+<!-- CHECK: Database Logging stores severities with different numbers from Rules. Confirm the Database Logging values before this chapter mentions them. -->
 
 `undefined` is the starting state of every cell, before any Rule sets a severity.
 

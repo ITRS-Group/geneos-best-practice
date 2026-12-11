@@ -128,8 +128,28 @@ try {
   highlighter = null;
 }
 
+// The four Geneos severities. In the first cell of a table row, a code span that
+// holds only one of them is drawn as a colored label (the sev classes in the
+// style sheets).
+const SEVERITIES = new Set(['undefined', 'ok', 'warning', 'critical']);
+
+function severityLabels(md) {
+  md.core.ruler.push('severity_labels', (state) => {
+    const tokens = state.tokens;
+    for (let i = 1; i < tokens.length - 1; i += 1) {
+      if (tokens[i].type !== 'td_open' || tokens[i - 1].type !== 'tr_open') continue;
+      const inline = tokens[i + 1];
+      if (inline.type !== 'inline' || !inline.children) continue;
+      for (const child of inline.children) {
+        if (child.type === 'code_inline' && SEVERITIES.has(child.content)) child.attrJoin('class', `sev sev-${child.content}`);
+      }
+    }
+  });
+  return md;
+}
+
 function makeMarkdown() {
-  return new MarkdownIt({
+  return severityLabels(new MarkdownIt({
     html: true,
     highlight(code, language) {
       if (highlighter && language && highlighter.getLanguage(language)) {
@@ -141,7 +161,7 @@ function makeMarkdown() {
       }
       return '';
     },
-  });
+  }));
 }
 
 // ------------------------------------------------------------ documents
