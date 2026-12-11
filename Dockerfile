@@ -56,6 +56,7 @@ RUN --mount=type=cache,target=/root/.npm,sharing=locked \
         git+https://github.com/elliotblackburn/mdpdf.git#3.0.4 \
         @mermaid-js/mermaid-cli \
         markdown-it@14.1.0 \
+        pagefind \
         puppeteer-core@24
 
 # Barlow is used on the ITRS documentation site and licensed under the SIL OFL.

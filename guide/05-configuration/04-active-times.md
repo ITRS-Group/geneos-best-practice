@@ -124,7 +124,7 @@ A Rule can use an Active Time in two ways. They are different, and you can use b
 
 **`within activetime`.** Use it to test the time inside the Rule code. The Active Time can have a name or can be a variable:
 
-```text
+```rule
 if value > 90 then
     severity critical
 elseif value > 70 and within activetime "operational hours" then
@@ -136,7 +136,7 @@ endif
 
 With a variable, the same Rule code gives different results for each region:
 
-```text
+```rule
 if value > 90 then
     severity critical
 elseif value > 70 and within activetime $(ORDERS_ACTIVE) then
@@ -153,7 +153,7 @@ Use this method for a different threshold in and out of hours. Use the Active Ti
 >[!NOTE]
 >**Time zones in Rules.** Without the Gateway-controlled setting, the Gateway uses its own time zone to evaluate the Active Times of its Rules. Enable `gatewayControlledProbeActiveTimes`, as the previous section describes, if your Active Times use time zones. <!-- CHECK: confirm that the time zone of an Active Time applies to within activetime in Rule code, and not only to Sampler active times. -->
 
-The ITRS documentation describes these features in [Gateway Rules, Actions, and Alerts](https://docs.itrsgroup.com/docs/geneos/6.8.0/processing/monitoring-and-alerts/geneos_rulesactionsalerts_tr/index.html), and the FAQ [Apply different Active Times on a Rule that monitors cells on multiple Managed Entities](https://docs.itrsgroup.com/docs/faq/geneos/115004021825-geneos-apply-different-active-times-on-a-rule-that-monitors-cells-on-multiple-managed-entities/index.html).
+The ITRS documentation describes these features in [Gateway Rules, Actions, and Alerts](https://docs.itrsgroup.com/docs/geneos/current/processing/monitoring-and-alerts/geneos_rulesactionsalerts_tr/index.html), and the FAQ [Apply different Active Times on a Rule that monitors cells on multiple Managed Entities](https://docs.itrsgroup.com/docs/faq/geneos/115004021825-geneos-apply-different-active-times-on-a-rule-that-monitors-cells-on-multiple-managed-entities/index.html).
 
 ## Holiday Calendars
 

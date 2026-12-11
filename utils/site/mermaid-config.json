@@ -1,0 +1,12 @@
+{
+  "fontFamily": "Arial, Helvetica, sans-serif",
+  "htmlLabels": false,
+  "flowchart": {
+    "htmlLabels": false,
+    "padding": 12
+  },
+  "themeVariables": {
+    "fontFamily": "Arial, Helvetica, sans-serif",
+    "edgeLabelBackground": "#ffffff"
+  }
+}

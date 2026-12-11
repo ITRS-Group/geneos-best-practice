@@ -36,7 +36,7 @@ Store only the files that define the setup. Do not store log files, state files 
 | The hooks directory and the scripts in it | Files that hold passwords in plain text |
 | Local variable files that contain no secrets | Temporary and cache files |
 
-Certificates are not secrets, but private keys are. Refer to [TLS Certificates](../03-security/01-tls-certificates.md) for more information.
+Certificates are not secrets, but private keys are. Refer to [TLS Certificates](../03-security/02-tls-certificates.md) for more information.
 
 ## Gateway Hooks
 
@@ -294,7 +294,7 @@ geneos restart gateway NAME
 
 The Gateway runs the `validate-setup` hook when it starts, and the `post-setup-apply` hook then records the restore as a new commit. Avoid rewriting the history of the shared branch. Then the record of the problem stays in the repository.
 
-## Related Guides
+## Related Chapters
 
 * [Include Files](./02-include-files.md) - explains the files that you store in the repository.
 
@@ -304,4 +304,4 @@ The Gateway runs the `validate-setup` hook when it starts, and the `post-setup-a
 
 * [Promoting Changes with a Pipeline](./08-promotion-and-pipelines.md) - explains how to publish and promote released files from a pipeline.
 
-* [TLS Certificates](../03-security/01-tls-certificates.md) - explains which security files you must keep out of the repository.
+* [TLS Certificates](../03-security/02-tls-certificates.md) - explains which security files you must keep out of the repository.

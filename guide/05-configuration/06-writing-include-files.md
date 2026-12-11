@@ -84,7 +84,7 @@ The stub is in the site file, so the user can extend it. A group in a file with 
 
 * **Add sub-groups.** Add sub-groups that have their own attributes, such as `ENVIRONMENT`, and add Managed Entities.
 
-A Managed Entity inherits the attributes of every group above it. See [Entity Attributes](../04-planning/03-entity-attributes.md).
+A Managed Entity inherits the attributes of every group above it. See [Entity Attributes](../04-planning/04-entity-attributes.md).
 
 >[!NOTE]
 >A stub Managed Entity Group in a read-only functional file is possible, but it is not suitable. The user cannot change the file, so each extension must be a second definition in another file. The stub adds nothing. Put stubs in the writable site file. Use the functional file only for definitions that must not change.
@@ -99,6 +99,6 @@ Check these items before you distribute an Include file. Each item says what you
 
 * **Consistent names.** The Type, the Environment Group and the stub Managed Entity Group are named consistently.
 
-* **Attributes.** The stub group sets the attributes that your [attribute policy](../04-planning/03-entity-attributes.md) requires, as high in the hierarchy as possible.
+* **Attributes.** The stub group sets the attributes that your [attribute policy](../04-planning/04-entity-attributes.md) requires, as high in the hierarchy as possible.
 
 * **Priorities.** The priorities follow your [priority scheme](./02-include-files.md).

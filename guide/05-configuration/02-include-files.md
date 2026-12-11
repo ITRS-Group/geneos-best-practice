@@ -38,7 +38,7 @@ Main `gateway.setup.xml`, priority 1 (highest)
 >[!TIP]
 >**BP-INC-3:** Decide as early as possible how applications are grouped into Include files. Group related applications in one Include file to keep the number of files manageable. Consider the added complexity and the risk of misconfiguration before you use a few large Include files.
 
-Plan how to divide the configuration between Include files before you have many of them. A separate Include file for each application is simple at first. As the number of applications grows, the number of Include files can become too large to manage. Group related applications in one Include file, for example those that belong to the same team, service or technology. In a few cases, one large Include file is correct. Larger Include files bring more complexity, a bigger effect from a single mistake and more opportunity for misconfiguration. See [Layer 3 - Applications](../04-planning/01-monitoring-layers.md#layer-3---applications).
+Plan how to divide the configuration between Include files before you have many of them. A separate Include file for each application is simple at first. As the number of applications grows, the number of Include files can become too large to manage. Group related applications in one Include file, for example those that belong to the same team, service or technology. In a few cases, one large Include file is correct. Larger Include files bring more complexity, a bigger effect from a single mistake and more opportunity for misconfiguration. See [Layer 3 - Applications](../04-planning/02-monitoring-layers.md#layer-3---applications).
 
 ### Merging and Validating
 
@@ -59,7 +59,7 @@ Include file `include.xml`, priority 2
 
 After the merge, the resulting `Entity` has attributes `A=1, B=2, C=3, D=4`. `B` keeps the value from the higher priority main setup file. `D` comes from the lower priority Include file. `C` comes from the entity itself.
 
-You can also build a [Managed Entity Group](../../reference/glossary.md#managed-entity-group) hierarchy that mirrors your attributes from many Include files. Each file repeats the group path from the top. It uses group names that exactly match the attribute values, and it adds only its own groups and entities. See [Aligning the group hierarchy with the View Path](../04-planning/03-entity-attributes.md#aligning-the-group-hierarchy-with-the-view-path).
+You can also build a [Managed Entity Group](../../reference/glossary.md#managed-entity-group) hierarchy that mirrors your attributes from many Include files. Each file repeats the group path from the top. It uses group names that exactly match the attribute values, and it adds only its own groups and entities. See [Aligning the group hierarchy with the View Path](../04-planning/04-entity-attributes.md#aligning-the-group-hierarchy-with-the-view-path).
 
 This does not apply to configuration items that are not groups or folders, for example Samplers and Rules. The Gateway does not merge these items. If two files define an item with the same name in the same place in the hierarchy, the Gateway uses the higher priority definition and ignores the lower priority definition completely. To change one setting of such an item, copy the whole item to the file with the higher priority and then change it. If the same name appears in a different place, for example in a different Sampler group, the validation reports a conflicting name.
 
@@ -95,7 +95,7 @@ A functional Include file gives specific monitoring functionality, and you can s
 
 * **Self-contained.** The file defines the defaults of its own variables, as far as the function allows. A user needs only to attach its Type to Managed Entities. See [Writing Include Files for Distribution](./06-writing-include-files.md).
 
-* **One function.** The file holds one unit of function, such as the health of a server or the Geneos components. See [Monitoring Layers](../04-planning/01-monitoring-layers.md).
+* **One function.** The file holds one unit of function, such as the health of a server or the Geneos components. See [Monitoring Layers](../04-planning/02-monitoring-layers.md).
 
 * **A clear name.** The supplied names follow the pattern `SOURCE.layerN.NAME.xml`, for example `itrs.layer2.programs-and-logs.xml`. The source is `itrs`, and the layer shows the layer of monitoring. Use your own source name for your own functional files, for example `acme.layer3.trading.xml`.
 
@@ -126,7 +126,7 @@ A template is an example or a starting point for new monitoring. You copy it and
 
 ### Metadata
 
-A metadata file gives information about the structure of your estate, so that the configuration follows the real systems. A program or a script generates it, for example from a CMDB or a list of servers. It can be a local file that is reloaded, or a file that the Gateway fetches from a URL. Nobody edits it by hand, because the next run replaces the change. Put it at a priority that fits its content. For example, a generated hierarchy of groups merges with the groups that your shared files define. See [Entity Attributes](../04-planning/03-entity-attributes.md).
+A metadata file gives information about the structure of your estate, so that the configuration follows the real systems. A program or a script generates it, for example from a CMDB or a list of servers. It can be a local file that is reloaded, or a file that the Gateway fetches from a URL. Nobody edits it by hand, because the next run replaces the change. Put it at a priority that fits its content. For example, a generated hierarchy of groups merges with the groups that your shared files define. See [Entity Attributes](../04-planning/04-entity-attributes.md).
 
 ## Where Include Files Live
 
@@ -175,7 +175,7 @@ geneos includes fix --dry-run            # find broken references that have one 
 
 * **Fix.** `geneos includes fix` repairs a broken reference that has exactly one replacement with the same name. Use `--dry-run` first.
 
-Test an upgrade on a Gateway that does not monitor production, and read the update notes. A new version of a functional file can add or rename items, and your site files can refer to the old names. See [Upgrades and Releases](../06-operations/02-upgrades-and-releases.md).
+Test an upgrade on a Gateway that does not monitor production, and read the update notes. A new version of a functional file can add or rename items, and your site files can refer to the old names. See [Upgrades and Releases](../06-operations/03-upgrades-and-releases.md).
 
 A location can also be a URL. The Gateway then fetches the file from a web server. A URL suits a metadata file or a file that you distribute from a central server. See [Include Files from a URL](#include-files-from-a-url).
 
@@ -403,7 +403,7 @@ An Include file that a user can edit in the GSE is no longer the file that you d
 
 * **Avoid locking yourself out.** If no user has permission to edit the setup, the Gateway reports a critical issue and you cannot apply a setup. Test a change to the permissions with an administrator who is logged in.
 
-Read the details in the [Gateway Authentication Technical Reference](https://docs.itrsgroup.com/docs/geneos/6.7.0/security/access-controls/geneos_authentication_tr/index.html) and in the FAQ [How to configure user permissions for modifying include files only](https://docs.itrsgroup.com/docs/faq/geneos/115004022125-geneos-authentication-how-to-configure-user-permissions-for-modifying-include-files-only/index.html). See also [Authentication and Security](../03-security/02-authentication-and-security.md).
+Read the details in the [Gateway Authentication Technical Reference](https://docs.itrsgroup.com/docs/geneos/current/security/access-controls/geneos_authentication_tr/index.html) and in the FAQ [How to configure user permissions for modifying include files only](https://docs.itrsgroup.com/docs/faq/geneos/115004022125-geneos-authentication-how-to-configure-user-permissions-for-modifying-include-files-only/index.html). See also [Authentication and Security](../03-security/03-authentication.md).
 
 ## Using Include Files Well
 
@@ -411,9 +411,9 @@ These rules help the Include files in a large estate:
 
 * **Probes and Managed Entities belong to one Gateway.** Put Probes and Managed Entities only in the main setup file, in a local Include file, or in a generated file. Shared files hold groups, attributes and Types. A Managed Entity name must be unique in the whole setup, so a Managed Entity in a shared file is a conflict on every other Gateway. Virtual Probes are an exception, but the same name rules still apply.
 
-* **Use the built-in features.** Use the self-monitoring of the Gateway where you can. Configure it in the main setup file or a local file. See [Monitoring Health](../06-operations/03-self-monitoring.md).
+* **Use the built-in features.** Use the self-monitoring of the Gateway where you can. Configure it in the main setup file or a local file. See [Monitoring Health](../06-operations/04-self-monitoring.md).
 
-* **Name for XPaths and variables.** Use meaningful and consistent names for the items that appear in [XPaths](../../reference/glossary.md#xpath) or in the environment variables of Actions and Effects, for example Probes, Samplers and Types. See [Naming Conventions](../04-planning/02-naming-conventions.md).
+* **Name for XPaths and variables.** Use meaningful and consistent names for the items that appear in [XPaths](../../reference/glossary.md#xpath) or in the environment variables of Actions and Effects, for example Probes, Samplers and Types. See [Naming Conventions](../04-planning/03-naming-conventions.md).
 
 * **Put variables in Environments.** Use variables for the key settings only. See [Variables and Environments](./03-variables-and-environments.md).
 
@@ -441,7 +441,7 @@ The supplied functional files cover Layers 0 to 3. Read the documentation of eac
 
 | File | Layer | What it supplies |
 | ---- | ----- | ---------------- |
-| `itrs.layer0.foundation.xml` | 0 | The self-monitoring of the Gateway, rules for its data, history periods, persistence, settings for Self-Announcing Netprobes, and Attribute Validation. Add it to every Gateway. See [Monitoring Health](../06-operations/03-self-monitoring.md). |
+| `itrs.layer0.foundation.xml` | 0 | The self-monitoring of the Gateway, rules for its data, history periods, persistence, settings for Self-Announcing Netprobes, and Attribute Validation. Add it to every Gateway. See [Monitoring Health](../06-operations/04-self-monitoring.md). |
 | `itrs.layer1.server-health.xml` | 1 | CPU, disk, hardware and network Samplers and Rules, in one Type. |
 | `itrs.layer2.programs-and-logs.xml` | 2 | Empty `Logs`, `Processes` and Windows Services Samplers for other files to extend. |
 | `itrs.layer2.database-health.xml` | 2 | SQL toolkit Types and connections for MySQL, MariaDB, Oracle, PostgreSQL, SQL Server, SAP ASE and IBM Db2. It has no Rules. |
@@ -449,7 +449,7 @@ The supplied functional files cover Layers 0 to 3. Read the documentation of eac
 
 The [documentation of each file](https://github.com/ITRS-Group/cordial/tree/main/pkg/includes/_docs) is in the Cordial repository. Each file has a version, `v2.0.0` at the start, that is independent of the version of the `geneos` command.
 
-## Related Guides
+## Related Chapters
 
 * [Writing Include Files for Distribution](./06-writing-include-files.md): how to structure a file that other teams use.
 
@@ -459,4 +459,4 @@ The [documentation of each file](https://github.com/ITRS-Group/cordial/tree/main
 
 * [Hot Standby Gateways](./09-hot-standby.md): how a pair shares and synchronizes Include files.
 
-* [Monitoring Layers](../04-planning/01-monitoring-layers.md): the layers that the file names show.
+* [Monitoring Layers](../04-planning/02-monitoring-layers.md): the layers that the file names show.

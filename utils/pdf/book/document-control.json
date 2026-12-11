@@ -14,7 +14,7 @@
       "version": "2.0",
       "date": "2026-12-10",
       "author": "ITRS Professional Services (PG)",
-      "notes": "First unified edition. It joins the guides for installation, security, planning, configuration and operations into one guide, with one version for all the chapters. The earlier guides (version 1.x) are in the legacy directory."
+      "notes": "First unified edition. It joins the guides for installation, security, planning, configuration and operations into one guide, with one version for all the chapters. The earlier guides (version 1.x) are in the archived-guides directory."
     }
   ]
 }

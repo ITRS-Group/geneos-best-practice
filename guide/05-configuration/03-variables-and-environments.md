@@ -31,7 +31,7 @@ These practices keep the number under control:
 
 * **Keep the count small for each Type.** A Type with a long list of variables is hard to use. As a guide, if a Type needs more than about ten variables, check whether you are making one Type do the work of several. <!-- CHECK: this limit is a guideline from experience and not from the ITRS documentation. Adjust it for your estate. -->
 
-* **Give a variable one meaning.** Avoid using one variable for two purposes. Use a clear name that shows the purpose. See [Naming Conventions](../04-planning/02-naming-conventions.md).
+* **Give a variable one meaning.** Avoid using one variable for two purposes. Use a clear name that shows the purpose. See [Naming Conventions](../04-planning/03-naming-conventions.md).
 
 * **Avoid filling the Gateway with defaults.** A variable in the Operating Environment is visible everywhere, and it fills the gaps when other places do not set a value. This hides setup errors. Keep the Operating Environment for values that are really about the whole Gateway.
 
@@ -259,7 +259,7 @@ Use these points when you design the structure:
 
 * **Keep nesting shallow.** Use two or three levels. A reader must follow each level to find where a value comes from. The ITRS documentation does not set a limit on the depth.
 
-* **Use one name pattern.** A good name shows the kind of set and its value, such as `Region - Tokyo` or `Tier - Production`. See [Naming Conventions](../04-planning/02-naming-conventions.md).
+* **Use one name pattern.** A good name shows the kind of set and its value, such as `Region - Tokyo` or `Tier - Production`. See [Naming Conventions](../04-planning/03-naming-conventions.md).
 
 ### Limit the Number of Environments
 
@@ -277,16 +277,18 @@ The ITRS documentation gives no limit. These signs show that you have too many:
 
 A small number of Environments, each with a clear purpose, is better than many. Keep the Environments of the Include files that ITRS supplies read-only, and put your own values in the Environments of your site Include file.
 
-## Related Guides
+## Related Chapters
 
 * [Active Times](./04-active-times.md): how to use a variable for the hours of each region.
 
 * [Include Files](./02-include-files.md): how to share Types, Samplers and Environments between Gateways.
 
-* [Naming Conventions](../04-planning/02-naming-conventions.md): how to name variables and Environments.
+* [Naming Conventions](../04-planning/03-naming-conventions.md): how to name variables and Environments.
 
-* [Entity Attributes](../04-planning/03-entity-attributes.md): the attributes that you can use to group Managed Entities.
+* [Entity Attributes](../04-planning/04-entity-attributes.md): the attributes that you can use to group Managed Entities.
+
+## See Also
 
 * [Variable Scoping and Resolution](https://docs.itrsgroup.com/docs/faq/geneos/115002983893-geneos-variable-scoping-and-resolution/index.html): the ITRS article that gives the search order and nine worked examples.
 
-* [User Variables and Environments](https://docs.itrsgroup.com/docs/geneos/7.8.0/processing/gateway-administration/gateway_user_variables_and_environments/index.html): the ITRS reference for the variable types and the Environments.
+* [User Variables and Environments](https://docs.itrsgroup.com/docs/geneos/current/processing/gateway-administration/gateway_user_variables_and_environments/index.html): the ITRS reference for the variable types and the Environments.

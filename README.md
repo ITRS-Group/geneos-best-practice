@@ -5,7 +5,7 @@
 
 This guide shows the recommended ways to install, configure, operate and maintain [Geneos](https://www.itrsgroup.com/products/geneos). The ITRS Professional Services team wrote most of it. The team has many years of experience with Geneos.
 
-New readers start with [Geneos in Brief](./guide/01-introduction/01-geneos-in-brief.md) and [About This Guide](./guide/01-introduction/03-about-this-guide.md). Then they read the guide in order.
+New readers start with the [Introduction](./guide/01-getting-started/01-introduction.md) and [Geneos in Brief](./guide/01-getting-started/02-geneos-in-brief.md). Then they read the guide in order.
 
 >[!IMPORTANT]
 >These guides do not show how to use the [Active Console](./reference/glossary.md#active-console). They are for the people who manage the Geneos environment.
@@ -16,47 +16,59 @@ The **guide** gives the topics in the order that you need them. The **reference*
 
 ### Guide
 
-* Introduction
+* Getting Started
 
-  * [Geneos in Brief](./guide/01-introduction/01-geneos-in-brief.md)
+  * [Introduction](./guide/01-getting-started/01-introduction.md)
 
-  * [Best Practice in Brief](./guide/01-introduction/02-best-practice-in-brief.md)
+  * [Geneos in Brief](./guide/01-getting-started/02-geneos-in-brief.md)
 
-  * [About This Guide](./guide/01-introduction/03-about-this-guide.md)
+  * [Best Practice in Brief](./guide/01-getting-started/03-best-practice-in-brief.md)
 
-  * [Getting the Tools](./guide/01-introduction/04-getting-the-tools.md)
+  * [Getting the Tools](./guide/01-getting-started/04-getting-the-tools.md)
 
-* Install and Set Up
+* Installation
 
-  * [Demo System](./guide/02-installation/01-demo-system.md)
+  * [Introduction](./guide/02-installation/01-introduction.md)
 
-  * [Host Preparation](./guide/02-installation/02-host-preparation.md)
+  * [Demo System](./guide/02-installation/02-demo-system.md)
 
-  * [Licensing](./guide/02-installation/03-licensing.md)
+  * [Host Preparation](./guide/02-installation/03-host-preparation.md)
 
-  * [Software Archives](./guide/02-installation/04-software-repository.md)
+  * [Licensing](./guide/02-installation/04-licensing.md)
 
-  * [Installation of Core Components](./guide/02-installation/05-installing.md)
+  * [Software Archives](./guide/02-installation/05-software-repository.md)
 
-  * [Installing Endpoint Agents](./guide/02-installation/06-installing-endpoints.md)
+  * [Installation of Core Components](./guide/02-installation/06-installing.md)
 
-  * [Profiles](./guide/02-installation/07-profiles.md)
+  * [Installing Netprobes](./guide/02-installation/07-installing-endpoints.md)
 
-  * [TLS Certificates](./guide/03-security/01-tls-certificates.md)
+  * [Profiles](./guide/02-installation/08-profiles.md)
 
-* Plan and Design
+* Security
 
-  * [Monitoring Layers](./guide/04-planning/01-monitoring-layers.md)
+  * [Introduction](./guide/03-security/01-introduction.md)
 
-  * [Naming Conventions](./guide/04-planning/02-naming-conventions.md)
+  * [TLS Certificates](./guide/03-security/02-tls-certificates.md)
 
-  * [Entity Attributes](./guide/04-planning/03-entity-attributes.md)
+  * [Authentication](./guide/03-security/03-authentication.md)
 
-  * [Severities](./guide/04-planning/04-severities.md)
+  * [Netprobe Security](./guide/03-security/04-netprobe-security.md)
 
-* Configure
+* Planning
 
-  * [Configuration](./guide/05-configuration/01-configuration.md)
+  * [Introduction](./guide/04-planning/01-introduction.md)
+
+  * [Monitoring Layers](./guide/04-planning/02-monitoring-layers.md)
+
+  * [Naming Conventions](./guide/04-planning/03-naming-conventions.md)
+
+  * [Entity Attributes](./guide/04-planning/04-entity-attributes.md)
+
+  * [Severities](./guide/04-planning/05-severities.md)
+
+* Configuration
+
+  * [Introduction](./guide/05-configuration/01-introduction.md)
 
   * [Include Files](./guide/05-configuration/02-include-files.md)
 
@@ -74,17 +86,17 @@ The **guide** gives the topics in the order that you need them. The **reference*
 
   * [Hot Standby Gateways](./guide/05-configuration/09-hot-standby.md)
 
-  * [Authentication and Security](./guide/03-security/02-authentication-and-security.md)
+* Operations
 
-* Operate and Upgrade
+  * [Introduction](./guide/06-operations/01-introduction.md)
 
-  * [Operations and Maintenance](./guide/06-operations/01-operations-and-maintenance.md)
+  * [Operations and Maintenance](./guide/06-operations/02-operations-and-maintenance.md)
 
-  * [Upgrades and Releases](./guide/06-operations/02-upgrades-and-releases.md)
+  * [Upgrades and Releases](./guide/06-operations/03-upgrades-and-releases.md)
 
-  * [Monitoring Health](./guide/06-operations/03-self-monitoring.md)
+  * [Monitoring Health](./guide/06-operations/04-self-monitoring.md)
 
-  * [Monitoring Coverage with GDNA](./guide/06-operations/04-gdna.md)
+  * [Monitoring Coverage with GDNA](./guide/06-operations/05-gdna.md)
 
 ### Reference
 
@@ -102,7 +114,7 @@ The guide has one version for all chapters. The version, the date, the author an
 
 | Version | Date       | Author                         | Description |
 | ------- | ---------- | ------------------------------ | ----------- |
-| 2.0     | 2026-12-10 | ITRS Professional Services (PG) | First unified edition. The earlier guides (version 1.x) are in [legacy](./legacy/). |
+| 2.0     | 2026-12-10 | ITRS Professional Services (PG) | First unified edition. The earlier guides (version 1.x) are in [archived-guides](./archived-guides/). |
 
 Copyright 2026 ITRS Group. All Rights Reserved. This document is not company confidential.
 
@@ -143,7 +155,7 @@ To remove the generated PDFs, use `make pdf-clean`.
 
 ## Website
 
-The guides are also published as a static web site on GitHub Pages at <https://itrs-group.github.io/geneos-best-practice/>. The site has a menu of all the guides, a list of the headings on each page, previous and next links, and links to the PDFs. It shows GitHub alerts (Note, Tip, Important, Warning and Caution) in the same way as GitHub, and it shows the Mermaid diagrams.
+The guides are also published as a static web site on GitHub Pages at <https://itrs-group.github.io/geneos-best-practice/>. The site has a landing page with the PDF downloads, a contents drawer that you can open and close, breadcrumbs, a list of the headings on each page, previous and next links, and search. The settings menu sets the theme (system, light or dark) and the font, and it downloads the PDF of the section, the PDF of the whole guide, or the Markdown of the chapter. Each code block has a copy button. The site shows GitHub alerts (Note, Tip, Important, Warning and Caution) in the same way as the PDFs, and it shows the Mermaid diagrams, with a separate dark version of each for the dark theme. The page does not print well on paper, so a printed page tells the reader to use the PDFs.
 
 To build the site on your computer, run:
 
@@ -151,12 +163,12 @@ To build the site on your computer, run:
 make site
 ```
 
-The `make site` command writes the site to `site/`. Open `site/index.html` in a browser. If `pdf/` has PDFs from `make pdf`, the site includes them and links to them. A link to a file that is not part of the site, such as a file in `legacy`, goes to the file in the GitHub repository. The build stops with an error when a link points to a heading that does not exist.
+The `make site` command writes the site to `site/`. Open `site/index.html` in a browser. If `pdf/` has PDFs from `make pdf`, the site includes them and links to them. A link to a file that is not part of the site, such as a file in `archived-guides`, goes to the file in the GitHub repository. The build stops with an error when a link points to a heading that does not exist.
 
 The workflow `.github/workflows/pages.yml` builds the PDFs and the site and publishes them when a change reaches the `main` branch. For the first publication, set the source of GitHub Pages to "GitHub Actions" in the repository settings.
 
 >[!NOTE]
->Earlier versions of these guides are in DOC and PDF format in the [Legacy](legacy/README.md) area. The current guides are live documents. The authors update them when Geneos has new features and when they learn better ways to use Geneos.
+>Earlier versions of these guides are in DOC and PDF format in the [Archived Guides](archived-guides/README.md) area. The current guides are live documents. The authors update them when Geneos has new features and when they learn better ways to use Geneos.
 
 ## ITRS Resources
 

@@ -72,6 +72,18 @@ The city comparison notes and other analogies are explanations, so keep them pla
 
 * Give every diagram a numbered caption, and refer to the diagram by its number in the text before it. Put the caption on the line after the diagram, in this form: `<a id="figure-3"></a>**Figure 3.** The text of the caption.` Refer to it with `[Figure 3](#figure-3)`. The figure numbers run through the whole guide, in reading order, and do not restart in each part. The PDF build stops if a number is out of order.
 
+## Code Blocks
+
+The language after the opening fence decides how the web site shows the block.
+
+* Give every code and configuration block a language: `bash`, `console`, `xml`, `yaml`, `ini`, `cron` for crontab lines or `rule` for Geneos rule text. The web site adds a Copy button to these blocks.
+
+* Use `text`, or no language, for text that a reader must not copy, such as a directory tree or a list of names. These blocks have no Copy button.
+
+* Start a command with `$ ` when a user types it, as in `$ geneos ls`. The web site shows the prompt but does not select or copy it, and it does not copy the lines of output that follow the command. A command that continues on the next line with `\` keeps its next line.
+
+* To show a command that root types, use a `console` block and start the line with `# `. The web site shows the prompt in red. Do not use `# ` as a prompt in a `bash` block, where it is a comment.
+
 ## Using AI Tools
 
 AI tools help with drafting, but they can add errors. Check every command, option and claim against the product or the official documentation before you publish.

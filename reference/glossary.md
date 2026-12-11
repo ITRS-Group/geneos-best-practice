@@ -13,7 +13,7 @@ A script or program that the user supplies and that the Gateway runs in response
 
 * Official documentation: [Gateway Rules, Actions, and Alerts](https://docs.itrsgroup.com/docs/geneos/current/processing/monitoring-and-alerts/geneos_rulesactionsalerts_tr/index.html)
 
-* In this guide: [Passed as parameters to Actions and Effects](../guide/04-planning/03-entity-attributes.md#parameters-for-actions-and-effects)
+* In this guide: [Passed as parameters to Actions and Effects](../guide/04-planning/04-entity-attributes.md#parameters-for-actions-and-effects)
 
 ## Active Console
 
@@ -35,7 +35,7 @@ A name/value pair that you define in the Gateway setup and apply to particular d
 
 * Official documentation: the _Annotations_ section of [Gateway Rules, Actions, and Alerts](https://docs.itrsgroup.com/docs/geneos/current/processing/monitoring-and-alerts/geneos_rulesactionsalerts_tr/index.html)
 
-* In this guide: [BP-ATTR-3](../guide/04-planning/03-entity-attributes.md#bp-attr-3)
+* In this guide: [BP-ATTR-3](../guide/04-planning/04-entity-attributes.md#bp-attr-3)
 
 ## Attribute
 
@@ -43,7 +43,7 @@ A fixed name/value pair on a [Managed Entity](#managed-entity), a [Managed Entit
 
 * Official documentation: the _Attributes_ section of [Managed Entities and Managed Entity Groups](https://docs.itrsgroup.com/docs/geneos/current/processing/configuration/gateway_managed_entities/index.html)
 
-* In this guide: [Entity Attributes](../guide/04-planning/03-entity-attributes.md)
+* In this guide: [Entity Attributes](../guide/04-planning/04-entity-attributes.md)
 
 ## Dataview
 
@@ -57,7 +57,7 @@ A [Managed Entity](#managed-entity) that the Gateway creates automatically from 
 
 * Official documentation: [Dynamic Entities](https://docs.itrsgroup.com/docs/geneos/current/processing/configuration/dynamic_entities/index.html)
 
-* In this guide: [Dynamic Entities](../guide/04-planning/03-entity-attributes.md#dynamic-entities)
+* In this guide: [Dynamic Entities](../guide/04-planning/04-entity-attributes.md#dynamic-entities)
 
 ## Effect
 
@@ -79,7 +79,7 @@ A [Netprobe](#netprobe) that connects to a [Gateway](#gateway), instead of the G
 
 * Official documentation: [Manage floating Netprobes](https://docs.itrsgroup.com/docs/geneos/current/collection/netprobe/configuration/manage-floating-netprobes/index.html)
 
-* In this guide: [How an Endpoint Joins the Gateway](../guide/02-installation/06-installing-endpoints.md#how-an-endpoint-joins-the-gateway)
+* In this guide: [How an Endpoint Joins the Gateway](../guide/02-installation/07-installing-endpoints.md#how-an-endpoint-joins-the-gateway)
 
 ## Gateway
 
@@ -119,7 +119,7 @@ A logical group of [samplers](#sampler) on a probe. It is the main object that G
 
 * Official documentation: [Managed Entities and Managed Entity Groups](https://docs.itrsgroup.com/docs/geneos/current/processing/configuration/gateway_managed_entities/index.html)
 
-* In this guide: [Naming Conventions](../guide/04-planning/02-naming-conventions.md)
+* In this guide: [Naming Conventions](../guide/04-planning/03-naming-conventions.md)
 
 ## Managed Entity Group
 
@@ -127,7 +127,7 @@ A container in the Gateway setup for [Managed Entities](#managed-entity) and oth
 
 * Official documentation: [Managed Entities and Managed Entity Groups](https://docs.itrsgroup.com/docs/geneos/current/processing/configuration/gateway_managed_entities/index.html)
 
-* In this guide: [Aligning the group hierarchy with the View Path](../guide/04-planning/03-entity-attributes.md#aligning-the-group-hierarchy-with-the-view-path)
+* In this guide: [Aligning the group hierarchy with the View Path](../guide/04-planning/04-entity-attributes.md#aligning-the-group-hierarchy-with-the-view-path)
 
 ## Netprobe
 
@@ -161,7 +161,7 @@ A [Netprobe](#netprobe) ("SAN") that connects to a Gateway and declares its own 
 
 * Official documentation: [Manage Self-Announcing Netprobes](https://docs.itrsgroup.com/docs/geneos/current/collection/netprobe/configuration/manage-self-announcing-netprobes/index.html) and [Self-Announcing Netprobes](https://docs.itrsgroup.com/docs/geneos/current/processing/configuration/geneos_selfannounce_netprobe_tr/index.html)
 
-* In this guide: [Self-Announcing Netprobe configuration](../guide/04-planning/03-entity-attributes.md#self-announcing-netprobe-configuration)
+* In this guide: [Self-Announcing Netprobe configuration](../guide/04-planning/04-entity-attributes.md#self-announcing-netprobe-configuration)
 
 ## Severity
 
@@ -169,7 +169,7 @@ The state of a Dataview cell, set by [Rules](#rule): `undefined`, `ok`, `warning
 
 * Official documentation: the Rules sections of [Gateway Rules, Actions, and Alerts](https://docs.itrsgroup.com/docs/geneos/current/processing/monitoring-and-alerts/geneos_rulesactionsalerts_tr/index.html)
 
-* In this guide: [Severities](../guide/04-planning/04-severities.md)
+* In this guide: [Severities](../guide/04-planning/05-severities.md)
 
 ## Snooze
 
@@ -177,7 +177,7 @@ A Gateway function that temporarily removes a data item from attention. The item
 
 * Official documentation: the _Snooze commands_ section of [Gateway Commands](https://docs.itrsgroup.com/docs/geneos/current/processing/monitoring-and-alerts/geneos_commands_tr/index.html) and the FAQ [Why are severity changes on snoozed cells not reported on the Event Ticker](https://docs.itrsgroup.com/docs/faq/geneos/360019832457-geneos-active-console-why-are-severity-changes-on-snoozed-cells-not-reported-on-the-event-ticker/index.html)
 
-* In this guide: [Snooze](../guide/04-planning/04-severities.md#snooze)
+* In this guide: [Snooze](../guide/04-planning/05-severities.md#snooze)
 
 ## State Tree
 
@@ -185,7 +185,7 @@ The Active Console window that shows the monitored estate. In _logical_ mode it 
 
 * Official documentation: [State tree dockable](https://docs.itrsgroup.com/docs/geneos/current/visualization/active-console/view-customization/state-tree-dockable/index.html)
 
-* In this guide: [State Tree Hierarchy](../guide/04-planning/03-entity-attributes.md#state-tree-hierarchy-from-the-view-path-setting)
+* In this guide: [State Tree Hierarchy](../guide/04-planning/04-entity-attributes.md#state-tree-hierarchy-from-the-view-path-setting)
 
 ## Type
 
@@ -199,7 +199,7 @@ The Active Console workspace setting (_Workspace settings_, _General_, _Viewpath
 
 * Official documentation: [State tree dockable](https://docs.itrsgroup.com/docs/geneos/current/visualization/active-console/view-customization/state-tree-dockable/index.html)
 
-* In this guide: [State Tree Hierarchy](../guide/04-planning/03-entity-attributes.md#state-tree-hierarchy-from-the-view-path-setting)
+* In this guide: [State Tree Hierarchy](../guide/04-planning/04-entity-attributes.md#state-tree-hierarchy-from-the-view-path-setting)
 
 ## XPath
 
@@ -207,4 +207,4 @@ The query language that Geneos uses to select items in the live directory of mon
 
 * Official documentation: [XPath Quick Guide with Examples](https://docs.itrsgroup.com/docs/faq/geneos/115004022025-geneos-xpath-quick-guide-with-examples/index.html)
 
-* In this guide: [Fast filtering of XPath targets](../guide/04-planning/03-entity-attributes.md#fast-filtering-of-xpath-targets)
+* In this guide: [Fast filtering of XPath targets](../guide/04-planning/04-entity-attributes.md#fast-filtering-of-xpath-targets)

@@ -40,12 +40,12 @@ flowchart LR
 
 ### Ports to Open
 
-Plan the firewall rules for both Gateways. The default ports are in [Host Preparation](../02-installation/02-host-preparation.md#network-access). Use this table to see which connections a pair adds:
+Plan the firewall rules for both Gateways. The default ports are in [Host Preparation](../02-installation/03-host-preparation.md#network-access). Use this table to see which connections a pair adds:
 
 | Connection | Default Port | Notes |
 | ---------- | ------------ | ----- |
 | Primary to secondary, and secondary to primary | The Gateway port, `7038` | <!-- CHECK: confirm that the pair uses the listening port of each Gateway, and that it follows the secure or insecure setting. --> Allow both directions. Each Gateway connects to the other. |
-| Each Gateway to the Licence Daemon | `7041` | Required for both Gateways. The standby must get its licences, also when the primary has failed. See [Licensing](../02-installation/03-licensing.md). |
+| Each Gateway to the Licence Daemon | `7041` | Required for both Gateways. The standby must get its licences, also when the primary has failed. See [Licensing](../02-installation/04-licensing.md). |
 | Each Gateway to each standard Netprobe | `7036`, or the port of each Netprobe | Both Gateways connect to each Netprobe. Open the port from both Gateways. |
 | Floating and Self-Announcing Netprobes to each Gateway | `7038` | The Netprobe opens the connection. Open the port to both Gateways. |
 | Users to each Gateway | `7038` | Active Consoles and Web Servers must reach the Gateway that is active. Open the port to both Gateways. |
@@ -96,13 +96,13 @@ A standby that is not the same as its primary can fail in a way that you find on
 
 Before you start, make sure that the standby server meets these conditions:
 
-* **Same layout.** The standby server uses the same Geneos directory (the `GENEOS_HOME` directory), `/opt/itrs/geneos` in this guide, and the same operating system account as the primary server. See BP-HS-3. See [Host Preparation](../02-installation/02-host-preparation.md).
+* **Same layout.** The standby server uses the same Geneos directory (the `GENEOS_HOME` directory), `/opt/itrs/geneos` in this guide, and the same operating system account as the primary server. See BP-HS-3. See [Host Preparation](../02-installation/03-host-preparation.md).
 
 * **Ports open.** The firewall rules in the table above are in place.
 
-* **The `geneos` command.** The `geneos` command is installed. See [Getting the Tools](../01-introduction/04-getting-the-tools.md).
+* **The `geneos` command.** The `geneos` command is installed. See [Getting the Tools](../01-getting-started/04-getting-the-tools.md).
 
-* **Releases available.** The standby server can reach your [software archives](../02-installation/04-software-repository.md).
+* **Releases available.** The standby server can reach your [software archives](../02-installation/05-software-repository.md).
 
 The standby must trust the same certificates as the primary. Read the warning below before you restore.
 
@@ -162,7 +162,7 @@ Follow these steps:
 
     Use the same release version on both servers, so that the pair behaves in the same way.
 
-6. **Check the certificates.** The backup does not contain the instance certificates, because each server needs its own certificate for its own host name. With the signing bundle in place, the standby gets certificates from the same signer as the primary. If a restore created a local signing chain by mistake, import the bundle with `geneos tls import --force --file signing-bundle.pem`, and then run `geneos tls renew --force`. See [TLS Certificates](../03-security/01-tls-certificates.md).
+6. **Check the certificates.** The backup does not contain the instance certificates, because each server needs its own certificate for its own host name. With the signing bundle in place, the standby gets certificates from the same signer as the primary. If a restore created a local signing chain by mistake, import the bundle with `geneos tls import --force --file signing-bundle.pem`, and then run `geneos tls renew --force`. See [TLS Certificates](../03-security/02-tls-certificates.md).
 
 7. **Start the standby Gateway and check it.** Start it and read the log:
 
@@ -198,7 +198,7 @@ geneos deploy san -D /opt/itrs/geneos --start \
     -g GW1:7038 -g GW2:7038
 ```
 
-For a standard Netprobe, add both Gateways to the list of trusted Gateways on the endpoint instead. See [Installing Endpoint Agents](../02-installation/06-installing-endpoints.md).
+For a standard Netprobe, add both Gateways to the list of trusted Gateways on the endpoint instead. See [Installing Netprobes](../02-installation/07-installing-endpoints.md).
 
 ## Use a Pool of Gateways for Many Self-Announcing Netprobes
 
@@ -236,16 +236,16 @@ Use the table to choose between the two designs:
 
 <!-- CHECK: floating Netprobes in a pool. A Floating Netprobe needs a matching entry on the Gateway. Confirm that the shared setup must hold every entry, and how floating tokens in the Licence Daemon are counted across the pool. -->
 
-## Related Guides
+## Related Chapters
 
-* [Host Preparation](../02-installation/02-host-preparation.md): the ports and the directory layout for both servers.
+* [Host Preparation](../02-installation/03-host-preparation.md): the ports and the directory layout for both servers.
 
-* [Licensing](../02-installation/03-licensing.md): where to run the Licence Daemon for a pair.
+* [Licensing](../02-installation/04-licensing.md): where to run the Licence Daemon for a pair.
 
-* [Installing Endpoint Agents](../02-installation/06-installing-endpoints.md): how an endpoint joins a Gateway.
+* [Installing Netprobes](../02-installation/07-installing-endpoints.md): how an endpoint joins a Gateway.
 
 * [Include Files](./02-include-files.md): the Include files that the pair shares.
 
 * [Gateway Configuration Version Management](./07-version-management.md): how to keep the setup in version control.
 
-* [TLS Certificates](../03-security/01-tls-certificates.md): how to issue the certificate for the standby Gateway.
+* [TLS Certificates](../03-security/02-tls-certificates.md): how to issue the certificate for the standby Gateway.

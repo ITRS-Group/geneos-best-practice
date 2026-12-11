@@ -10,217 +10,221 @@ This index lists every numbered best practice statement in the guides, grouped b
 
 ## Getting Started
 
-1. Use the `geneos` command in the `cordial` archive to manage Geneos components on traditional Linux server environments. ([BP-START-1](../guide/01-introduction/04-getting-the-tools.md#bp-start-1))
+1. Use the `geneos` command in the `cordial` archive to manage Geneos components on traditional Linux server environments. ([BP-START-1](../guide/01-getting-started/04-getting-the-tools.md#bp-start-1))
 
    _Roles: Geneos Administrator, System Administrator_
 
 ## Demo System
 
-1. Keep a separate demo system. Test every new configuration and every upgrade there before you make the change in production. ([BP-DEMO-1](../guide/02-installation/01-demo-system.md#bp-demo-1))
+1. Keep a separate demo system. Test every new configuration and every upgrade there before you make the change in production. ([BP-DEMO-1](../guide/02-installation/02-demo-system.md#bp-demo-1))
 
    _Roles: Geneos Administrator, Monitoring Engineer_
 
 ## Licensing
 
-1. Run the Licence Daemon on the server of the standby Gateway or on a standalone server. Avoid running it on the server of the primary Gateway. Point both Gateways of a pair at the same daemon. ([BP-LIC-1](../guide/02-installation/03-licensing.md#bp-lic-1))
+1. Run the Licence Daemon on the server of the standby Gateway or on a standalone server. Avoid running it on the server of the primary Gateway. Point both Gateways of a pair at the same daemon. ([BP-LIC-1](../guide/02-installation/04-licensing.md#bp-lic-1))
 
    _Roles: Geneos Administrator, System Administrator_
 
-2. Monitor the licence connection, the days remaining and the grace period on every Gateway. Treat a loss of the Licence Daemon as an incident, and resolve it inside the grace period. ([BP-LIC-2](../guide/02-installation/03-licensing.md#bp-lic-2))
+2. Monitor the licence connection, the days remaining and the grace period on every Gateway. Treat a loss of the Licence Daemon as an incident, and resolve it inside the grace period. ([BP-LIC-2](../guide/02-installation/04-licensing.md#bp-lic-2))
 
    _Roles: Geneos Administrator, Monitoring Engineer_
 
 ## Software Archives
 
-1. Avoid letting a production server download software from the Internet. Stage, check and record every archive in a local repository before you need it, and install only from the repository. ([BP-REPO-1](../guide/02-installation/04-software-repository.md#bp-repo-1))
+1. Avoid letting a production server download software from the Internet. Stage, check and record every archive in a local repository before you need it, and install only from the repository. ([BP-REPO-1](../guide/02-installation/05-software-repository.md#bp-repo-1))
 
    _Roles: Geneos Administrator, System Administrator_
 
-2. Check every archive against a recorded checksum when it enters the repository, keep the previous release for rollback, and install only the versions that you approve. ([BP-REPO-2](../guide/02-installation/04-software-repository.md#bp-repo-2))
+2. Decide once whether your Netprobes use the bundled Java runtime, keep the matching archive form in the repository, and set `--jre` or the `jre` profile key to say so. ([BP-REPO-2](../guide/02-installation/05-software-repository.md#bp-repo-2))
+
+   _Roles: Geneos Administrator_
+
+3. Check every archive against a recorded checksum when it enters the repository, keep the previous release for rollback, and install only the versions that you approve. ([BP-REPO-3](../guide/02-installation/05-software-repository.md#bp-repo-3))
 
    _Roles: Geneos Administrator_
 
 ## Profiles
 
-1. Define each standard deployment as a profile in a profiles file under version control. Deploy with the profile, not by hand. Change the profile, not the individual servers. ([BP-PROF-1](../guide/02-installation/07-profiles.md#bp-prof-1))
+1. Define each standard deployment as a profile in a profiles file under version control. Deploy with the profile, not by hand. Change the profile, not the individual servers. ([BP-PROF-1](../guide/02-installation/08-profiles.md#bp-prof-1))
 
    _Roles: Geneos Administrator_
 
 ## Installing Endpoint Agents
 
-1. Run every Netprobe as an operating system service, under a dedicated account that has no extra privileges. The service then starts when the server starts and restarts after a failure. ([BP-ENDP-1](../guide/02-installation/06-installing-endpoints.md#bp-endp-1))
+1. Run every Netprobe as an operating system service, under a dedicated account that has no extra privileges. The service then starts when the server starts and restarts after a failure. ([BP-ENDP-1](../guide/02-installation/07-installing-endpoints.md#bp-endp-1))
 
    _Roles: System Administrator, Geneos Administrator_
 
-2. Before installation, agree the access that the Netprobe service account needs for the Samplers that will run on the host. Give the account that access and no more. ([BP-ENDP-2](../guide/02-installation/06-installing-endpoints.md#bp-endp-2))
+2. Before installation, agree the access that the Netprobe service account needs for the Samplers that will run on the host. Give the account that access and no more. ([BP-ENDP-2](../guide/02-installation/07-installing-endpoints.md#bp-endp-2))
 
    _Roles: System Administrator, Monitoring Engineer, Geneos Administrator_
 
-3. Install each Netprobe version in its own directory. Run the Netprobe through a fixed path that you change at upgrade. Then a rollback needs only one change. ([BP-ENDP-3](../guide/02-installation/06-installing-endpoints.md#bp-endp-3))
+3. Install each Netprobe version in its own directory. Run the Netprobe through a fixed path that you change at upgrade. Then a rollback needs only one change. ([BP-ENDP-3](../guide/02-installation/07-installing-endpoints.md#bp-endp-3))
 
    _Roles: System Administrator, Geneos Administrator_
 
-4. Run each Netprobe in secure mode with TLS 1.2 or later. Accept connections only from your Gateways. Use a firewall rule and the trusted Gateway list of the Netprobe. ([BP-ENDP-4](../guide/02-installation/06-installing-endpoints.md#bp-endp-4))
+4. Run each Netprobe in secure mode with TLS 1.2 or later. Accept connections only from your Gateways. Use a firewall rule and the trusted Gateway list of the Netprobe. ([BP-ENDP-4](../guide/02-installation/07-installing-endpoints.md#bp-endp-4))
 
    _Roles: System Administrator, Geneos Administrator_
 
-5. Choose one method to keep the logs of each Netprobe: the Netprobe rollover with an archive script, or an external tool such as `logrotate`. Avoid using both. ([BP-ENDP-5](../guide/02-installation/06-installing-endpoints.md#bp-endp-5))
+5. Choose one method to keep the logs of each Netprobe: the Netprobe rollover with an archive script, or an external tool such as `logrotate`. Avoid using both. ([BP-ENDP-5](../guide/02-installation/07-installing-endpoints.md#bp-endp-5))
 
    _Roles: System Administrator_
 
-6. Test that each Netprobe restarts automatically after a failure. Record how you installed each endpoint, so that you can upgrade and support it later. ([BP-ENDP-6](../guide/02-installation/06-installing-endpoints.md#bp-endp-6))
+6. Test that each Netprobe restarts automatically after a failure. Record how you installed each endpoint, so that you can upgrade and support it later. ([BP-ENDP-6](../guide/02-installation/07-installing-endpoints.md#bp-endp-6))
 
    _Roles: System Administrator, Geneos Administrator_
 
 ## TLS Certificates
 
-1. Use certificates that follow your organization's certificate policy. Use your organization's Certificate Authority (CA) if one is available, and the private CA of the `geneos` command if it is not. Avoid a mixture without a record of which instances use which. ([BP-TLS-1](../guide/03-security/01-tls-certificates.md#bp-tls-1))
+1. Use certificates that follow your organization's certificate policy. Use your organization's Certificate Authority (CA) if one is available, and the private CA of the `geneos` command if it is not. Avoid a mixture without a record of which instances use which. ([BP-TLS-1](../guide/03-security/02-tls-certificates.md#bp-tls-1))
 
    _Roles: Geneos Administrator, System Administrator_
 
-2. Protect private keys. Give access to a key only to the account that runs the component. Protect every backup and export that contains a key. ([BP-TLS-2](../guide/03-security/01-tls-certificates.md#bp-tls-2))
+2. Protect private keys. Give access to a key only to the account that runs the component. Protect every backup and export that contains a key. ([BP-TLS-2](../guide/03-security/02-tls-certificates.md#bp-tls-2))
 
    _Roles: Geneos Administrator, System Administrator_
 
-3. Renew certificates before they expire, and use the staged renewal workflow for production instances. Monitor certificate expiry so that you find a problem before a connection fails. ([BP-TLS-3](../guide/03-security/01-tls-certificates.md#bp-tls-3))
+3. Renew certificates before they expire, and use the staged renewal workflow for production instances. Monitor certificate expiry so that you find a problem before a connection fails. ([BP-TLS-3](../guide/03-security/02-tls-certificates.md#bp-tls-3))
 
    _Roles: Geneos Administrator_
 
-4. Keep one trust bundle for the environment, add each CA to it with `geneos tls import --roots-only`, and run `geneos tls sync` after each change. ([BP-TLS-4](../guide/03-security/01-tls-certificates.md#bp-tls-4))
+4. Keep one trust bundle for the environment, add each CA to it with `geneos tls import --roots-only`, and run `geneos tls sync` after each change. ([BP-TLS-4](../guide/03-security/02-tls-certificates.md#bp-tls-4))
 
    _Roles: Geneos Administrator_
 
-5. Keep certificate verification on. If you must switch it off, do it for single instances, as a recorded and temporary exception. ([BP-TLS-5](../guide/03-security/01-tls-certificates.md#bp-tls-5))
+5. Keep certificate verification on. If you must switch it off, do it for single instances, as a recorded and temporary exception. ([BP-TLS-5](../guide/03-security/02-tls-certificates.md#bp-tls-5))
 
    _Roles: Geneos Administrator, System Administrator_
 
-6. Use private keys that have no password. Geneos does not support a private key that a password protects, so protect each key file with file permissions instead. ([BP-TLS-6](../guide/03-security/01-tls-certificates.md#bp-tls-6))
+6. Use private keys that have no password. Geneos does not support a private key that a password protects, so protect each key file with file permissions instead. ([BP-TLS-6](../guide/03-security/02-tls-certificates.md#bp-tls-6))
 
    _Roles: Geneos Administrator, System Administrator_
 
-7. In automation, give the PFX password to `geneos` through an environment variable, and not as plain text on the command line. Get the value from a protected secret store. ([BP-TLS-7](../guide/03-security/01-tls-certificates.md#bp-tls-7))
+7. In automation, give the PFX password to `geneos` through an environment variable, and not as plain text on the command line. Get the value from a protected secret store. ([BP-TLS-7](../guide/03-security/02-tls-certificates.md#bp-tls-7))
 
    _Roles: Geneos Administrator_
 
 ## Authentication
 
-1. Enable authentication in every production Gateway, and replace or remove the catch-all `generic` administrator user before the Gateway starts to monitor production. Give each person a named user, or use Single Sign-On. ([BP-AUTH-1](../guide/03-security/02-authentication-and-security.md#bp-auth-1))
+1. Enable authentication in every production Gateway, and replace or remove the catch-all `generic` administrator user before the Gateway starts to monitor production. Give each person a named user, or use Single Sign-On. ([BP-AUTH-1](../guide/03-security/03-authentication.md#bp-auth-1))
 
    _Roles: Geneos Administrator, System Administrator_
 
-2. Use Single Sign-On for named users in production, where your organization has an identity provider. Grant access through roles, and not to individual users. ([BP-AUTH-2](../guide/03-security/02-authentication-and-security.md#bp-auth-2))
+2. Use Single Sign-On for named users in production, where your organization has an identity provider. Grant access through roles, and not to individual users. ([BP-AUTH-2](../guide/03-security/03-authentication.md#bp-auth-2))
 
    _Roles: Geneos Administrator, System Administrator_
 
-3. If your policy allows it, keep one local administrator account for emergencies, even when you use Single Sign-On. Protect its password, monitor its use, and test it regularly. ([BP-AUTH-3](../guide/03-security/02-authentication-and-security.md#bp-auth-3))
+3. If your policy allows it, keep one local administrator account for emergencies, even when you use Single Sign-On. Protect its password, monitor its use, and test it regularly. ([BP-AUTH-3](../guide/03-security/03-authentication.md#bp-auth-3))
 
    _Roles: Geneos Administrator, System Administrator_
 
-4. Define one role for each Geneos role in your organization. Give each role the least access that it needs, and give the role to people through user groups and role properties. ([BP-AUTH-4](../guide/03-security/02-authentication-and-security.md#bp-auth-4))
+4. Define one role for each Geneos role in your organization. Give each role the least access that it needs, and give the role to people through user groups and role properties. ([BP-AUTH-4](../guide/03-security/03-authentication.md#bp-auth-4))
 
    _Roles: Geneos Administrator, Monitoring Engineer_
 
-5. For each program that connects to a Gateway without a person, make a separate local read-only user that does not use SSO. Give each user its own long, random password. Avoid sharing one account between programs. ([BP-AUTH-5](../guide/03-security/02-authentication-and-security.md#bp-auth-5))
+5. For each program that connects to a Gateway without a person, make a separate local read-only user that does not use SSO. Give each user its own long, random password. Avoid sharing one account between programs. ([BP-AUTH-5](../guide/03-security/03-authentication.md#bp-auth-5))
 
    _Roles: Geneos Administrator, System Administrator_
 
 ## Netprobe Security
 
-1. Set a password for commands on each Netprobe, and avoid the `-nopassword` option except in a demo or a laboratory. ([BP-NSEC-1](../guide/03-security/02-authentication-and-security.md#bp-nsec-1))
+1. Set a password for commands on each Netprobe, and avoid the `-nopassword` option except in a demo or a laboratory. ([BP-NSEC-1](../guide/03-security/04-netprobe-security.md#bp-nsec-1))
 
    _Roles: Geneos Administrator, System Administrator_
 
 ## Naming Conventions
 
-1. Choose one name pattern for each kind of item, write it down, and use it for every item of that kind. Use plain ASCII characters, avoid spaces in names that leave Geneos or that people type, and avoid changeable information, such as a version, a date or a person, in a name. ([BP-NAME-1](../guide/04-planning/02-naming-conventions.md#bp-name-1))
+1. Choose one name pattern for each kind of item, write it down, and use it for every item of that kind. Use plain ASCII characters, avoid spaces in names that leave Geneos or that people type, and avoid changeable information, such as a version, a date or a person, in a name. ([BP-NAME-1](../guide/04-planning/03-naming-conventions.md#bp-name-1))
 
    _Roles: Monitoring Engineer, Geneos Administrator_
 
-2. Name each Gateway after its role, and not after its host, so that the name stays the same if you move the Gateway to a different server. Use the same Gateway name on both Gateways of a hot standby pair. ([BP-NAME-2](../guide/04-planning/02-naming-conventions.md#bp-name-2))
+2. Name each Gateway after its role, and not after its host, so that the name stays the same if you move the Gateway to a different server. Use the same Gateway name on both Gateways of a hot standby pair. ([BP-NAME-2](../guide/04-planning/03-naming-conventions.md#bp-name-2))
 
    _Roles: Geneos Administrator, Monitoring Engineer_
 
-3. Name each [Netprobe](glossary.md#netprobe) after its host and its function, with the port if a host has more than one Netprobe with the same function. Keep the Netprobe name different from the name of the Managed Entity. ([BP-NAME-3](../guide/04-planning/02-naming-conventions.md#bp-name-3))
+3. Name each [Netprobe](glossary.md#netprobe) after its host and its function, with the port if a host has more than one Netprobe with the same function. Keep the Netprobe name different from the name of the Managed Entity. ([BP-NAME-3](../guide/04-planning/03-naming-conventions.md#bp-name-3))
 
    _Roles: Geneos Administrator, Monitoring Engineer_
 
-4. Give each Managed Entity one name pattern that is unique across the whole estate, and put the environment, location and other facts in attributes instead of in the name. ([BP-NAME-4](../guide/04-planning/02-naming-conventions.md#bp-name-4))
+4. Give each Managed Entity one name pattern that is unique across the whole estate, and put the environment, location and other facts in attributes instead of in the name. ([BP-NAME-4](../guide/04-planning/03-naming-conventions.md#bp-name-4))
 
    _Roles: Monitoring Engineer, Geneos Administrator_
 
-5. To override an item from another Include file, such as a Sampler or a Rule, give your item the same name and put it at the same path through the groups. Avoid using the same name for a different item at a different path. ([BP-NAME-5](../guide/04-planning/02-naming-conventions.md#bp-name-5))
+5. To override an item from another Include file, such as a Sampler or a Rule, give your item the same name and put it at the same path through the groups. Avoid using the same name for a different item at a different path. ([BP-NAME-5](../guide/04-planning/03-naming-conventions.md#bp-name-5))
 
    _Roles: Monitoring Engineer, Geneos Administrator_
 
 ## Attributes
 
-1. Use attributes to label, group and filter Managed Entities, and avoid relying on wildcard matching of entity names. ([BP-ATTR-1](../guide/04-planning/03-entity-attributes.md#bp-attr-1))
+1. Use attributes to label, group and filter Managed Entities, and avoid relying on wildcard matching of entity names. ([BP-ATTR-1](../guide/04-planning/04-entity-attributes.md#bp-attr-1))
 
    _Roles: Monitoring Engineer, Geneos Administrator_
 
-2. Set attributes at the highest level possible (Managed Entity Groups or Dynamic Mapping Groups) to ensure consistency and reduce repetitive configuration. ([BP-ATTR-2](../guide/04-planning/03-entity-attributes.md#bp-attr-2))
+2. Set attributes at the highest level possible (Managed Entity Groups or Dynamic Mapping Groups) to ensure consistency and reduce repetitive configuration. ([BP-ATTR-2](../guide/04-planning/04-entity-attributes.md#bp-attr-2))
 
    _Roles: Monitoring Engineer_
 
-3. Avoid overloading entities with too many attributes; use only those that are relevant for labeling, grouping, and filtering. Use Annotations for additional name/value pairs needed for Actions and Effects. ([BP-ATTR-3](../guide/04-planning/03-entity-attributes.md#bp-attr-3))
+3. Avoid overloading entities with too many attributes; use only those that are relevant for labeling, grouping, and filtering. Use Annotations for additional name/value pairs needed for Actions and Effects. ([BP-ATTR-3](../guide/04-planning/04-entity-attributes.md#bp-attr-3))
 
    _Roles: Monitoring Engineer_
 
-4. Keep attribute names in all **CAPITALS**, using only plain ASCII letters, digits and underscores (not dashes or spaces), to ensure consistency and ease of use across your Geneos estate. ([BP-ATTR-4](../guide/04-planning/03-entity-attributes.md#bp-attr-4))
+4. Keep attribute names in all **CAPITALS**, using only plain ASCII letters, digits and underscores (not dashes or spaces), to ensure consistency and ease of use across your Geneos estate. ([BP-ATTR-4](../guide/04-planning/04-entity-attributes.md#bp-attr-4))
 
    _Roles: Monitoring Engineer, Geneos Administrator_
 
-5. Use `ENVIRONMENT`, `LOCATION` and `CATEGORY` attributes for all entities to ensure consistent classification and easier management across your Geneos estate. ([BP-ATTR-5](../guide/04-planning/03-entity-attributes.md#bp-attr-5))
+5. Use `ENVIRONMENT`, `LOCATION` and `CATEGORY` attributes for all entities to ensure consistent classification and easier management across your Geneos estate. ([BP-ATTR-5](../guide/04-planning/04-entity-attributes.md#bp-attr-5))
 
    _Roles: Monitoring Engineer, Geneos Administrator_
 
-6. Consider using `SUBCATEGORY`, `APPLICATION`, `COMPONENT` and `SUBCOMPONENT` attributes for a more detailed classification of entities, if they show meaningful distinctions in your environment. Do not leave gaps between levels, other than the absence of `APPLICATION` for infrastructure. ([BP-ATTR-6](../guide/04-planning/03-entity-attributes.md#bp-attr-6))
+6. Consider using `SUBCATEGORY`, `APPLICATION`, `COMPONENT` and `SUBCOMPONENT` attributes for a more detailed classification of entities, if they show meaningful distinctions in your environment. Do not leave gaps between levels, other than the absence of `APPLICATION` for infrastructure. ([BP-ATTR-6](../guide/04-planning/04-entity-attributes.md#bp-attr-6))
 
    _Roles: Monitoring Engineer_
 
-7. Set `APPLICATION` for every entity that monitors a specific program or service (Layer 2 and above) and leave it unset for infrastructure entities; do not invent placeholder values. ([BP-ATTR-7](../guide/04-planning/03-entity-attributes.md#bp-attr-7))
+7. Set `APPLICATION` for every entity that monitors a specific program or service (Layer 2 and above) and leave it unset for infrastructure entities; do not invent placeholder values. ([BP-ATTR-7](../guide/04-planning/04-entity-attributes.md#bp-attr-7))
 
    _Roles: Monitoring Engineer_
 
-8. Set the `requiredAttributes` variable to the minimum attribute set your policy requires, and act on the Attribute Validation results so that every entity conforms. ([BP-ATTR-8](../guide/04-planning/03-entity-attributes.md#bp-attr-8))
+8. Set the `requiredAttributes` variable to the minimum attribute set your policy requires, and act on the Attribute Validation results so that every entity conforms. ([BP-ATTR-8](../guide/04-planning/04-entity-attributes.md#bp-attr-8))
 
    _Roles: Geneos Administrator, Monitoring Engineer_
 
-9. Build the Managed Entity Group hierarchy to mirror your View Path, one attribute level per group level in a fixed order, naming each group after the value of its primary attribute, setting attributes as high as possible, and giving all sibling groups the same attribute names. ([BP-ATTR-9](../guide/04-planning/03-entity-attributes.md#bp-attr-9))
+9. Build the Managed Entity Group hierarchy to mirror your View Path, one attribute level per group level in a fixed order, naming each group after the value of its primary attribute, setting attributes as high as possible, and giving all sibling groups the same attribute names. ([BP-ATTR-9](../guide/04-planning/04-entity-attributes.md#bp-attr-9))
 
    _Roles: Monitoring Engineer_
 
 ## Severities
 
-1. Define one meaning and one expected response for each severity across your whole estate, write it down, and apply it identically in every Include file. ([BP-SEV-1](../guide/04-planning/04-severities.md#bp-sev-1))
+1. Define one meaning and one expected response for each severity across your whole estate, write it down, and apply it identically in every Include file. ([BP-SEV-1](../guide/04-planning/05-severities.md#bp-sev-1))
 
    _Roles: Monitoring Engineer, Geneos Administrator_
 
-2. Set `critical` only for a condition that the person who receives it can act on and must act on. Use `warning` for anything that is useful to know but does not need immediate action. ([BP-SEV-2](../guide/04-planning/04-severities.md#bp-sev-2))
+2. Set `critical` only for a condition that the person who receives it can act on and must act on. Use `warning` for anything that is useful to know but does not need immediate action. ([BP-SEV-2](../guide/04-planning/05-severities.md#bp-sev-2))
 
    _Roles: Monitoring Engineer_
 
-3. Aim for an all green or grey view in normal operations. Treat every `critical` or `warning` that nobody actions as a defect to fix, tune, remove or snooze, and not as normal. ([BP-SEV-3](../guide/04-planning/04-severities.md#bp-sev-3))
+3. Aim for an all green or grey view in normal operations. Treat every `critical` or `warning` that nobody actions as a defect to fix, tune, remove or snooze, and not as normal. ([BP-SEV-3](../guide/04-planning/05-severities.md#bp-sev-3))
 
    _Roles: Monitoring Engineer, Operator_
 
-4. Use snooze, with a time limit or a condition chosen to match the reason, for anything that Operators must ignore for a period or until a change occurs. Record why and who snoozed it, and review snoozes regularly so that nobody uses them to hide problems. ([BP-SEV-4](../guide/04-planning/04-severities.md#bp-sev-4))
+4. Use snooze, with a time limit or a condition chosen to match the reason, for anything that Operators must ignore for a period or until a change occurs. Record why and who snoozed it, and review snoozes regularly so that nobody uses them to hide problems. ([BP-SEV-4](../guide/04-planning/05-severities.md#bp-sev-4))
 
    _Roles: Operator, Monitoring Engineer_
 
-5. Decide for each Dataview whether positive confirmation is needed. Set `ok` where it is, leave cells `undefined` where only exceptions matter, and monitor explicitly for checks that could fail silently so that `undefined` does not hide a failure. ([BP-SEV-5](../guide/04-planning/04-severities.md#bp-sev-5))
+5. Decide for each Dataview whether positive confirmation is needed. Set `ok` where it is, leave cells `undefined` where only exceptions matter, and monitor explicitly for checks that could fail silently so that `undefined` does not hide a failure. ([BP-SEV-5](../guide/04-planning/05-severities.md#bp-sev-5))
 
    _Roles: Monitoring Engineer_
 
-6. Escalate in steps with delays, from `warning` to `critical`, for conditions that can clear on their own. Go straight to `critical` only for conditions that are a failure when first seen. ([BP-SEV-6](../guide/04-planning/04-severities.md#bp-sev-6))
+6. Escalate in steps with delays, from `warning` to `critical`, for conditions that can clear on their own. Go straight to `critical` only for conditions that are a failure when first seen. ([BP-SEV-6](../guide/04-planning/05-severities.md#bp-sev-6))
 
    _Roles: Monitoring Engineer_
 
-7. Keep severity independent of business priority, and use attributes or Annotations to carry how important the entity is. ([BP-SEV-7](../guide/04-planning/04-severities.md#bp-sev-7))
+7. Keep severity independent of business priority, and use attributes or Annotations to carry how important the entity is. ([BP-SEV-7](../guide/04-planning/05-severities.md#bp-sev-7))
 
    _Roles: Monitoring Engineer, Geneos Administrator_
 
-8. Avoid mapping Geneos severities directly to Information Technology Infrastructure Library (ITIL) priorities. Pass the severity and the entity's attributes to your IT Service Management (ITSM) tool and let it derive impact, urgency and priority. ([BP-SEV-8](../guide/04-planning/04-severities.md#bp-sev-8))
+8. Avoid mapping Geneos severities directly to Information Technology Infrastructure Library (ITIL) priorities. Pass the severity and the entity's attributes to your IT Service Management (ITSM) tool and let it derive impact, urgency and priority. ([BP-SEV-8](../guide/04-planning/05-severities.md#bp-sev-8))
 
    _Roles: Monitoring Engineer, Geneos Administrator_
 
@@ -340,19 +344,19 @@ This index lists every numbered best practice statement in the guides, grouped b
 
 ## Upgrades and Releases
 
-1. Use one symbolic base version for each stage, for example `active_test` and `active_prod`. Install a release once, test it on the test base, and then move the production base to the same release. ([BP-UPG-1](../guide/06-operations/02-upgrades-and-releases.md#bp-upg-1))
+1. Use one symbolic base version for each stage, for example `active_test` and `active_prod`. Install a release once, test it on the test base, and then move the production base to the same release. ([BP-UPG-1](../guide/06-operations/03-upgrades-and-releases.md#bp-upg-1))
 
    _Roles: Geneos Administrator, System Administrator_
 
-2. Before you change production, read the release notes and the upgrade notes, take a backup of the instances, and write down the release that you have now. Protect production instances so that a command that is too wide stops. ([BP-UPG-2](../guide/06-operations/02-upgrades-and-releases.md#bp-upg-2))
+2. Before you change production, read the release notes and the upgrade notes, take a backup of the instances, and write down the release that you have now. Protect production instances so that a command that is too wide stops. ([BP-UPG-2](../guide/06-operations/03-upgrades-and-releases.md#bp-upg-2))
 
    _Roles: Geneos Administrator, System Administrator_
 
-3. Upgrade in this order: the test system, the Licence Daemons, the Gateways, and then the Netprobes. For a hot standby pair, upgrade the standby Gateway first. Upgrade one group at a time, and check the result before the next group. ([BP-UPG-3](../guide/06-operations/02-upgrades-and-releases.md#bp-upg-3))
+3. Upgrade in this order: the test system, the Licence Daemons, the Gateways, and then the Netprobes. For a hot standby pair, upgrade the standby Gateway first. Upgrade one group at a time, and check the result before the next group. ([BP-UPG-3](../guide/06-operations/03-upgrades-and-releases.md#bp-upg-3))
 
    _Roles: Geneos Administrator, System Administrator_
 
-4. Keep the previous release installed until the new release has run without problems for an agreed period. To go back, move the base version to the previous release. ([BP-UPG-4](../guide/06-operations/02-upgrades-and-releases.md#bp-upg-4))
+4. Keep the previous release installed until the new release has run without problems for an agreed period. To go back, move the base version to the previous release. ([BP-UPG-4](../guide/06-operations/03-upgrades-and-releases.md#bp-upg-4))
 
    _Roles: Geneos Administrator, System Administrator_
 
@@ -384,42 +388,42 @@ This index lists every numbered best practice statement in the guides, grouped b
 
 ## Monitoring Health
 
-1. Monitor Geneos with a separate Health Gateway, on a different server from the Gateways that it watches. Use at least two independent Health Gateways, each with its own agents, and place them on different servers. ([BP-MH-1](../guide/06-operations/03-self-monitoring.md#bp-mh-1))
+1. Monitor Geneos with a separate Health Gateway, on a different server from the Gateways that it watches. Use at least two independent Health Gateways, each with its own agents, and place them on different servers. ([BP-MH-1](../guide/06-operations/04-self-monitoring.md#bp-mh-1))
 
    _Roles: Geneos Administrator, System Administrator_
 
-2. Treat every Netprobe that is not connected as an alert. Avoid hiding it, snoozing it for a long time, or letting the Gateway forget it. Keep a list of the agents that you expect, and alert on any that are missing. ([BP-MH-2](../guide/06-operations/03-self-monitoring.md#bp-mh-2))
+2. Treat every Netprobe that is not connected as an alert. Avoid hiding it, snoozing it for a long time, or letting the Gateway forget it. Keep a list of the agents that you expect, and alert on any that are missing. ([BP-MH-2](../guide/06-operations/04-self-monitoring.md#bp-mh-2))
 
    _Roles: Geneos Administrator, Monitoring Engineer_
 
-3. Monitor each Gateway as a process and as a server. Check the CPU and memory of the Gateway process, the CPU, memory, disk and network of the server, and the load statistics of the Gateway. ([BP-MH-3](../guide/06-operations/03-self-monitoring.md#bp-mh-3))
+3. Monitor each Gateway as a process and as a server. Check the CPU and memory of the Gateway process, the CPU, memory, disk and network of the server, and the load statistics of the Gateway. ([BP-MH-3](../guide/06-operations/04-self-monitoring.md#bp-mh-3))
 
    _Roles: Geneos Administrator, System Administrator_
 
-4. Act on the Gateway self-monitoring alerts for the licence, the hot standby pair, the database connection and the connections to other systems. Avoid removing or lowering them. ([BP-MH-4](../guide/06-operations/03-self-monitoring.md#bp-mh-4))
+4. Act on the Gateway self-monitoring alerts for the licence, the hot standby pair, the database connection and the connections to other systems. Avoid removing or lowering them. ([BP-MH-4](../guide/06-operations/04-self-monitoring.md#bp-mh-4))
 
    _Roles: Geneos Administrator_
 
-5. Deploy the Health Gateways and agents with the supplied profiles, from a profiles file under version control. Rebuild the agent profile each time that you add or remove a Geneos instance on a server. ([BP-MH-5](../guide/06-operations/03-self-monitoring.md#bp-mh-5))
+5. Deploy the Health Gateways and agents with the supplied profiles, from a profiles file under version control. Rebuild the agent profile each time that you add or remove a Geneos instance on a server. ([BP-MH-5](../guide/06-operations/04-self-monitoring.md#bp-mh-5))
 
    _Roles: Geneos Administrator_
 
 ## Operations
 
-1. Protect every production instance with `geneos protect`, and use `--dry-run` before any command that matches more than one instance. ([BP-OPS-1](../guide/06-operations/01-operations-and-maintenance.md#bp-ops-1))
+1. Protect every production instance with `geneos protect`, and use `--dry-run` before any command that matches more than one instance. ([BP-OPS-1](../guide/06-operations/02-operations-and-maintenance.md#bp-ops-1))
 
    _Roles: Geneos Administrator, System Administrator_
 
 ## Monitoring Coverage (GDNA)
 
-1. Run GDNA against every Licence Daemon in your estate, and review the missing coverage at a regular time. Give one person the task to close each gap. ([BP-GDNA-1](../guide/06-operations/04-gdna.md#bp-gdna-1))
+1. Run GDNA against every Licence Daemon in your estate, and review the missing coverage at a regular time. Give one person the task to close each gap. ([BP-GDNA-1](../guide/06-operations/05-gdna.md#bp-gdna-1))
 
    _Roles: Geneos Administrator_
 
-2. Prepare the Licence Daemon before you install GDNA. Start it with the detailed report option, and, for release 7.8.0 or later, give it the public key of GDNA. ([BP-GDNA-2](../guide/06-operations/04-gdna.md#bp-gdna-2))
+2. Prepare the Licence Daemon before you install GDNA. Start it with the detailed report option, and, for release 7.8.0 or later, give it the public key of GDNA. ([BP-GDNA-2](../guide/06-operations/05-gdna.md#bp-gdna-2))
 
    _Roles: Geneos Administrator, System Administrator_
 
-3. Run GDNA on a server that is not one of the production Gateway servers, and connect it to the Health Gateway. Install it with Docker if you can. Test each step by hand before you run it as a service. ([BP-GDNA-3](../guide/06-operations/04-gdna.md#bp-gdna-3))
+3. Run GDNA on a server that is not one of the production Gateway servers, and connect it to the Health Gateway. Install it with Docker if you can. Test each step by hand before you run it as a service. ([BP-GDNA-3](../guide/06-operations/05-gdna.md#bp-gdna-3))
 
    _Roles: Geneos Administrator, System Administrator_

@@ -182,7 +182,7 @@ function resolveLink(href, doc, ctx) {
   if (target) {
     const abs = path.resolve(path.dirname(doc.abs), target);
     targetDoc = ctx.byPath.get(abs);
-    if (!targetDoc) return { drop: `not in the book: ${href}` };
+    if (!targetDoc) return { drop: `not in the guide: ${href}` };
   }
 
   // In the PDF of one section, a chapter of another section is another file.
@@ -512,8 +512,6 @@ function documentControlHtml(config, date, sectionTitle) {
 <tr><th>Copyright</th><td>${escapeHtml(config.copyright)}</td></tr>
 <tr><th>Confidentiality</th><td>${escapeHtml(config.confidentiality)}</td></tr>
 <tr><th>Authors</th><td>${config.authors.map(escapeHtml).join(', ')}</td></tr>
-<tr><th>Team</th><td>${escapeHtml(config.tag)}</td></tr>
-<tr><th>Source</th><td>${escapeHtml(config.source)}</td></tr>
 </table>
 <h2>Document History</h2>
 <table class="history">
@@ -526,6 +524,21 @@ ${rows}
 <p>${escapeHtml(config.disclaimer)}</p>
 <p>The text is set in the Barlow font, which is available under the SIL Open Font License.</p>
 </section>`;
+}
+
+// The Upcoming Changes page of the web site, from TODO.md, for the front of the PDF.
+function upcomingChangesHtml(root) {
+  const file = path.join(root, 'TODO.md');
+  if (!fs.existsSync(file)) return '';
+  const text = fs.readFileSync(file, 'utf8')
+    .replace(/^# .*\n/, '')
+    .split('\n')
+    .filter((line) => !line.startsWith('>'))
+    .join('\n');
+  const body = new MarkdownIt({ html: false, linkify: false }).render(text)
+    .replace(/<table>/g, '<table class="history">')
+    .replace(/<h2>/g, '<h2>');
+  return `<section class="front">\n<h1 class="front-title">Upcoming Changes</h1>\n${body}</section>`;
 }
 
 function tocHtml(entries, pages) {
@@ -556,8 +569,8 @@ async function buildBook(rootArg, output, selected) {
     kind: 'front',
     key: 'c-introduction',
     source: introSource,
-    h1: 'About This Book',
-    title: 'About This Book',
+    h1: 'About This Guide',
+    title: 'About This Guide',
     explicit: new Set(),
     headings: [],
     warnings: [],
@@ -619,7 +632,7 @@ async function buildBook(rootArg, output, selected) {
     addSection(addChapter(doc, label));
   }
 
-  // Fail on links to headings that do not exist in the book.
+  // Fail on links to headings that do not exist in the guide.
   const missing = [];
   for (const check of ctx.checks) {
     const ids = new Set(check.doc.headings.map((heading) => heading.slug));
@@ -641,10 +654,10 @@ async function buildBook(rootArg, output, selected) {
     let body;
     if (selected) {
       const chosen = sections.filter((item) => item.section === selected).map((item) => item.html);
-      body = [cover, documentControlHtml(config, date, sectionTitle), tocHtml(toc.filter((entry) => entry.section === selected), pages), ...chosen].join('\n');
+      body = [cover, documentControlHtml(config, date, sectionTitle), upcomingChangesHtml(root), tocHtml(toc.filter((entry) => entry.section === selected), pages), ...chosen].join('\n');
     } else {
       const html = sections.map((item) => item.html);
-      body = [cover, documentControlHtml(config, date), html[0], tocHtml(toc, pages), ...html.slice(1)].join('\n');
+      body = [cover, documentControlHtml(config, date), upcomingChangesHtml(root), html[0], tocHtml(toc, pages), ...html.slice(1)].join('\n');
     }
     return htmlPage(selected ? `${config.title} - ${sectionTitle}` : config.title, css, body);
   };

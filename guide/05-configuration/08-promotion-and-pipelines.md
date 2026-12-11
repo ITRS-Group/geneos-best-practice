@@ -360,7 +360,7 @@ The Gateway writes nothing to its log if the web server is not available at a re
 
 * Compare the version that each Gateway reports with the version in the manifest, and alert on a Gateway that runs a different version after the reload window. See [BP-VER-2](./07-version-management.md#bp-ver-2).
 
-## Related Guides
+## Related Chapters
 
 * [Include Files from a URL](./02-include-files.md#include-files-from-a-url) - explains the remote files, the cache and the reload.
 
@@ -370,4 +370,4 @@ The Gateway writes nothing to its log if the web server is not available at a re
 
 * [Hot Standby Gateways](./09-hot-standby.md) - explains how to load a change on a pair.
 
-* [Upgrades and Releases](../06-operations/02-upgrades-and-releases.md) - explains how to upgrade the software.
+* [Upgrades and Releases](../06-operations/03-upgrades-and-releases.md) - explains how to upgrade the software.

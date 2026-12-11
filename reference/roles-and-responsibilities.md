@@ -75,7 +75,7 @@ The matrix uses these codes.
 | Prepare and maintain the software archives | C | A | | | |
 | Install the `geneos` command | C | A | | | |
 | Install core components (Gateways, Licence Daemon, Web Dashboard) | \* | \* | | | |
-| Install endpoint agents (Netprobes) | A | C | | | |
+| Install Netprobes (endpoint agents) | A | C | | | |
 | **Configure** | | | | | |
 | Gateway configuration and Include file content | | C | A | I | |
 | Distribute Include files to Gateways | | A | C | | |

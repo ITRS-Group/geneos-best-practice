@@ -4,28 +4,34 @@
   "tag": "ITRS Professional Services",
   "parts": [
     {
-      "title": "Introduction",
-      "dir": "guide/01-introduction"
+      "title": "Getting Started",
+      "dir": "guide/01-getting-started",
+      "summary": "How to use this guide, what Geneos is and how to get the tools."
     },
     {
       "title": "Installation",
-      "dir": "guide/02-installation"
+      "dir": "guide/02-installation",
+      "summary": "Prepare the hosts, license and install the core components and the Netprobes."
     },
     {
       "title": "Security",
-      "dir": "guide/03-security"
+      "dir": "guide/03-security",
+      "summary": "TLS certificates, authentication, and the security of the Netprobes."
     },
     {
       "title": "Planning",
-      "dir": "guide/04-planning"
+      "dir": "guide/04-planning",
+      "summary": "Monitoring layers, naming conventions, entity attributes and severities."
     },
     {
       "title": "Configuration",
-      "dir": "guide/05-configuration"
+      "dir": "guide/05-configuration",
+      "summary": "Include files, variables, active times, rules, version control and hot standby."
     },
     {
       "title": "Operations",
-      "dir": "guide/06-operations"
+      "dir": "guide/06-operations",
+      "summary": "Daily commands, upgrades, monitoring of Geneos itself and monitoring coverage."
     }
   ],
   "appendices": [
