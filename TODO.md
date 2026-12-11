@@ -19,6 +19,7 @@ This page lists the work planned for the next releases of this guide, so that yo
 | Knowledge Base Articles and Annotations | Part 5: Configuration | New | Medium | Planned |
 | Dashboards: Active Console and Web Dashboard building, refactoring and templates (the scope is not agreed) | To be decided | New | Medium | Planned |
 | Database Logging: best practices (ITRS Analytics replaces most of the uses) | Part 6: Operations | New | Low | Planned |
+| Snoozing: how to suppress severities for a time without hiding real issues | Part 6: Operations, and Part 4: Planning, Severities | New | To be set | Planned |
 
 The Type is **New** for a new chapter or section, and **Update** for a change to text that exists. The Priority is **High**, **Medium** or **Low**. The Chapter is where the text is likely to go.
 
