@@ -70,7 +70,7 @@ The hot standby section has a `syncFiles` group. It tells the primary Gateway wh
 
 Use these rules:
 
-* **One writer.** Edit the shared Include files on one Gateway only. That Gateway must be the only one that synchronizes them. The exception is a Gateway that gets its files from a version control system or from a URL. See [Gateway Configuration Version Management](./07-version-management.md).
+* **One writer.** Edit the shared Include files on one Gateway only. That Gateway must be the only one that synchronizes them. The exception is a Gateway that gets its files from a version control system or from a URL. See [Gateway Configuration Version Management](./08-version-management.md).
 
 * **Reload automatically.** Set each shared Include file to reload automatically. A Gateway then uses a change in the file without a restart. See [Include Files](./02-include-files.md).
 
@@ -178,7 +178,7 @@ Follow these steps:
 >[!NOTE]
 >The restore does not change the contents of `gateway.setup.xml`. If you restore into a different Geneos directory, use `geneos includes fix --dry-run` to find Include paths that refer to the old directory. Using the same directory on both servers avoids this step.
 
-Repeat this procedure each time that you build a new standby, for example after a server replacement. Keep the primary setup in version control, as [Gateway Configuration Version Management](./07-version-management.md) describes, so that you can rebuild either server from a known state.
+Repeat this procedure each time that you build a new standby, for example after a server replacement. Keep the primary setup in version control, as [Gateway Configuration Version Management](./08-version-management.md) describes, so that you can rebuild either server from a known state.
 
 ## Connect the Endpoints
 
@@ -208,7 +208,7 @@ For a standard Netprobe, add both Gateways to the list of trusted Gateways on th
 
 A hot standby pair has one idle Gateway. The idle Gateway does no work. When the load is large, all the Netprobes still connect to one active Gateway. A pool spreads the Netprobes over many Gateways that are all active.
 
-In a pool, you build every Gateway from the same setup. You keep that setup in version control and deploy it to all Gateways. See [Gateway Configuration Version Management](./07-version-management.md). Each Netprobe connects to one Gateway of the pool, and the pool shares the load. A fault in one Gateway affects only the Netprobes that use it, and those Netprobes can move to another Gateway.
+In a pool, you build every Gateway from the same setup. You keep that setup in version control and deploy it to all Gateways. See [Gateway Configuration Version Management](./08-version-management.md). Each Netprobe connects to one Gateway of the pool, and the pool shares the load. A fault in one Gateway affects only the Netprobes that use it, and those Netprobes can move to another Gateway.
 
 You do not need a hot standby section in a pool. The other Gateways take the load of a failed Gateway. This protection works only if the Gateways do not share a fault. Put them in different data centers, zones or racks, so that one fault cannot stop the whole pool.
 
@@ -246,6 +246,6 @@ Use the table to choose between the two designs:
 
 * [Include Files](./02-include-files.md): the Include files that the pair shares.
 
-* [Gateway Configuration Version Management](./07-version-management.md): how to keep the setup in version control.
+* [Gateway Configuration Version Management](./08-version-management.md): how to keep the setup in version control.
 
 * [TLS Certificates](../03-security/02-tls-certificates.md): how to issue the certificate for the standby Gateway.

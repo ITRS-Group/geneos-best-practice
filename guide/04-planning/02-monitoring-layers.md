@@ -138,7 +138,7 @@ Most of your own configuration is in this layer. Use this pattern for each appli
 
 1. **Types.** Add one or more Types that extend the Layer 2 baseline with the log files and processes of the application. Add any plugins that are specific to the technology.
 
-1. **Rules.** Add Rules and thresholds for the application. Use the escalation patterns in [Rules](../05-configuration/05-rules.md).
+1. **Rules.** Add Rules and thresholds for the application. Use the escalation patterns in [Rules](../05-configuration/06-rules.md).
 
 1. **Groups.** Add Managed Entity Groups, under the `APPLICATION` value of the application. These groups set the [attributes](./04-entity-attributes.md) once for every entity of the application.
 
@@ -207,4 +207,4 @@ The Geneos Dynamic Netprobe Analysis (GDNA) tool in the Cordial repository uses 
 
 * [Include Files](../05-configuration/02-include-files.md): how to apply the Include files and their priorities.
 
-* [Rules](../05-configuration/05-rules.md): the escalation patterns for Layer 3 thresholds.
+* [Rules](../05-configuration/06-rules.md): the escalation patterns for Layer 3 thresholds.

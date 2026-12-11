@@ -3,7 +3,7 @@
 >[!NOTE]
 >**Audience:** Geneos Administrators and Monitoring Engineers. See [Roles and Responsibilities](../../reference/roles-and-responsibilities.md).
 
-Names are easy to choose at the start and hard to change later. A name appears in [XPaths](../../reference/glossary.md#xpath), in [Rules](../05-configuration/05-rules.md), in Include files, in alerts and in the State Tree. When you rename an item, you must find and change each place that uses the old name. This guide gives one set of name patterns, so that all the people who work on your estate choose names in the same way.
+Names are easy to choose at the start and hard to change later. A name appears in [XPaths](../../reference/glossary.md#xpath), in [Rules](../05-configuration/06-rules.md), in Include files, in alerts and in the State Tree. When you rename an item, you must find and change each place that uses the old name. This guide gives one set of name patterns, so that all the people who work on your estate choose names in the same way.
 
 Your organization can already have internal standards for the names of the parts of your IT estate. Follow them where possible. Then Geneos fits into your estate, and alerts have meaning outside your immediate team. A Configuration Management Database (CMDB) can supply these names.
 
@@ -49,7 +49,7 @@ Use a pattern that makes the role of the Gateway clear. These items are normally
 
 1. An instance number, if there is more than one Gateway for the same role.
 
-For example, `Retail_Payments_Prod_01`. Two Gateways in a [hot standby](../05-configuration/09-hot-standby.md) pair have the same Gateway name, because they are one logical Gateway.
+For example, `Retail_Payments_Prod_01`. Two Gateways in a [hot standby](../05-configuration/10-hot-standby.md) pair have the same Gateway name, because they are one logical Gateway.
 
 The instance name that you use with the `geneos` command can be different from the Gateway name that is set with `gatewayname`. Use a short instance name that is easy to type, and set the Gateway name to the full pattern.
 
@@ -83,9 +83,9 @@ Give clear and meaningful names to these items in Geneos. Make the names unique 
 
 * **Rules.** Name a Rule after the condition that it checks, for example `Disk Space Used`, and not after the severity that it sets. Operators and Administrators see Rule names in the Gateway log and in the editor.
 
-* **Variables and Environments.** Use a name that shows the purpose of the variable, and use one meaning for each variable. Name an Environment after the kind of set and its value, such as `Region - Tokyo` or `Tier - Production`. See [Variables and Environments](../05-configuration/03-variables-and-environments.md).
+* **Variables and Environments.** Use a name that shows the purpose of the variable, and use one meaning for each variable. Name an Environment after the kind of set and its value, such as `Region - Tokyo` or `Tier - Production`. See [Variables and Environments](../05-configuration/04-variables-and-environments.md).
 
-* **Active times.** Name an active time after the time that it describes, for example `Office Hours London`. Include the region or calendar in the name when the same schedule exists for more than one region. See [Active Times](../05-configuration/04-active-times.md).
+* **Active times.** Name an active time after the time that it describes, for example `Office Hours London`. Include the region or calendar in the name when the same schedule exists for more than one region. See [Active Times](../05-configuration/05-active-times.md).
 
 * **Include files.** Name each file with a prefix for its owner, then its layer, then its function. The supplied files use `itrs.layer1.server-health.xml`, and the matching site files use your site name in place of `itrs`. Keep file names lowercase, with dots between the parts and hyphens inside a part. See [Include Files](../05-configuration/02-include-files.md).
 
@@ -133,7 +133,7 @@ This has these results for your names:
 
 * **Use the same group names in every file.** Groups merge by name, so groups with different names do not merge. See [Grouping and Hierarchies](#grouping-and-hierarchies).
 
-* **Keep names the same across versions.** When you write a shared file, avoid renaming an item or a group in a new version. A user has an override that depends on the old name. See [Writing Include Files for Distribution](../05-configuration/06-writing-include-files.md).
+* **Keep names the same across versions.** When you write a shared file, avoid renaming an item or a group in a new version. A user has an override that depends on the old name. See [Writing Include Files for Distribution](../05-configuration/07-writing-include-files.md).
 
 For the full merge rules, see [Merging at the Configuration Item Level](../05-configuration/02-include-files.md#merging-at-the-configuration-item-level).
 
@@ -147,4 +147,4 @@ Name [Managed Entity Groups](../../reference/glossary.md#managed-entity-group) a
 
 * [Include Files](../05-configuration/02-include-files.md): file layout and priorities.
 
-* [Variables and Environments](../05-configuration/03-variables-and-environments.md): when to use variables.
+* [Variables and Environments](../05-configuration/04-variables-and-environments.md): when to use variables.

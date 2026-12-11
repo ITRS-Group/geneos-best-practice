@@ -183,7 +183,7 @@ The Gateway reports on its own state in the foundation Include file. These items
 
 * **Licence.** The `connected`, `licenceDaysRemaining` and `gracePeriodRemaining` rules warn before the licence ends. If the Gateway loses its [Licence Daemon](../02-installation/04-licensing.md), it enters a grace period and later stops monitoring.
 
-* **Hot standby.** A Gateway that is the secondary means that a failover happened. A pair that is not connected has no protection. See [Hot Standby Gateways](../05-configuration/09-hot-standby.md).
+* **Hot standby.** A Gateway that is the secondary means that a failover happened. A pair that is not connected has no protection. See [Hot Standby Gateways](../05-configuration/10-hot-standby.md).
 
 * **Database.** The `databaseConnectionStatus` rule and the `cacheFiles` rule show a logging database that is not available. Cache files accumulate on disk until the database returns.
 
@@ -233,7 +233,7 @@ The agent needs the `geneos` command on its server, because the Layer 3 samplers
 
 * [Profiles](../02-installation/08-profiles.md): how the supplied profiles work.
 
-* [Hot Standby Gateways](../05-configuration/09-hot-standby.md): how to protect a Gateway from a server fault.
+* [Hot Standby Gateways](../05-configuration/10-hot-standby.md): how to protect a Gateway from a server fault.
 
 * [Licensing](../02-installation/04-licensing.md): where to run the Licence Daemon.
 

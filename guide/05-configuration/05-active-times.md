@@ -100,7 +100,7 @@ For example, a Managed Entity in Tokyo has this variable, and the shared monitor
 ```
 
 >[!NOTE]
->**Precedence.** For a Sampler on a Type, the Type is searched before the Managed Entity. If the Type, or the Environment of the Type, defines the variable, a value on the Managed Entity has no effect. Give the regional value in the Environment that you name when you add the Type (`addTypes`), or define no default in the Type. See [How a Variable Gets Its Value](./03-variables-and-environments.md#how-a-variable-gets-its-value).
+>**Precedence.** For a Sampler on a Type, the Type is searched before the Managed Entity. If the Type, or the Environment of the Type, defines the variable, a value on the Managed Entity has no effect. Give the regional value in the Environment that you name when you add the Type (`addTypes`), or define no default in the Type. See [How a Variable Gets Its Value](./04-variables-and-environments.md#how-a-variable-gets-its-value).
 
 Use these rules to keep the variables simple:
 

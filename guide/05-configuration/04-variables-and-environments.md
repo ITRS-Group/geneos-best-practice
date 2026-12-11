@@ -17,7 +17,7 @@ Use this table to decide:
 
 | Make it a variable when | Keep it fixed when |
 | ----------------------- | ------------------ |
-| The value differs between regions, environments, applications or servers that share the monitoring. For example, file paths, host names, sample intervals, [Active Times](./04-active-times.md) and thresholds. | The value is part of how the monitoring works, and a different value would make it a different monitor. For example, the plug-in, the columns that a rule reads, and the structure of a view. |
+| The value differs between regions, environments, applications or servers that share the monitoring. For example, file paths, host names, sample intervals, [Active Times](./05-active-times.md) and thresholds. | The value is part of how the monitoring works, and a different value would make it a different monitor. For example, the plug-in, the columns that a rule reads, and the structure of a view. |
 | Another team will use your Include file, and they need to set their own value. | Only one team uses the setting, and it is the same everywhere. |
 | The value is a secret, such as an encrypted password. You can then keep the Environment that holds it with more restricted permissions. | The value is not a secret and does not change. |
 | The same value is needed in several places, and you want to change it in one place. | The value appears once. |
@@ -198,7 +198,7 @@ Every Managed Entity in the `Tokyo` group now uses `Hours - Tokyo`. The Type and
 >[!NOTE]
 >**An example of a dead end.** If you set `ORDERS_ACTIVE` to `Hours - Tokyo` on a Tokyo Managed Entity, and the Type already defines `ORDERS_ACTIVE` in its Environment, Geneos ignores your value. The Sampler keeps the London hours. Use Pattern B, or remove the default from the Type and use Pattern A.
 
-The `Layer 3 - Geneos Local` Environment in the supplied Layer 3 configuration example is given in `addTypes` for the same reason. It overrides the defaults of the Include file without a change to the Include file. See [Active Times](./04-active-times.md#active-time-variables) for a variable for the hours of each region.
+The `Layer 3 - Geneos Local` Environment in the supplied Layer 3 configuration example is given in `addTypes` for the same reason. It overrides the defaults of the Include file without a change to the Include file. See [Active Times](./05-active-times.md#active-time-variables) for a variable for the hours of each region.
 
 ## Environments
 
@@ -279,7 +279,7 @@ A small number of Environments, each with a clear purpose, is better than many. 
 
 ## Related Chapters
 
-* [Active Times](./04-active-times.md): how to use a variable for the hours of each region.
+* [Active Times](./05-active-times.md): how to use a variable for the hours of each region.
 
 * [Include Files](./02-include-files.md): how to share Types, Samplers and Environments between Gateways.
 

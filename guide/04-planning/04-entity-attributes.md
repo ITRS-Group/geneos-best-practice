@@ -108,7 +108,7 @@ The attributes form two small hierarchies, shown in the list below. Avoid gaps i
 Choose values that fit your environment and use cases. Consistent attribute names make your Geneos estate easier to manage and understand. Pick one spelling for each value, for example `Production` or `PROD`. Do not use both.
 
 >[!NOTE]
->`ENVIRONMENT` is the attribute name only. Geneos also has a configuration item called an _Environment_ (a collection of variables, see [Variables and Environments](../05-configuration/03-variables-and-environments.md)). The two are unrelated.
+>`ENVIRONMENT` is the attribute name only. Geneos also has a configuration item called an _Environment_ (a collection of variables, see [Variables and Environments](../05-configuration/04-variables-and-environments.md)). The two are unrelated.
 
 ### Secondary
 
@@ -187,7 +187,7 @@ An entity with no `LOCATION` then appears as in this table:
 | `web01` | `OK`      |          |
 | `db01`  | `Missing` | LOCATION |
 
-Define the variable once, in the Include file that all Gateways share, so that all Gateways check the same policy. See [Include Files](../05-configuration/02-include-files.md) and [Variables and Environments](../05-configuration/03-variables-and-environments.md) for where to put it and how priorities decide which definition applies.
+Define the variable once, in the Include file that all Gateways share, so that all Gateways check the same policy. See [Include Files](../05-configuration/02-include-files.md) and [Variables and Environments](../05-configuration/04-variables-and-environments.md) for where to put it and how priorities decide which definition applies.
 
 ### Rolling Out the Policy
 

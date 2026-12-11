@@ -301,7 +301,7 @@ Know these rules:
 
 * **Running instances stay.** Add `--stop` or `-S` to stop them first.
 
-Take a backup first if you might need the instance again. See [Hot Standby](../05-configuration/09-hot-standby.md) for `geneos backup`.
+Take a backup first if you might need the instance again. See [Hot Standby](../05-configuration/10-hot-standby.md) for `geneos backup`.
 
 ### `geneos rebuild`
 
@@ -355,7 +355,7 @@ These options are the most useful:
 
 * **`--merge` or `-m`.** For a Gateway, show the merged configuration. This uses the `-dump-xml` option of the Gateway, and it can fail if a remote Include file is not reachable.
 
-* **`--validate` or `-V`.** For a Gateway, ask the Gateway to validate its configuration. You cannot use this with `--merge`. See [Gateway Configuration Version Management](../05-configuration/07-version-management.md) for how to use it in a hook.
+* **`--validate` or `-V`.** For a Gateway, ask the Gateway to validate its configuration. You cannot use this with `--merge`. See [Gateway Configuration Version Management](../05-configuration/08-version-management.md) for how to use it in a hook.
 
 Use `geneos command` to see the command line, the working directory and the environment that `geneos start` uses for an instance. It hides the values that look like secrets. Use it when an instance does not start, or to find out which environment variables the instance has. Add `--json` or `-j` for output that a script can read.
 

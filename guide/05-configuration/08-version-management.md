@@ -298,10 +298,10 @@ The Gateway runs the `validate-setup` hook when it starts, and the `post-setup-a
 
 * [Include Files](./02-include-files.md) - explains the files that you store in the repository.
 
-* [Writing Include Files for Distribution](./06-writing-include-files.md) - explains how to share include files between sites.
+* [Writing Include Files for Distribution](./07-writing-include-files.md) - explains how to share include files between sites.
 
 * [Include Files from a URL](./02-include-files.md#include-files-from-a-url) - explains how Gateways collect released Include files from a web server, as an alternative to a push.
 
-* [Promoting Changes with a Pipeline](./08-promotion-and-pipelines.md) - explains how to publish and promote released files from a pipeline.
+* [Promoting Changes with a Pipeline](./09-promotion-and-pipelines.md) - explains how to publish and promote released files from a pipeline.
 
 * [TLS Certificates](../03-security/02-tls-certificates.md) - explains which security files you must keep out of the repository.

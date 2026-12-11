@@ -44,7 +44,7 @@ To make a test instance use the test base, give the base name when you add it (`
 >[!TIP]
 >**BP-UPG-2:** Before you change production, read the release notes and the upgrade notes, take a backup of the instances, and write down the release that you have now. Protect production instances so that a command that is too wide stops.
 
-The release notes list the changes that can affect your configuration. The ITRS upgrade notes describe version-specific points, for example a new licence file format from Licence Daemon 7.8.0 and later. ITRS strongly recommends that you upgrade the Licence Daemon first for this change. The backup gives you a copy of the setup if the new release changes it. Use `geneos backup` (see [Hot Standby](../05-configuration/09-hot-standby.md)). A protected instance stops `geneos package update`, unless you give `--force`. This is the check that you want.
+The release notes list the changes that can affect your configuration. The ITRS upgrade notes describe version-specific points, for example a new licence file format from Licence Daemon 7.8.0 and later. ITRS strongly recommends that you upgrade the Licence Daemon first for this change. The backup gives you a copy of the setup if the new release changes it. Use `geneos backup` (see [Hot Standby](../05-configuration/10-hot-standby.md)). A protected instance stops `geneos package update`, unless you give `--force`. This is the check that you want.
 
 <a id="bp-upg-3"></a>
 >[!TIP]

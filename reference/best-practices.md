@@ -242,7 +242,7 @@ This index lists every numbered best practice statement in the guides, grouped b
 
    _Roles: Monitoring Engineer, Geneos Administrator_
 
-4. When you distribute an Include file, keep the defaults of every variable in a read-only functional file, in an Environment named after the Type with `Defaults` added. Provide a writable site file that holds a stub Managed Entity Group and an empty override Environment, so that users change behavior without editing the functional file. ([BP-INC-4](../guide/05-configuration/06-writing-include-files.md#bp-inc-4))
+4. When you distribute an Include file, keep the defaults of every variable in a read-only functional file, in an Environment named after the Type with `Defaults` added. Provide a writable site file that holds a stub Managed Entity Group and an empty override Environment, so that users change behavior without editing the functional file. ([BP-INC-4](../guide/05-configuration/07-writing-include-files.md#bp-inc-4))
 
    _Roles: Monitoring Engineer, Geneos Administrator_
 
@@ -266,79 +266,83 @@ This index lists every numbered best practice statement in the guides, grouped b
 
    _Roles: Geneos Administrator, System Administrator_
 
+10. Start from the Best Practice Includes. Install them with the `geneos` command, add each one to a Gateway with a local configuration file beside it, and make all changes in the local file or in your own Include files. Never edit the supplied `itrs.*` files. ([BP-INC-10](../guide/05-configuration/03-using-best-practice-includes.md#bp-inc-10))
+
+   _Roles: Monitoring Engineer, Geneos Administrator_
+
 ## Variables and Environments
 
-1. Make a setting a variable only when you can name who changes it, and why. Use a variable for values that differ between places that share the same monitoring. Keep fixed values fixed. ([BP-VAR-1](../guide/05-configuration/03-variables-and-environments.md#bp-var-1))
+1. Make a setting a variable only when you can name who changes it, and why. Use a variable for values that differ between places that share the same monitoring. Keep fixed values fixed. ([BP-VAR-1](../guide/05-configuration/04-variables-and-environments.md#bp-var-1))
 
    _Roles: Monitoring Engineer_
 
-2. Define each variable in one kind of place only, chosen for who must be able to override it. For a value that every Managed Entity must set, define it on the Managed Entity and give no default in the Type. For a default that some places override, define the default in the Environment of the Type, and override it in the Environment that you give when you add the Type. ([BP-VAR-2](../guide/05-configuration/03-variables-and-environments.md#bp-var-2))
+2. Define each variable in one kind of place only, chosen for who must be able to override it. For a value that every Managed Entity must set, define it on the Managed Entity and give no default in the Type. For a default that some places override, define the default in the Environment of the Type, and override it in the Environment that you give when you add the Type. ([BP-VAR-2](../guide/05-configuration/04-variables-and-environments.md#bp-var-2))
 
    _Roles: Monitoring Engineer_
 
-3. Create an Environment for each set of values that many Managed Entities share, such as a region, a tier or a kind of application. Avoid creating an Environment for each monitored endpoint. Put the values of one endpoint on its Managed Entity. ([BP-VAR-3](../guide/05-configuration/03-variables-and-environments.md#bp-var-3))
+3. Create an Environment for each set of values that many Managed Entities share, such as a region, a tier or a kind of application. Avoid creating an Environment for each monitored endpoint. Put the values of one endpoint on its Managed Entity. ([BP-VAR-3](../guide/05-configuration/04-variables-and-environments.md#bp-var-3))
 
    _Roles: Monitoring Engineer_
 
 ## Active Times
 
-1. In shared Include files, refer to an Active Time by a variable name. Set the value of the variable for each region on the Managed Entity, on a group, or in an Environment, and give every variable a default. Do not copy the monitoring configuration for each region. ([BP-AT-1](../guide/05-configuration/04-active-times.md#bp-at-1))
+1. In shared Include files, refer to an Active Time by a variable name. Set the value of the variable for each region on the Managed Entity, on a group, or in an Environment, and give every variable a default. Do not copy the monitoring configuration for each region. ([BP-AT-1](../guide/05-configuration/05-active-times.md#bp-at-1))
 
    _Roles: Monitoring Engineer_
 
-2. Use the supplied holiday calendars from the Cordial repository. Install them as a separate include set, add only the regional files that your Gateway needs, and refer to a named calendar in your own Active Times. Avoid writing your own copy of public holidays. ([BP-AT-2](../guide/05-configuration/04-active-times.md#bp-at-2))
+2. Use the supplied holiday calendars from the Cordial repository. Install them as a separate include set, add only the regional files that your Gateway needs, and refer to a named calendar in your own Active Times. Avoid writing your own copy of public holidays. ([BP-AT-2](../guide/05-configuration/05-active-times.md#bp-at-2))
 
    _Roles: Monitoring Engineer_
 
-3. Check every holiday calendar before use. Copy any calendar that is disabled, or that you must change, to your own Include file under a different name. Avoid editing the supplied files. ([BP-AT-3](../guide/05-configuration/04-active-times.md#bp-at-3))
+3. Check every holiday calendar before use. Copy any calendar that is disabled, or that you must change, to your own Include file under a different name. Avoid editing the supplied files. ([BP-AT-3](../guide/05-configuration/05-active-times.md#bp-at-3))
 
    _Roles: Monitoring Engineer_
 
 ## Version Management
 
-1. Keep every Gateway setup file and include file in a version control system, and record each change with the name of the person who made it and a comment that says why. ([BP-VER-1](../guide/05-configuration/07-version-management.md#bp-ver-1))
+1. Keep every Gateway setup file and include file in a version control system, and record each change with the name of the person who made it and a comment that says why. ([BP-VER-1](../guide/05-configuration/08-version-management.md#bp-ver-1))
 
    _Roles: Geneos Administrator, Monitoring Engineer_
 
-2. Use Gateway hooks, not manual steps, to check and record each setup change. ([BP-VER-2](../guide/05-configuration/07-version-management.md#bp-ver-2))
+2. Use Gateway hooks, not manual steps, to check and record each setup change. ([BP-VER-2](../guide/05-configuration/08-version-management.md#bp-ver-2))
 
    _Roles: Geneos Administrator, Monitoring Engineer_
 
-3. Store the hooks directory inside the version-controlled tree, and set `-hooks-dir` to it for every Gateway. ([BP-VER-3](../guide/05-configuration/07-version-management.md#bp-ver-3))
+3. Store the hooks directory inside the version-controlled tree, and set `-hooks-dir` to it for every Gateway. ([BP-VER-3](../guide/05-configuration/08-version-management.md#bp-ver-3))
 
    _Roles: Geneos Administrator, Monitoring Engineer_
 
-4. Make the `validate-setup` hook enforce your change policy, for example a required comment, and keep it fast. ([BP-VER-4](../guide/05-configuration/07-version-management.md#bp-ver-4))
+4. Make the `validate-setup` hook enforce your change policy, for example a required comment, and keep it fast. ([BP-VER-4](../guide/05-configuration/08-version-management.md#bp-ver-4))
 
    _Roles: Geneos Administrator, Monitoring Engineer_
 
 ## Promotion and Pipelines
 
-1. Check each release once, and promote the same files from test to production. Do not edit a file in production, and do not build a new file for each environment. ([BP-PIPE-1](../guide/05-configuration/08-promotion-and-pipelines.md#bp-pipe-1))
+1. Check each release once, and promote the same files from test to production. Do not edit a file in production, and do not build a new file for each environment. ([BP-PIPE-1](../guide/05-configuration/09-promotion-and-pipelines.md#bp-pipe-1))
 
    _Roles: Geneos Administrator, Monitoring Engineer_
 
-2. Keep every release in its own path that never changes, and give each environment one path that holds the approved release for that environment. ([BP-PIPE-2](../guide/05-configuration/08-promotion-and-pipelines.md#bp-pipe-2))
+2. Keep every release in its own path that never changes, and give each environment one path that holds the approved release for that environment. ([BP-PIPE-2](../guide/05-configuration/09-promotion-and-pipelines.md#bp-pipe-2))
 
    _Roles: Geneos Administrator, Monitoring Engineer_
 
-3. Reload quickly in test. In production, reload at a longer interval and only in a window that is outside the business operating hours. ([BP-PIPE-3](../guide/05-configuration/08-promotion-and-pipelines.md#bp-pipe-3))
+3. Reload quickly in test. In production, reload at a longer interval and only in a window that is outside the business operating hours. ([BP-PIPE-3](../guide/05-configuration/09-promotion-and-pipelines.md#bp-pipe-3))
 
    _Roles: Geneos Administrator, Monitoring Engineer_
 
-4. Let the pipeline check the files before it publishes them, publish each file in one step, and give the file a new modification time. ([BP-PIPE-4](../guide/05-configuration/08-promotion-and-pipelines.md#bp-pipe-4))
+4. Let the pipeline check the files before it publishes them, publish each file in one step, and give the file a new modification time. ([BP-PIPE-4](../guide/05-configuration/09-promotion-and-pipelines.md#bp-pipe-4))
 
    _Roles: Geneos Administrator, Monitoring Engineer_
 
-5. Promote a release only after a person approves it, and promote the same release that the test Gateways ran. ([BP-PIPE-5](../guide/05-configuration/08-promotion-and-pipelines.md#bp-pipe-5))
+5. Promote a release only after a person approves it, and promote the same release that the test Gateways ran. ([BP-PIPE-5](../guide/05-configuration/09-promotion-and-pipelines.md#bp-pipe-5))
 
    _Roles: Geneos Administrator, Monitoring Engineer_
 
-6. To roll back, publish the files of the earlier release again as new files, with a new modification time, through the same pipeline. ([BP-PIPE-6](../guide/05-configuration/08-promotion-and-pipelines.md#bp-pipe-6))
+6. To roll back, publish the files of the earlier release again as new files, with a new modification time, through the same pipeline. ([BP-PIPE-6](../guide/05-configuration/09-promotion-and-pipelines.md#bp-pipe-6))
 
    _Roles: Geneos Administrator, Monitoring Engineer_
 
-7. Use the `validate-setup` hook to block an automatic reload that you do not want, for example in a change freeze, and use `Critical` for each issue that must stop a change. ([BP-PIPE-7](../guide/05-configuration/08-promotion-and-pipelines.md#bp-pipe-7))
+7. Use the `validate-setup` hook to block an automatic reload that you do not want, for example in a change freeze, and use `Critical` for each issue that must stop a change. ([BP-PIPE-7](../guide/05-configuration/09-promotion-and-pipelines.md#bp-pipe-7))
 
    _Roles: Geneos Administrator, Monitoring Engineer_
 
@@ -362,27 +366,27 @@ This index lists every numbered best practice statement in the guides, grouped b
 
 ## Hot Standby
 
-1. Run the two Gateways of a pair on two different servers, and let every Gateway and every monitored endpoint reach both of them. Make sure that both Gateways can reach the same Licence Daemon. ([BP-HS-1](../guide/05-configuration/09-hot-standby.md#bp-hs-1))
+1. Run the two Gateways of a pair on two different servers, and let every Gateway and every monitored endpoint reach both of them. Make sure that both Gateways can reach the same Licence Daemon. ([BP-HS-1](../guide/05-configuration/10-hot-standby.md#bp-hs-1))
 
    _Roles: Geneos Administrator, System Administrator_
 
-2. Let only one Gateway pair synchronize shared Include files. Edit the files on that pair only. Set all other Gateways to reload their Include files automatically. ([BP-HS-2](../guide/05-configuration/09-hot-standby.md#bp-hs-2))
+2. Let only one Gateway pair synchronize shared Include files. Edit the files on that pair only. Set all other Gateways to reload their Include files automatically. ([BP-HS-2](../guide/05-configuration/10-hot-standby.md#bp-hs-2))
 
    _Roles: Geneos Administrator, System Administrator_
 
-3. Install both Gateways of a pair in the same Geneos directory (`GENEOS_HOME`), for example `/opt/itrs/geneos`, with the same operating system account. Give the directory on the `geneos init` command line, and avoid a different directory on the standby server. ([BP-HS-3](../guide/05-configuration/09-hot-standby.md#bp-hs-3))
+3. Install both Gateways of a pair in the same Geneos directory (`GENEOS_HOME`), for example `/opt/itrs/geneos`, with the same operating system account. Give the directory on the `geneos init` command line, and avoid a different directory on the standby server. ([BP-HS-3](../guide/05-configuration/10-hot-standby.md#bp-hs-3))
 
    _Roles: Geneos Administrator, System Administrator_
 
-4. Configure the primary Gateway fully, including its hot standby section. Then use `geneos backup` to make a complete copy and `geneos restore` or `geneos init --restore` to build the standby from it. Avoid copying the files by hand. ([BP-HS-4](../guide/05-configuration/09-hot-standby.md#bp-hs-4))
+4. Configure the primary Gateway fully, including its hot standby section. Then use `geneos backup` to make a complete copy and `geneos restore` or `geneos init --restore` to build the standby from it. Avoid copying the files by hand. ([BP-HS-4](../guide/05-configuration/10-hot-standby.md#bp-hs-4))
 
    _Roles: Geneos Administrator, System Administrator_
 
-5. List both Gateways of the pair in the configuration of every Floating and Self-Announcing Netprobe. The Netprobe finds the active Gateway itself. ([BP-HS-5](../guide/05-configuration/09-hot-standby.md#bp-hs-5))
+5. List both Gateways of the pair in the configuration of every Floating and Self-Announcing Netprobe. The Netprobe finds the active Gateway itself. ([BP-HS-5](../guide/05-configuration/10-hot-standby.md#bp-hs-5))
 
    _Roles: Geneos Administrator_
 
-6. If your system has a large number of Self-Announcing Netprobes, consider a pool of active Gateways in place of hot standby pairs. Give every Gateway in the pool the same setup from version control, and place the Gateways in different data centers or zones. ([BP-HS-6](../guide/05-configuration/09-hot-standby.md#bp-hs-6))
+6. If your system has a large number of Self-Announcing Netprobes, consider a pool of active Gateways in place of hot standby pairs. Give every Gateway in the pool the same setup from version control, and place the Gateways in different data centers or zones. ([BP-HS-6](../guide/05-configuration/10-hot-standby.md#bp-hs-6))
 
    _Roles: Geneos Administrator_
 

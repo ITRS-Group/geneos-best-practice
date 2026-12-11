@@ -25,8 +25,8 @@ Start with the daily commands, because every other chapter uses them. Plan the u
 
 Some operations tasks are in other sections, because they belong to the task that they support:
 
-* [Gateway Configuration Version Management](../05-configuration/07-version-management.md) and [Promoting Changes with a Pipeline](../05-configuration/08-promotion-and-pipelines.md) explain how to change the configuration safely.
+* [Gateway Configuration Version Management](../05-configuration/08-version-management.md) and [Promoting Changes with a Pipeline](../05-configuration/09-promotion-and-pipelines.md) explain how to change the configuration safely.
 
-* [Hot Standby Gateways](../05-configuration/09-hot-standby.md) explains how to protect a Gateway from a server fault.
+* [Hot Standby Gateways](../05-configuration/10-hot-standby.md) explains how to protect a Gateway from a server fault.
 
 * [TLS Certificates](../03-security/02-tls-certificates.md) explains how to renew certificates.

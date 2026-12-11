@@ -56,7 +56,7 @@ Make sure that you have these items before you build the system:
     geneos init demo --archive /path/to/releases
     ```
 
-    You can give an installation directory as the last argument, for example `/opt/itrs/geneos`. The directory MUST be an absolute path. The `--minimal` option uses the smaller Netprobe package, which is enough for a laboratory. Add `--site NAME` to set a [site name](../05-configuration/06-writing-include-files.md) now. Without this option, the site name is `local`. Use the name that you plan to use in production.
+    You can give an installation directory as the last argument, for example `/opt/itrs/geneos`. The directory MUST be an absolute path. The `--minimal` option uses the smaller Netprobe package, which is enough for a laboratory. Add `--site NAME` to set a [site name](../05-configuration/07-writing-include-files.md) now. Without this option, the site name is `local`. Use the name that you plan to use in production.
 
 3. Check which components exist and which components run:
 

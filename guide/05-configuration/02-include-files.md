@@ -93,17 +93,17 @@ A functional Include file gives specific monitoring functionality, and you can s
 
 * **Read-only.** Make the file read-only, so that a user cannot change it by mistake. An upgrade replaces it.
 
-* **Self-contained.** The file defines the defaults of its own variables, as far as the function allows. A user needs only to attach its Type to Managed Entities. See [Writing Include Files for Distribution](./06-writing-include-files.md).
+* **Self-contained.** The file defines the defaults of its own variables, as far as the function allows. A user needs only to attach its Type to Managed Entities. See [Writing Include Files for Distribution](./07-writing-include-files.md).
 
 * **One function.** The file holds one unit of function, such as the health of a server or the Geneos components. See [Monitoring Layers](../04-planning/02-monitoring-layers.md).
 
 * **A clear name.** The supplied names follow the pattern `SOURCE.layerN.NAME.xml`, for example `itrs.layer2.programs-and-logs.xml`. The source is `itrs`, and the layer shows the layer of monitoring. Use your own source name for your own functional files, for example `acme.layer3.trading.xml`.
 
-The optional holiday calendars are also a read-only, versioned source of Include files, with the source name `holidays`. See [Active Times](./04-active-times.md#holiday-calendars).
+The optional holiday calendars are also a read-only, versioned source of Include files, with the source name `holidays`. See [Active Times](./05-active-times.md#holiday-calendars).
 
 ### Shared Configuration
 
-A shared configuration file holds your organization's choices for the functional files. For each functional file, there is normally one shared configuration file that has the matching name. It holds the Managed Entity Groups that get the Types, the attributes of those groups, and the changed variables in a `Local` Environment. These files are editable and reloadable, so a change is easy. They must be under version control and have one editing point. See [Gateway Configuration Version Management](./07-version-management.md).
+A shared configuration file holds your organization's choices for the functional files. For each functional file, there is normally one shared configuration file that has the matching name. It holds the Managed Entity Groups that get the Types, the attributes of those groups, and the changed variables in a `Local` Environment. These files are editable and reloadable, so a change is easy. They must be under version control and have one editing point. See [Gateway Configuration Version Management](./08-version-management.md).
 
 The supplied name is `<site>-config.layerN.NAME.xml`, for example `acme-config.layer1.server-health.xml`. The `-config` part shows that this is a site file and not a functional file.
 
@@ -141,9 +141,9 @@ The `geneos` command and the Cordial archive give this layout for the site `acme
 ```text
 /opt/itrs/geneos/gateway/
 ├── includes/
-│   ├── itrs.layer1.server-health.xml -> itrs-v2.0.0/itrs.layer1.server-health.xml
-│   ├── itrs.layer3.geneos.xml -> itrs-v2.0.0/itrs.layer3.geneos.xml
-│   ├── itrs-v2.0.0/
+│   ├── itrs.layer1.server-health.xml -> itrs-v2.1.0/itrs.layer1.server-health.xml
+│   ├── itrs.layer3.geneos.xml -> itrs-v2.1.0/itrs.layer3.geneos.xml
+│   ├── itrs-v2.1.0/
 │   │   └── itrs.layer1.server-health.xml ...
 │   ├── holidays.layer0.eu.xml -> holidays-v2026.12.02/holidays.layer0.eu.xml
 │   └── acme-config/
@@ -268,7 +268,7 @@ A Gateway that reads an Include file only at start-up needs a restart for each c
 ```
 
 >[!NOTE]
->**Review before reload.** A Gateway that reloads automatically uses a change as soon as the file changes. Keep the shared files under version control, review each change before it reaches the shared location, and use a validation hook. See [Gateway Configuration Version Management](./07-version-management.md).
+>**Review before reload.** A Gateway that reloads automatically uses a change as soon as the file changes. Keep the shared files under version control, review each change before it reaches the shared location, and use a validation hook. See [Gateway Configuration Version Management](./08-version-management.md).
 
 ## Include Files from a URL
 
@@ -314,7 +314,7 @@ The Gateway keeps a copy of each remote file in its cache. If it cannot use the 
 
 * **A file that cannot be read.** If the Gateway downloads a file that is not well-formed XML, it writes the same `Unable to retrieve include file ... Checking cache for previous version` error, uses the cached copy and keeps running. The Gateway does not check everything in a file that is well-formed XML. A file with an element that the schema does not have loaded with no message. Check the files before you publish them.
 
-* **Old content.** When the Gateway uses the cache, it runs a version that can be old. Alert on the log lines above, and report the version that each Gateway runs. See [BP-VER-2](./07-version-management.md#bp-ver-2).
+* **Old content.** When the Gateway uses the cache, it runs a version that can be old. Alert on the log lines above, and report the version that each Gateway runs. See [BP-VER-2](./08-version-management.md#bp-ver-2).
 
 * **A cache that is not valid.** The FAQ [Could not load remote setup for gateway](https://docs.itrsgroup.com/docs/faq/geneos/115004030689-geneos-how-to-fix-could-not-load-remote-setup-for-gateway-error-when-opening-gateway-setup-editor/index.html) gives this fix: stop the Gateway, delete the `cache` directory in its working directory, and start it again. Use it only if you must. It removes the copy that the Gateway uses when the server is down.
 
@@ -326,9 +326,9 @@ A Gateway does not reload its setup unless it has a reason to. There are three w
 
   At each interval, the Gateway sends an HTTP `HEAD` request for each remote file. It downloads the file only if the `Last-Modified` header shows a change. The Gateway then merges the file, runs the hooks and applies the setup. A file with a new date is found. A file that changes but keeps its date is not found. A web server that sends no `Last-Modified` header is never found to have a change, also when the size or the `ETag` header changes. Use a web server that sets `Last-Modified` from the date of the file, and publish each release as a file with a new date.
 
-  The Gateway reloads only a file that is *newer*. We tested a file with an older date than the one that the Gateway holds, and the Gateway did not load it. A rollback must therefore give the old content a new modification time. See [Roll Back a Release](./08-promotion-and-pipelines.md#roll-back-a-release).
+  The Gateway reloads only a file that is *newer*. We tested a file with an older date than the one that the Gateway holds, and the Gateway did not load it. A rollback must therefore give the old content a new modification time. See [Roll Back a Release](./09-promotion-and-pipelines.md#roll-back-a-release).
 
-  If the reload has an Active Time, the Gateway waits for the window. In our tests, a change that arrived outside the window loaded when the window opened. See [Choose the Reload Settings](./08-promotion-and-pipelines.md#choose-the-reload-settings).
+  If the reload has an Active Time, the Gateway waits for the window. In our tests, a change that arrived outside the window loaded when the window opened. See [Choose the Reload Settings](./09-promotion-and-pipelines.md#choose-the-reload-settings).
 
   If the server cannot be reached at an interval, the Gateway writes nothing to its log and keeps the setup that it runs. Monitor the server, because the Gateway log does not show the failure.
 
@@ -346,11 +346,11 @@ Keep the main setup file on the Gateway server. Put in it the Gateway identity, 
 
 ### Version Management and Hooks
 
-* **Keep Git as the source.** The web server holds a released commit of the repository, not a branch that people can change. A publishing step copies the released files to the server. See [BP-VER-1](./07-version-management.md#bp-ver-1).
+* **Keep Git as the source.** The web server holds a released commit of the repository, not a branch that people can change. A publishing step copies the released files to the server. See [BP-VER-1](./08-version-management.md#bp-ver-1).
 
 * **Hooks.** The `validate-setup` hook runs at start-up, when a user saves a setup, at a rollback, on a validation signal and at each reload of a remote file. The hook receives the merged setup with the new content. For a reload at an interval, `_VALIDATE_TYPE` is `Automatic Reload`, and for a `SIGUSR1` signal it is `SIGUSR1`. The `post-setup-apply` hook runs after the Gateway applies the reload, with `_COMMENT` set to `Triggered by reload interval` or `Triggered by USR1 signal`. A `validate-setup` hook that exits with a non-zero code stops the reload, and the Gateway keeps the setup that it runs. A hook that reports an issue with the severity `Error` does not stop it: the Gateway applies the setup. Use `Critical`, or a non-zero exit code, to stop a reload. Also validate each file before the publishing step publishes it, because the first check of the Gateway is after the file is on the server. Do not use the `post-setup-apply` hook as the only record of the version that runs. Report the version in another way.
 
-* **Hot standby.** Each Gateway of a pair collects the files itself. Both must reach the server, and both must run the same version. Publish the new version, reload the standby Gateway first, check it, and then reload the primary Gateway. See [Hot Standby Gateways](./09-hot-standby.md#include-files-and-synchronization).
+* **Hot standby.** Each Gateway of a pair collects the files itself. Both must reach the server, and both must run the same version. Publish the new version, reload the standby Gateway first, check it, and then reload the primary Gateway. See [Hot Standby Gateways](./10-hot-standby.md#include-files-and-synchronization).
 
 ### Choose Between a URL and a Push
 
@@ -415,7 +415,7 @@ These rules help the Include files in a large estate:
 
 * **Name for XPaths and variables.** Use meaningful and consistent names for the items that appear in [XPaths](../../reference/glossary.md#xpath) or in the environment variables of Actions and Effects, for example Probes, Samplers and Types. See [Naming Conventions](../04-planning/03-naming-conventions.md).
 
-* **Put variables in Environments.** Use variables for the key settings only. See [Variables and Environments](./03-variables-and-environments.md).
+* **Put variables in Environments.** Use variables for the key settings only. See [Variables and Environments](./04-variables-and-environments.md).
 
 * **Design for overrides or for variables.** Choose one way for each setting. A setting that users change through a variable does not also need a copy of the Sampler. A setting that users change by copying the item does not also need a variable.
 
@@ -431,32 +431,24 @@ These rules help the Include files in a large estate:
 
 * **Export data consistently.** Each functional file that publishes data creates data sets with consistent names. The supplied files export, for example, a `Layer 1 - Server Health` data set. Do not publish Samplers that only gather data for a dashboard view.
 
-* **One place to edit and one place to synchronize.** Edit each shared file on one Gateway only, and synchronize it from that Gateway only, unless the synchronization is by version control or by a URL. See [Hot Standby Gateways](./09-hot-standby.md#include-files-and-synchronization).
+* **One place to edit and one place to synchronize.** Edit each shared file on one Gateway only, and synchronize it from that Gateway only, unless the synchronization is by version control or by a URL. See [Hot Standby Gateways](./10-hot-standby.md#include-files-and-synchronization).
 
 * **Split a Gateway for a reason.** You can divide the setup of one Gateway into several files for access control, so that a user without permission cannot change a file. You can also divide it to make a large setup easier to manage. A file for access control must be small and clear in its purpose.
 
-## What the Supplied Files Contain
+## The Supplied Files
 
-The supplied functional files cover Layers 0 to 3. Read the documentation of each file before you use it:
-
-| File | Layer | What it supplies |
-| ---- | ----- | ---------------- |
-| `itrs.layer0.foundation.xml` | 0 | The self-monitoring of the Gateway, rules for its data, history periods, persistence, settings for Self-Announcing Netprobes, and Attribute Validation. Add it to every Gateway. See [Monitoring Health](../06-operations/04-self-monitoring.md). |
-| `itrs.layer1.server-health.xml` | 1 | CPU, disk, hardware and network Samplers and Rules, in one Type. |
-| `itrs.layer2.programs-and-logs.xml` | 2 | Empty `Logs`, `Processes` and Windows Services Samplers for other files to extend. |
-| `itrs.layer2.database-health.xml` | 2 | SQL toolkit Types and connections for MySQL, MariaDB, Oracle, PostgreSQL, SQL Server, SAP ASE and IBM Db2. It has no Rules. |
-| `itrs.layer3.geneos.xml` | 3 | Types, Samplers, Rules and commands for Geneos instances, components and Gateway load. |
-
-The [documentation of each file](https://github.com/ITRS-Group/cordial/tree/main/pkg/includes/_docs) is in the Cordial repository. Each file has a version, `v2.0.0` at the start, that is independent of the version of the `geneos` command.
+ITRS supplies Include files for Layers 0 to 3, which follow the methods of this chapter. See [Using Best Practice Includes](./03-using-best-practice-includes.md) for what they contain, how to install them and how to change them.
 
 ## Related Chapters
 
-* [Writing Include Files for Distribution](./06-writing-include-files.md): how to structure a file that other teams use.
+* [Using Best Practice Includes](./03-using-best-practice-includes.md): the files that ITRS supplies, and how to use them.
 
-* [Variables and Environments](./03-variables-and-environments.md): how variables and Environments work in the files.
+* [Writing Include Files for Distribution](./07-writing-include-files.md): how to structure a file that other teams use.
 
-* [Gateway Configuration Version Management](./07-version-management.md): how to keep the files in version control.
+* [Variables and Environments](./04-variables-and-environments.md): how variables and Environments work in the files.
 
-* [Hot Standby Gateways](./09-hot-standby.md): how a pair shares and synchronizes Include files.
+* [Gateway Configuration Version Management](./08-version-management.md): how to keep the files in version control.
+
+* [Hot Standby Gateways](./10-hot-standby.md): how a pair shares and synchronizes Include files.
 
 * [Monitoring Layers](../04-planning/02-monitoring-layers.md): the layers that the file names show.

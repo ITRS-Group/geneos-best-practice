@@ -27,7 +27,7 @@ A named schedule that switches Gateway features, such as [rules](#rule), [action
 
 * Official documentation: [Active Times](https://docs.itrsgroup.com/docs/geneos/current/processing/monitoring-and-alerts/gateway_active_times/index.html)
 
-* In this guide: [Active Times](../guide/05-configuration/04-active-times.md)
+* In this guide: [Active Times](../guide/05-configuration/05-active-times.md)
 
 ## Annotation
 
@@ -71,7 +71,7 @@ A named collection of variables that a [Type](#type) or a [Managed Entity](#mana
 
 * Official documentation: [User Variables and Environments](https://docs.itrsgroup.com/docs/geneos/current/processing/gateway-administration/gateway_user_variables_and_environments/index.html)
 
-* In this guide: [Variables and Environments](../guide/05-configuration/03-variables-and-environments.md)
+* In this guide: [Variables and Environments](../guide/05-configuration/04-variables-and-environments.md)
 
 ## Floating Netprobe
 
@@ -147,7 +147,7 @@ A configured test of the monitored data that sets a severity or other value. It 
 
 * Official documentation: [Gateway Rules, Actions, and Alerts](https://docs.itrsgroup.com/docs/geneos/current/processing/monitoring-and-alerts/geneos_rulesactionsalerts_tr/index.html)
 
-* In this guide: [Rules](../guide/05-configuration/05-rules.md)
+* In this guide: [Rules](../guide/05-configuration/06-rules.md)
 
 ## Sampler
 

@@ -15,9 +15,9 @@ This page is a short summary of our approach. It gives the main ideas, the main 
 
 * **Keep names and severities the same everywhere.** A shared naming scheme and one meaning for each severity make the estate easy to read. They also make rules and reports easy to write. See [Naming Conventions](../04-planning/03-naming-conventions.md) and [Severities](./03-severities.md).
 
-* **Keep the configuration in version control.** Every change has an author, a reason and a way back. See [Version Management](../05-configuration/07-version-management.md).
+* **Keep the configuration in version control.** Every change has an author, a reason and a way back. See [Version Management](../05-configuration/08-version-management.md).
 
-* **Change through a pipeline.** Test a change in a test system first. Then promote the same files to production. See [Promoting Changes with a Pipeline](../05-configuration/08-promotion-and-pipelines.md).
+* **Change through a pipeline.** Test a change in a test system first. Then promote the same files to production. See [Promoting Changes with a Pipeline](../05-configuration/09-promotion-and-pipelines.md).
 
 ## Security
 
@@ -51,7 +51,7 @@ This page is a short summary of our approach. It gives the main ideas, the main 
 | Too many alerts | People ignore them | Define severities, tune the thresholds and review the alerts often |
 | A change has no record | You cannot find the cause of a problem | Use version control and Gateway hooks |
 
-See [Hot Standby Gateways](../05-configuration/09-hot-standby.md), [Rules](../05-configuration/05-rules.md) and [Self-Monitoring](../06-operations/04-self-monitoring.md).
+See [Hot Standby Gateways](../05-configuration/10-hot-standby.md), [Rules](../05-configuration/06-rules.md) and [Self-Monitoring](../06-operations/04-self-monitoring.md).
 
 ## Changing the Configuration Safely
 
@@ -71,7 +71,7 @@ We recommend these steps for each change:
 
 7. Check that each Gateway runs the new version.
 
-You can use the same steps for a rollback. See [Include Files](../05-configuration/02-include-files.md#include-files-from-a-url), [Active Times](../05-configuration/04-active-times.md) and [Upgrades and Releases](../06-operations/03-upgrades-and-releases.md).
+You can use the same steps for a rollback. See [Include Files](../05-configuration/02-include-files.md#include-files-from-a-url), [Active Times](../05-configuration/05-active-times.md) and [Upgrades and Releases](../06-operations/03-upgrades-and-releases.md).
 
 ## Operating the Estate
 

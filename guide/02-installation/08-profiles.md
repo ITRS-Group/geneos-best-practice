@@ -67,7 +67,7 @@ Add the profile under the existing `profiles` key. Check it with `geneos --profi
 
 Follow these three rules to make profiles work correctly. Apply them when you write the profile, not after the first build:
 
-* **Use a site name.** Gateway profiles refer to the [Include files](../05-configuration/02-include-files.md) under a name for your organization, the site. The same profile and the same paths then work on every server. Choose the site name one time and use it everywhere. See [Writing Include Files for Distribution](../05-configuration/06-writing-include-files.md).
+* **Use a site name.** Gateway profiles refer to the [Include files](../05-configuration/02-include-files.md) under a name for your organization, the site. The same profile and the same paths then work on every server. Choose the site name one time and use it everywhere. See [Writing Include Files for Distribution](../05-configuration/07-writing-include-files.md).
 
 * **Put the licensing in the profile.** Set the `licdhost`, `licdport` and `licdsecure` settings of the Gateway in the profile. Then the build does not give any Gateway the wrong licence location. See [Licensing](./04-licensing.md).
 

@@ -41,7 +41,7 @@ flowchart LR
 
 These four terms appear in all of the guides. Read each definition once now. The [Glossary](../../reference/glossary.md) describes each term and links to the official documentation.
 
-* **Managed Entity.** A [Managed Entity](../../reference/glossary.md#managed-entity) is the monitored item, usually a server or an application instance. [Attributes](../04-planning/04-entity-attributes.md) describe it, and [rules](../05-configuration/05-rules.md) apply to it.
+* **Managed Entity.** A [Managed Entity](../../reference/glossary.md#managed-entity) is the monitored item, usually a server or an application instance. [Attributes](../04-planning/04-entity-attributes.md) describe it, and [rules](../05-configuration/06-rules.md) apply to it.
 
 * **Dataview.** A [Dataview](../../reference/glossary.md#dataview) is the table of live data that a Sampler produces. Rules examine the cells of a Dataview and set their severity.
 

@@ -5,7 +5,7 @@
 
 A change to a shared Include file can affect many Gateways. This guide explains how to move a change from a test system to production in a controlled way. It uses a CI/CD pipeline, a version control system and a central web server. The Gateways collect the released files from the web server by URL.
 
-Read [Include Files from a URL](./02-include-files.md#include-files-from-a-url) and [Gateway Configuration Version Management](./07-version-management.md) first. This guide builds on both.
+Read [Include Files from a URL](./02-include-files.md#include-files-from-a-url) and [Gateway Configuration Version Management](./08-version-management.md) first. This guide builds on both.
 
 ## One Release, Many Environments
 
@@ -13,7 +13,7 @@ Read [Include Files from a URL](./02-include-files.md#include-files-from-a-url) 
 >[!TIP]
 >**BP-PIPE-1:** Check each release once, and promote the same files from test to production. Do not edit a file in production, and do not build a new file for each environment.
 
-If you change a file for each environment, you do not test the file that runs in production. Keep the differences between environments in variables and Attributes, not in the files. See [Variables and Environments](./03-variables-and-environments.md).
+If you change a file for each environment, you do not test the file that runs in production. Keep the differences between environments in variables and Attributes, not in the files. See [Variables and Environments](./04-variables-and-environments.md).
 
 [Figure 12](#figure-12) shows the flow. A person changes the files in a branch. A second person reviews the change. The pipeline checks the files and publishes them to the test web server. The test Gateways collect them. After the approval, the pipeline publishes the same files to the production web server. The production Gateways collect them in their reload window.
 
@@ -155,7 +155,7 @@ Define the window as an Active Time, and refer to it from the `reloading` sectio
 </includes>
 ```
 
-The Active Time must be in the main setup file, because only the main setup file can have the `reloading` section. See [Active Times](./04-active-times.md) and [Reloading and Required Files](./02-include-files.md#reloading-and-required-files).
+The Active Time must be in the main setup file, because only the main setup file can have the `reloading` section. See [Active Times](./05-active-times.md) and [Reloading and Required Files](./02-include-files.md#reloading-and-required-files).
 
 ### Required Files and a First Start
 
@@ -165,7 +165,7 @@ Plan for the web server to be available before the first start of a new Gateway.
 
 ### Hot Standby Pairs
 
-Both Gateways of a pair collect the files. Give the standby Gateway an earlier window, or a different one, so that you can see the result on the standby Gateway before the primary Gateway loads the change. See [Hot Standby Gateways](./09-hot-standby.md#include-files-and-synchronization).
+Both Gateways of a pair collect the files. Give the standby Gateway an earlier window, or a different one, so that you can see the result on the standby Gateway before the primary Gateway loads the change. See [Hot Standby Gateways](./10-hot-standby.md#include-files-and-synchronization).
 
 ## Publish with a Pipeline
 
@@ -327,7 +327,7 @@ production:
 
 ## Use the Gateway Hooks as a Last Check
 
-The pipeline checks a file before it publishes it. The Gateway hooks check the merged setup, on the Gateway, before the Gateway applies it. A hook can find a problem that comes from the combination of files. See [Gateway Hooks](./07-version-management.md#gateway-hooks).
+The pipeline checks a file before it publishes it. The Gateway hooks check the merged setup, on the Gateway, before the Gateway applies it. A hook can find a problem that comes from the combination of files. See [Gateway Hooks](./08-version-management.md#gateway-hooks).
 
 <a id="bp-pipe-7"></a>
 >[!TIP]
@@ -348,7 +348,7 @@ printf '<validation><issues>%s</issues></validation>\n' "$issues"
 exit 0
 ```
 
-Use the `post-setup-apply` hook to report the version of each file to the Gateway, so that the Gateway shows what it runs. See [A Post-Apply Hook with Git](./07-version-management.md#a-post-apply-hook-with-git). The hook also runs after a reload from a URL, so the version stays correct.
+Use the `post-setup-apply` hook to report the version of each file to the Gateway, so that the Gateway shows what it runs. See [A Post-Apply Hook with Git](./08-version-management.md#a-post-apply-hook-with-git). The hook also runs after a reload from a URL, so the version stays correct.
 
 ## Monitor the Result
 
@@ -358,16 +358,16 @@ The Gateway writes nothing to its log if the web server is not available at a re
 
 * Alert on the errors `Unable to retrieve include file` and `Remote Include download error` in the Gateway log.
 
-* Compare the version that each Gateway reports with the version in the manifest, and alert on a Gateway that runs a different version after the reload window. See [BP-VER-2](./07-version-management.md#bp-ver-2).
+* Compare the version that each Gateway reports with the version in the manifest, and alert on a Gateway that runs a different version after the reload window. See [BP-VER-2](./08-version-management.md#bp-ver-2).
 
 ## Related Chapters
 
 * [Include Files from a URL](./02-include-files.md#include-files-from-a-url) - explains the remote files, the cache and the reload.
 
-* [Gateway Configuration Version Management](./07-version-management.md) - explains the repository and the hooks.
+* [Gateway Configuration Version Management](./08-version-management.md) - explains the repository and the hooks.
 
-* [Active Times](./04-active-times.md) - explains how to define a window.
+* [Active Times](./05-active-times.md) - explains how to define a window.
 
-* [Hot Standby Gateways](./09-hot-standby.md) - explains how to load a change on a pair.
+* [Hot Standby Gateways](./10-hot-standby.md) - explains how to load a change on a pair.
 
 * [Upgrades and Releases](../06-operations/03-upgrades-and-releases.md) - explains how to upgrade the software.

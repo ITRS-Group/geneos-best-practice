@@ -6,7 +6,7 @@
 >[!IMPORTANT]
 >Severity is the most important idea in Geneos monitoring. You must understand this chapter to get good results from Geneos. The chapters on planning, configuration and operations refer back to it. Read it before you go on.
 
-Severity is the signal that Operators act on. Any Dataview cell can have a severity, and [Rules](../05-configuration/05-rules.md) set it. Operators see it, Actions and notifications act on it, and it rolls up to the [Managed Entity](../../reference/glossary.md#managed-entity). Other data items, such as a Dataview or a Managed Entity, can also have a severity of their own, but this is rare. They usually take their severity from the items below them. See [Why Operators Stop Seeing Severities](#why-operators-stop-seeing-severities). If a severity has different meanings on different Gateways, in different Include files or for different teams, Operators lose trust in it. Notifications become noise, and teams raise incidents for the wrong things.
+Severity is the signal that Operators act on. Any Dataview cell can have a severity, and [Rules](../05-configuration/06-rules.md) set it. Operators see it, Actions and notifications act on it, and it rolls up to the [Managed Entity](../../reference/glossary.md#managed-entity). Other data items, such as a Dataview or a Managed Entity, can also have a severity of their own, but this is rare. They usually take their severity from the items below them. See [Why Operators Stop Seeing Severities](#why-operators-stop-seeing-severities). If a severity has different meanings on different Gateways, in different Include files or for different teams, Operators lose trust in it. Notifications become noise, and teams raise incidents for the wrong things.
 
 Geneos monitors by exception. Operators react when the monitoring raises an exception. They treat all exceptions of the same severity in the same way. This works only if the severities have the same meaning everywhere.
 
@@ -134,7 +134,7 @@ Both `undefined` and `ok` rank below `warning` and `critical`, so neither raises
 >[!TIP]
 >**BP-SEV-6:** Escalate in steps with delays, from `warning` to `critical`, for conditions that can clear on their own. Go straight to `critical` only for conditions that are a failure when first seen.
 
-A single bad value is often not a problem. For example, a Netprobe reconnects, a cache is busy for a short time, or a queue spikes and drains. A `critical` on the first bad sample teaches Operators to expect false alarms. Move through the severities in steps. Then `warning` means "this is wrong" and `critical` means "this stayed wrong, or is wrong in a way that cannot wait". The [escalating rule](../05-configuration/05-rules.md#the-escalating-rule) does this.
+A single bad value is often not a problem. For example, a Netprobe reconnects, a cache is busy for a short time, or a queue spikes and drains. A `critical` on the first bad sample teaches Operators to expect false alarms. Move through the severities in steps. Then `warning` means "this is wrong" and `critical` means "this stayed wrong, or is wrong in a way that cannot wait". The [escalating rule](../05-configuration/06-rules.md#the-escalating-rule) does this.
 
 Some conditions are a failure when first seen, such as a process that must always run. Set these straight to `critical`.
 
@@ -170,7 +170,7 @@ Each system then does its own task. Geneos reports the state, and the ITSM tool 
 
 ## Related Chapters
 
-* [Rules](../05-configuration/05-rules.md): how to set severities, delays and escalation in a Rule.
+* [Rules](../05-configuration/06-rules.md): how to set severities, delays and escalation in a Rule.
 
 * [Monitoring Layers](../04-planning/02-monitoring-layers.md): how to avoid a `critical` at every layer for one cause.
 

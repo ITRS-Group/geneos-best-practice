@@ -111,7 +111,7 @@ Some activities do not belong to a single role. Agree these activities in your o
 
 * **Who is the Monitoring Engineer.** In smaller organizations, this is the Geneos Administrator. In larger organizations, this can be a central team, or application teams that have access to a limited part of the configuration.
 
-* **Change control.** Some organizations require formal approval and records for every change. Others use peer review. See [Version Management](../guide/05-configuration/07-version-management.md) for how to record each change.
+* **Change control.** Some organizations require formal approval and records for every change. Others use peer review. See [Version Management](../guide/05-configuration/08-version-management.md) for how to record each change.
 
 * **Use of the `cordial` tools.** The guides describe how to do tasks with the `geneos` command, `dv2email`, `servicenow2`, `ims-gateway` and `libemail.so`. Each topic also explains the aim. Organizations that do not use these tools can meet the same aim with other methods.
 
