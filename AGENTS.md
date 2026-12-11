@@ -54,7 +54,7 @@ Follow the Author's Guide. The rules that are easiest to miss:
 
 * Diagram sizes are set in `utils/pdf/render.cjs` (`diagramSize`). A diagram never splits across pages. A wide diagram goes on a landscape page.
 
-* The guide has one version, in `document-control.json`. For a release, set `status` to an empty string, update `date`, add a history row, rebuild with `make pdf` and commit the PDFs.
+* The guide has one version, in `document-control.json`. For a release, set `status` to an empty string, update `date`, add a history row, rebuild with `make pdf`, update the sizes in the download table of `README.md` (and the version in its Document History), and commit the PDFs.
 
 * The PDF build prints a warning for the link from the Getting Started Introduction chapter to `archived-guides/README.md`, because the file is not in the guide. That is expected.
 

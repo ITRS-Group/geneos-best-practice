@@ -20,16 +20,16 @@ New readers start with the Introduction and Geneos in Brief, then read the guide
 
 The PDFs have the same text as the web site. Use them to read offline or to print. The version and the date are on the cover of each PDF.
 
-| Download | Contents |
-|----------|----------|
-| [Whole guide](https://github.com/ITRS-Group/geneos-best-practice/raw/main/pdf/geneos-best-practice-guide.pdf) | All six parts and the reference |
-| [Part 1: Getting Started](https://github.com/ITRS-Group/geneos-best-practice/raw/main/pdf/geneos-best-practice-01-getting-started.pdf) | How to use this guide, what Geneos is and how to get the tools |
-| [Part 2: Installation](https://github.com/ITRS-Group/geneos-best-practice/raw/main/pdf/geneos-best-practice-02-installation.pdf) | Hosts, licensing, software archives, core components and Netprobes |
-| [Part 3: Security](https://github.com/ITRS-Group/geneos-best-practice/raw/main/pdf/geneos-best-practice-03-security.pdf) | TLS certificates, authentication and Netprobe security |
-| [Part 4: Planning](https://github.com/ITRS-Group/geneos-best-practice/raw/main/pdf/geneos-best-practice-04-planning.pdf) | Monitoring layers, names, attributes and severities |
-| [Part 5: Configuration](https://github.com/ITRS-Group/geneos-best-practice/raw/main/pdf/geneos-best-practice-05-configuration.pdf) | Include files, variables, rules, version management and pipelines |
-| [Part 6: Operations](https://github.com/ITRS-Group/geneos-best-practice/raw/main/pdf/geneos-best-practice-06-operations.pdf) | Daily operation, upgrades, monitoring health and coverage |
-| [Reference](https://github.com/ITRS-Group/geneos-best-practice/raw/main/pdf/geneos-best-practice-reference.pdf) | Roles, glossary and the best practice index |
+| Download | Contents | Size |
+|----------|----------|------|
+| [Whole guide](https://github.com/ITRS-Group/geneos-best-practice/raw/main/pdf/geneos-best-practice-guide.pdf) | All six parts and the reference | 3.6 MB |
+| [Part 1: Getting Started](https://github.com/ITRS-Group/geneos-best-practice/raw/main/pdf/geneos-best-practice-01-getting-started.pdf) | How to use this guide, what Geneos is and how to get the tools | 242 KB |
+| [Part 2: Installation](https://github.com/ITRS-Group/geneos-best-practice/raw/main/pdf/geneos-best-practice-02-installation.pdf) | Hosts, licensing, software archives, core components and Netprobes | 678 KB |
+| [Part 3: Security](https://github.com/ITRS-Group/geneos-best-practice/raw/main/pdf/geneos-best-practice-03-security.pdf) | TLS certificates, authentication and Netprobe security | 466 KB |
+| [Part 4: Planning](https://github.com/ITRS-Group/geneos-best-practice/raw/main/pdf/geneos-best-practice-04-planning.pdf) | Monitoring layers, names, attributes and severities | 591 KB |
+| [Part 5: Configuration](https://github.com/ITRS-Group/geneos-best-practice/raw/main/pdf/geneos-best-practice-05-configuration.pdf) | Include files, variables, rules, version management and pipelines | 1.2 MB |
+| [Part 6: Operations](https://github.com/ITRS-Group/geneos-best-practice/raw/main/pdf/geneos-best-practice-06-operations.pdf) | Daily operation, upgrades, monitoring health and coverage | 612 KB |
+| [Reference](https://github.com/ITRS-Group/geneos-best-practice/raw/main/pdf/geneos-best-practice-reference.pdf) | Roles, glossary and the best practice index | 363 KB |
 
 ## Upcoming Changes and Earlier Editions
 
