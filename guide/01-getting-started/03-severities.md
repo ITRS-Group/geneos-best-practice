@@ -12,7 +12,7 @@ Geneos monitors by exception. Operators react when the monitoring raises an exce
 
 This guide recommends one meaning for each severity. Your organization can choose different meanings. This is a local policy decision. Write down the meanings that you choose and apply them in the same way everywhere.
 
-## The Severities
+## Severity Levels
 
 <a id="bp-sev-1"></a>
 >[!TIP]
@@ -28,6 +28,8 @@ A shared meaning for each severity lets Operators respond in the same way on eve
 | `undefined` | Not judged, either by mistake or by choice (see [below](#the-undefined-severity)) | Depends on which; see [below](#the-undefined-severity)       |
 
 `undefined` is the starting state of every cell, before any Rule sets a severity.
+
+These four are the only severity levels in Geneos. No other value is valid, and you cannot add, remove or rename a level. You choose what each level means in your organization, but you cannot change the levels.
 
 ### Critical and Warning
 
@@ -91,9 +93,9 @@ You must know the effects of snooze. A snoozed item does not propagate its sever
 
 * **Limit who can snooze.** Give the `execute` permission on the snooze commands only to the roles that must have it. See [Authentication](../03-security/03-authentication.md).
 
-<!-- CHECK: confirm with the ITRS product owner whether a snooze survives a Gateway restart in all cases, and whether the snooze effects on Actions, alerts and the Event Ticker apply to every item type. The ITRS documentation of the snooze commands does not state these effects. -->
- give each snooze a limit and an owner, and review it later. ITRS provides settings to report the severity changes that automatically unsnooze an item, and to force Actions on snoozed items. Your administrators decide whether to use these settings.
+ITRS provides settings to report the severity changes that automatically unsnooze an item, and to force Actions to run on snoozed items. Your administrators decide whether to use these settings.
 
+<!-- CHECK: confirm with the ITRS product owner whether a snooze survives a Gateway restart in all cases, and whether the snooze effects on Actions, alerts and the Event Ticker apply to every item type. The ITRS documentation of the snooze commands does not state these effects. -->
 A severity-based snooze can behave in an unexpected way if the severity changes to `undefined`, because the item does not return to the attention of the Operator as you expect. Add a time limit to a severity condition when the item can become `undefined`.
 
 For a regular, planned window, such as a nightly batch or weekly maintenance, use [Active Times](../../reference/glossary.md#active-time) in the Rule. Avoid snoozing by hand each time.
