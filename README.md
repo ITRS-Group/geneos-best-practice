@@ -22,14 +22,14 @@ The PDFs have the same text as the web site. Use them to read offline or to prin
 
 | Download | Contents | Size |
 |----------|----------|------|
-| [Whole guide](./pdf/geneos-best-practice-guide.pdf?raw=true) | All six parts and the reference | 4.0 MB |
-| [Part 1: Getting Started](./pdf/geneos-best-practice-01-getting-started.pdf?raw=true) | How to use this guide, what Geneos is, what severities mean and how to get the tools | 379 KB |
-| [Part 2: Installation](./pdf/geneos-best-practice-02-installation.pdf?raw=true) | Hosts, licensing, software archives, core components and Netprobes | 733 KB |
-| [Part 3: Security](./pdf/geneos-best-practice-03-security.pdf?raw=true) | TLS certificates, authentication and Netprobe security | 514 KB |
-| [Part 4: Planning](./pdf/geneos-best-practice-04-planning.pdf?raw=true) | Monitoring layers, names, attributes and severities | 573 KB |
+| [Whole guide](./pdf/geneos-best-practice-guide.pdf?raw=true) | All six parts and the reference | 3.9 MB |
+| [Part 1: Getting Started](./pdf/geneos-best-practice-01-getting-started.pdf?raw=true) | How to use this guide, what Geneos is, what severities mean and how to get the tools | 378 KB |
+| [Part 2: Installation](./pdf/geneos-best-practice-02-installation.pdf?raw=true) | Hosts, licensing, software archives, core components and Netprobes | 731 KB |
+| [Part 3: Security](./pdf/geneos-best-practice-03-security.pdf?raw=true) | TLS certificates, authentication and Netprobe security | 512 KB |
+| [Part 4: Planning](./pdf/geneos-best-practice-04-planning.pdf?raw=true) | Monitoring layers, names, attributes and severities | 572 KB |
 | [Part 5: Configuration](./pdf/geneos-best-practice-05-configuration.pdf?raw=true) | Include files, variables, rules, version management and pipelines | 1.4 MB |
-| [Part 6: Operations](./pdf/geneos-best-practice-06-operations.pdf?raw=true) | Daily operation, upgrades, monitoring health and coverage | 667 KB |
-| [Reference](./pdf/geneos-best-practice-reference.pdf?raw=true) | Roles, glossary and the best practice index | 417 KB |
+| [Part 6: Operations](./pdf/geneos-best-practice-06-operations.pdf?raw=true) | Daily operation, upgrades, monitoring health and coverage | 666 KB |
+| [Reference](./pdf/geneos-best-practice-reference.pdf?raw=true) | Roles, glossary and the best practice index | 416 KB |
 
 ## Upcoming Changes and Earlier Editions
 
@@ -43,7 +43,7 @@ The guide has one version for all chapters. The version, the date, the author an
 
 | Version | Date       | Author                          | Description |
 | ------- | ---------- | ------------------------------- | ----------- |
-| 2.0     | 2026-12-10 | ITRS Professional Services (PG) | First unified edition. The earlier guides (version 1.x) are in [archived-guides](./archived-guides/). |
+| 2.0     | 2026-12-11 | ITRS Professional Services (PG) | First unified edition. The earlier guides (version 1.x) are in [archived-guides](./archived-guides/). |
 
 Copyright 2026 ITRS Group. All Rights Reserved. This document is not company confidential. ITRS Professional Services writes and maintains it. It is a team publication, not an official ITRS Group publication.
 
