@@ -543,21 +543,6 @@ ${rows}
 </section>`;
 }
 
-// The Upcoming Changes page of the web site, from TODO.md, for the front of the PDF.
-function upcomingChangesHtml(root) {
-  const file = path.join(root, 'TODO.md');
-  if (!fs.existsSync(file)) return '';
-  const text = fs.readFileSync(file, 'utf8')
-    .replace(/^# .*\n/, '')
-    .split('\n')
-    .filter((line) => !line.startsWith('>'))
-    .join('\n');
-  const body = new MarkdownIt({ html: false, linkify: false }).render(text)
-    .replace(/<table>/g, '<table class="history">')
-    .replace(/<h2>/g, '<h2>');
-  return `<section class="front">\n<h1 class="front-title">Upcoming Changes</h1>\n${body}</section>`;
-}
-
 function tocHtml(entries, pages) {
   const rows = entries
     .map((entry) => {
@@ -671,10 +656,10 @@ async function buildBook(rootArg, output, selected) {
     let body;
     if (selected) {
       const chosen = sections.filter((item) => item.section === selected).map((item) => item.html);
-      body = [cover, documentControlHtml(config, date, sectionTitle), upcomingChangesHtml(root), tocHtml(toc.filter((entry) => entry.section === selected), pages), ...chosen].join('\n');
+      body = [cover, documentControlHtml(config, date, sectionTitle), tocHtml(toc.filter((entry) => entry.section === selected), pages), ...chosen].join('\n');
     } else {
       const html = sections.map((item) => item.html);
-      body = [cover, documentControlHtml(config, date), upcomingChangesHtml(root), html[0], tocHtml(toc, pages), ...html.slice(1)].join('\n');
+      body = [cover, documentControlHtml(config, date), html[0], tocHtml(toc, pages), ...html.slice(1)].join('\n');
     }
     return htmlPage(selected ? `${config.title} - ${sectionTitle}` : config.title, css, body);
   };
