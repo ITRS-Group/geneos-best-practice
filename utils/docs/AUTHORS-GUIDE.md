@@ -1,12 +1,32 @@
 # Geneos Best Practice Author's Guide
 
-This guide is for anyone who writes or edits the best practice guides.
+This page is for anyone who writes or edits the Geneos Best Practice Guide. For how to build the PDFs and the web site, see [Building the Guide](../README.md).
 
 ## Purpose
 
-Do not rewrite the official documentation. The guides explain how to use Geneos effectively, not what each feature does. Link to the official documentation, through the [Glossary](../../reference/glossary.md) where a term is listed. If something that matters is missing from the official documentation, raise a ticket or suggest a change to the documentation team. The ITRS support articles at support.itrsgroup.com are a source too. They now redirect to docs.itrsgroup.com/docs/faq, so link to the address that you can open.
+Do not rewrite the official documentation. The guides explain how to use Geneos effectively, not what each feature does. Link to the official documentation, through the [Glossary](../../reference/glossary.md) where a term is listed. In every link to docs.itrsgroup.com, use `current` in place of a version number, for example `https://docs.itrsgroup.com/docs/geneos/current/...`. Open each link that you add or change, to check it. If something that matters is missing from the official documentation, raise a ticket or suggest a change to the documentation team. The ITRS support articles at support.itrsgroup.com are a source too. They now redirect to docs.itrsgroup.com/docs/faq, so link to the address that you can open.
 
 The aim is to help users, especially new users, to make informed decisions in their own environments.
+
+## Structure
+
+The guide has six parts: Getting Started, Installation, Security, Planning, Configuration and Operations. Each part is a directory in `guide/`, and each chapter is a Markdown file in it. The file names, such as `02-tls-certificates.md`, set the order. The parts and their summaries are in `utils/pdf/book/book.json`.
+
+* Start each part with an Introduction chapter (`01-introduction.md`). It says what the part covers, who it is for and the order in which to read the chapters.
+
+* Start each chapter with a Note that names its audience, for example `>[!NOTE]` followed by `>**Audience:** Geneos Administrators.`
+
+* End a chapter with a "Related Chapters" section for links to other chapters of this guide. Put links to the ITRS documentation and to other outside pages in a separate "See Also" section. Do not mix the two.
+
+* Call the whole publication "the guide", never "the book".
+
+* Use the name of the product before the general term. Write "Netprobe" first, and tie it to "endpoint agent" only where you must. Name the side where it matters: client, Gateway or proxy.
+
+* Link to other chapters with relative paths, such as `../03-security/02-tls-certificates.md#geneos-tls-export`. The build stops if a link points to a heading that does not exist.
+
+* If you move or rename a chapter, update every link to it, the part list in `README.md` and the chapter names in other chapters. Then run `python3 utils/docs/bp-index.py` to rebuild the best practice index.
+
+* Upcoming Changes is `TODO.md`. Only the maintainer adds items. When a change is in a published version, remove it from the list.
 
 ## Content
 
@@ -48,7 +68,7 @@ Write all guides and reference pages in ASD-STE100 Simplified Technical English.
 
 * Keep paragraphs short, with a topic sentence first. Use a list or a table for steps and for comparisons.
 
-* Keep the tone of advice calm and helpful. Write "Avoid running it on...", not "Never run it on...". Keep a firm "Do not" only where an action causes data loss or a security failure. Do not write about cost or money, for example "buy" or "if you can afford it".
+* Be polite to the reader. Ask with "please" when you ask the reader to do something that is not a step, for example to raise an issue. Keep the tone of advice calm and helpful. Write "Avoid running it on...", not "Never run it on...". Keep a firm "Do not" only where an action causes data loss or a security failure. Do not write about cost or money, for example "buy" or "if you can afford it".
 
 * On first use in a page, write an abbreviation as the full name followed by the abbreviation in brackets, for example "Certificate Authority (CA)", and use the abbreviation after that. Do not explain the meaning there. The Glossary and the later text do that. Do this in best practice statements too.
 
@@ -68,6 +88,8 @@ The city comparison notes and other analogies are explanations, so keep them pla
 
 * Write "Include file" with a lowercase "file" in body text, and title case in headings, table headers and the titles of guides.
 
+* Do not write "This document is not company confidential" in a chapter. Only the PDF cover and Document Control say it, from `document-control.json`.
+
 * Leave a blank line before and after every list item.
 
 * Give every diagram a numbered caption, and refer to the diagram by its number in the text before it. Put the caption on the line after the diagram, in this form: `<a id="figure-3"></a>**Figure 3.** The text of the caption.` Refer to it with `[Figure 3](#figure-3)`. The figure numbers run through the whole guide, in reading order, and do not restart in each part. The PDF build stops if a number is out of order.
@@ -86,4 +108,6 @@ The language after the opening fence decides how the web site shows the block.
 
 ## Using AI Tools
 
-AI tools help with drafting, but they can add errors. Check every command, option and claim against the product or the official documentation before you publish.
+AI tools help with drafting, but they can add errors. Check every command, option and claim against the product or the official documentation before you publish. Do not let a tool invent facts about Geneos behavior.
+
+Tell your AI agent to read [AGENTS.md](../../AGENTS.md) in the root of the repository before it writes or edits a chapter. The file describes the structure of the guide, the language rules (ASD-STE100 and US English), the code block rules, and the PDF and web site builds. `CLAUDE.md` points to the same file. Check the result of the agent against this Author's Guide, which is the authority on style.
