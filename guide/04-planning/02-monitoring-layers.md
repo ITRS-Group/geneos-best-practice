@@ -51,7 +51,7 @@ The layers are a planning tool and a configuration structure. If you use them co
 
 * **Monitor each thing once, at the lowest layer where it belongs.** CPU on a server is a Layer 1 matter, even if the application is the item that suffers. If you monitor the same thing again at a higher layer, one cause gives two alerts.
 
-* **Find where a problem is.** If a Layer 3 check fails and Layers 0 to 2 are healthy, the problem is in the application. If a Layer 1 check fails, the higher-layer alerts on the same host are probably symptoms. Operators can look down the layers to find the cause. See [Severities](./05-severities.md) for why one cause must not raise a `critical` at every layer.
+* **Find where a problem is.** If a Layer 3 check fails and Layers 0 to 2 are healthy, the problem is in the application. If a Layer 1 check fails, the higher-layer alerts on the same host are probably symptoms. Operators can look down the layers to find the cause. See [Severities](../01-getting-started/03-severities.md) for why one cause must not raise a `critical` at every layer.
 
 * **Build upwards.** Configure Layers 0 to 2 in a new environment before you add the first application. Each new application then adds only its own Layer 3 content.
 
@@ -169,7 +169,7 @@ Follow these design guidelines:
 
 * **Common attribute.** Give the entities of a service a common item, such as a `SERVICE` attribute. You can then group them in a View Path and find them with an XPath, although they belong to different applications.
 
-* **Service severities.** Set severities that describe the service, not its parts. Avoid alerts that repeat the alerts of the lower layers. See [Severities](./05-severities.md).
+* **Service severities.** Set severities that describe the service, not its parts. Avoid alerts that repeat the alerts of the lower layers. See [Severities](../01-getting-started/03-severities.md).
 
 * **Response owner.** No single team owns a service, so agree who responds before you raise alerts.
 
@@ -191,7 +191,7 @@ Follow these design guidelines:
 
 * **Active Times.** Use [Active Times](../../reference/glossary.md#active-time) so that Rules apply only when activity is expected, such as business operating hours. Include weekends and holidays, so that a quiet period is not reported as a failure.
 
-* **Presentation.** Show the results to the people who use them, often in dashboards for [Viewers](../../reference/roles-and-responsibilities.md). Keep the severities meaningful. See [Severities](./05-severities.md).
+* **Presentation.** Show the results to the people who use them, often in dashboards for [Viewers](../../reference/roles-and-responsibilities.md). Keep the severities meaningful. See [Severities](../01-getting-started/03-severities.md).
 
 ## Where to Start
 
@@ -203,7 +203,7 @@ The Geneos Dynamic Netprobe Analysis (GDNA) tool in the Cordial repository uses 
 
 * [Entity Attributes](./04-entity-attributes.md): the attributes that each layer sets on its entities.
 
-* [Severities](./05-severities.md): how to avoid a `critical` at every layer for one cause.
+* [Severities](../01-getting-started/03-severities.md): how to avoid a `critical` at every layer for one cause.
 
 * [Include Files](../05-configuration/02-include-files.md): how to apply the Include files and their priorities.
 

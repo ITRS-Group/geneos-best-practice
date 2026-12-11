@@ -21,7 +21,7 @@ After you try the demo system, plan the real installation. Decide these items fi
 
 ## Install the `geneos` Command
 
-Install the `geneos` command on the server, as described in [Getting the Tools](../01-getting-started/04-getting-the-tools.md). Assume that production servers have no Internet access. Stage the program in your [software archives](./05-software-repository.md) and copy it from there. Make sure that it runs:
+Install the `geneos` command on the server, as described in [Getting the Tools](../01-getting-started/05-getting-the-tools.md). Assume that production servers have no Internet access. Stage the program in your [software archives](./05-software-repository.md) and copy it from there. Make sure that it runs:
 
 ```bash
 $ geneos version
@@ -170,7 +170,7 @@ You can use `cron` for other regular tasks. For example, run `geneos clean` from
 
 * [Profiles](./08-profiles.md): how to make the installation repeatable on more servers.
 
-* [Getting the Tools](../01-getting-started/04-getting-the-tools.md): how to download the `geneos` program without administrator privileges.
+* [Getting the Tools](../01-getting-started/05-getting-the-tools.md): how to download the `geneos` program without administrator privileges.
 
 * [TLS Certificates](../03-security/02-tls-certificates.md): how to issue and trust the certificates for the components.
 

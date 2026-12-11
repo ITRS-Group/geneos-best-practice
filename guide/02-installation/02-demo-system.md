@@ -29,7 +29,7 @@ Make sure that you have these items before you build the system:
 
 * **A host.** A 64-bit x86 Linux server, VM or WSL2 session with a few gigabytes of free disk space and normal user access. You do not need `root`, a special account or a specific directory. The default directory is `geneos` in your home directory.
 
-* **The `geneos` program.** Install it first. See [Getting the Tools](../01-getting-started/04-getting-the-tools.md).
+* **The `geneos` program.** Install it first. See [Getting the Tools](../01-getting-started/05-getting-the-tools.md).
 
 * **Software source.** Use an [ITRS account](https://www.itrsgroup.com/?register=1) if the host can reach the ITRS download site. If it cannot, use release archives that you downloaded before. See [Preparing the Archives](./05-software-repository.md).
 
@@ -42,7 +42,7 @@ Make sure that you have these items before you build the system:
 >[!NOTE]
 >**Large downloads and timeouts.** Step 2 downloads the packages from the ITRS site. A download stops if no data arrives for 60 seconds. To allow more time, set `ITRS_DOWNLOAD_TIMEOUT=5m` for the command. See [Preparing the Archives](./05-software-repository.md#preparing-the-archives) for more information.
 
-1. Install the `geneos` program. See [Getting the Tools](../01-getting-started/04-getting-the-tools.md).
+1. Install the `geneos` program. See [Getting the Tools](../01-getting-started/05-getting-the-tools.md).
 
 2. Create the demo system. With an ITRS account, `geneos` downloads the packages that it needs and asks for your password:
 
@@ -81,7 +81,7 @@ A laboratory is useful only when you use it. These suggestions are in the order 
 
 * **Walk the layers.** Expand the State Tree and find the Dataviews that come from each layer. Then open the Gateway Setup Editor and find the Include file for each Dataview. See how the `CATEGORY` and `COMPONENT` attributes on the Managed Entity decide what the Gateway applies. See [Entity Attributes](../04-planning/04-entity-attributes.md).
 
-* **Break something.** Stop a monitored process, or fill a test file system. Watch the severity change and move up the State Tree. See [Severities](../04-planning/05-severities.md).
+* **Break something.** Stop a monitored process, or fill a test file system. Watch the severity change and move up the State Tree. See [Severities](../01-getting-started/03-severities.md).
 
 * **Change the configuration.** Add a Managed Entity or an attribute in the setup, and see what changes. Write your own Include file and add it. See [Include Files](../05-configuration/02-include-files.md).
 

@@ -3,7 +3,10 @@
 >[!NOTE]
 >**Audience:** Monitoring Engineers, who write and change rules. Geneos Administrators must read it to understand the rules in the Cordial Include files. See [Roles and Responsibilities](../../reference/roles-and-responsibilities.md).
 
-Rules turn the values that [samplers](../../reference/glossary.md#sampler) collect into severities. A Dataview cell can be `undefined`, `ok`, `warning` or `critical`, and the severity is what Operators see. Actions and notifications act on the severity, and it rolls up to the [Managed Entity](../../reference/glossary.md#managed-entity). [Severities](../04-planning/05-severities.md) describes what each severity means. This guide describes the rule patterns in the Cordial [Include files](../../reference/glossary.md#include-file). You can use them as they are or copy the pattern for your own rules. The guide starts with the escalating rule. The guide plans more patterns.
+>[!IMPORTANT]
+>A Rule sets a severity, and a severity must have one clear meaning. Read [Severities](../01-getting-started/03-severities.md) before you write a Rule.
+
+Rules turn the values that [samplers](../../reference/glossary.md#sampler) collect into severities. A Dataview cell can be `undefined`, `ok`, `warning` or `critical`, and the severity is what Operators see. Actions and notifications act on the severity, and it rolls up to the [Managed Entity](../../reference/glossary.md#managed-entity). [Severities](../01-getting-started/03-severities.md) describes what each severity means. This guide describes the rule patterns in the Cordial [Include files](../../reference/glossary.md#include-file). You can use them as they are or copy the pattern for your own rules. The guide starts with the escalating rule. The guide plans more patterns.
 
 >[!NOTE]
 >The examples come from `itrs.layer0.foundation.xml`. The Cordial includes are described in the [Include Files](./02-include-files.md) guide. Avoid editing the ITRS Include files. To change a rule, define your own rule in a site Include file that has a higher priority. See [Include Files](./02-include-files.md).

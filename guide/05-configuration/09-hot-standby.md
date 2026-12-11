@@ -100,7 +100,7 @@ Before you start, make sure that the standby server meets these conditions:
 
 * **Ports open.** The firewall rules in the table above are in place.
 
-* **The `geneos` command.** The `geneos` command is installed. See [Getting the Tools](../01-getting-started/04-getting-the-tools.md).
+* **The `geneos` command.** The `geneos` command is installed. See [Getting the Tools](../01-getting-started/05-getting-the-tools.md).
 
 * **Releases available.** The standby server can reach your [software archives](../02-installation/05-software-repository.md).
 

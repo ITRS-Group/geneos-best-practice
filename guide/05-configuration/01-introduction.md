@@ -29,7 +29,7 @@ Follow these steps in order. Each step uses the results of the steps before it.
 
 1. **Set the times.** Define when monitoring is active, and how it follows holidays and time zones. See [Active Times](./04-active-times.md).
 
-1. **Set the severities with Rules.** See [Severities](../04-planning/05-severities.md) for the meaning of each severity, and [Rules](./05-rules.md) for how to write a Rule that follows it.
+1. **Set the severities with Rules.** See [Severities](../01-getting-started/03-severities.md) for the meaning of each severity, and [Rules](./05-rules.md) for how to write a Rule that follows it.
 
 1. **Put the files under version control.** See [Version Management](./07-version-management.md).
 

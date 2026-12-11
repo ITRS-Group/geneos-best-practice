@@ -13,7 +13,7 @@ This page is a short summary of our approach. It gives the main ideas, the main 
 
 * **Describe, do not list.** Give each [Managed Entity](../../reference/glossary.md#managed-entity) a few Attributes, such as its role and its environment. Let the rules select the right entities from those Attributes. Then a new server needs no new rule. See [Entity Attributes](../04-planning/04-entity-attributes.md).
 
-* **Keep names and severities the same everywhere.** A shared naming scheme and one meaning for each severity make the estate easy to read. They also make rules and reports easy to write. See [Naming Conventions](../04-planning/03-naming-conventions.md) and [Severities](../04-planning/05-severities.md).
+* **Keep names and severities the same everywhere.** A shared naming scheme and one meaning for each severity make the estate easy to read. They also make rules and reports easy to write. See [Naming Conventions](../04-planning/03-naming-conventions.md) and [Severities](./03-severities.md).
 
 * **Keep the configuration in version control.** Every change has an author, a reason and a way back. See [Version Management](../05-configuration/07-version-management.md).
 

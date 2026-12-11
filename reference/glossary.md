@@ -169,7 +169,7 @@ The state of a Dataview cell, set by [Rules](#rule): `undefined`, `ok`, `warning
 
 * Official documentation: the Rules sections of [Gateway Rules, Actions, and Alerts](https://docs.itrsgroup.com/docs/geneos/current/processing/monitoring-and-alerts/geneos_rulesactionsalerts_tr/index.html)
 
-* In this guide: [Severities](../guide/04-planning/05-severities.md)
+* In this guide: [Severities](../guide/01-getting-started/03-severities.md)
 
 ## Snooze
 
@@ -177,7 +177,7 @@ A Gateway function that temporarily removes a data item from attention. The item
 
 * Official documentation: the _Snooze commands_ section of [Gateway Commands](https://docs.itrsgroup.com/docs/geneos/current/processing/monitoring-and-alerts/geneos_commands_tr/index.html) and the FAQ [Why are severity changes on snoozed cells not reported on the Event Ticker](https://docs.itrsgroup.com/docs/faq/geneos/360019832457-geneos-active-console-why-are-severity-changes-on-snoozed-cells-not-reported-on-the-event-ticker/index.html)
 
-* In this guide: [Snooze](../guide/04-planning/05-severities.md#snooze)
+* In this guide: [Snooze](../guide/01-getting-started/03-severities.md#snooze)
 
 ## State Tree
 

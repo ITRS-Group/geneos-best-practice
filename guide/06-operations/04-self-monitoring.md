@@ -223,7 +223,7 @@ Use the profiles in this way:
 
 4. Check that every server reports. Compare the list of agents on the Health Gateway with your inventory, as BP-MH-2 describes.
 
-The agent needs the `geneos` command on its server, because the Layer 3 samplers run it to list the instances, certificates and releases. Install it as [Getting the Tools](../01-getting-started/04-getting-the-tools.md) describes.
+The agent needs the `geneos` command on its server, because the Layer 3 samplers run it to list the instances, certificates and releases. Install it as [Getting the Tools](../01-getting-started/05-getting-the-tools.md) describes.
 
 ## Related Chapters
 

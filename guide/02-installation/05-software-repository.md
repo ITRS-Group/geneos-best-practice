@@ -29,7 +29,7 @@ Use the choice that you can maintain. One known location is better than several 
 
 Keep these items in the repository for each version that you approve:
 
-* **The `geneos` program.** Get it from the `cordial` release page. See [Getting the Tools](../01-getting-started/04-getting-the-tools.md).
+* **The `geneos` program.** Get it from the `cordial` release page. See [Getting the Tools](../01-getting-started/05-getting-the-tools.md).
 
 * **Component archives.** Keep each Geneos component archive that you install: Gateway, [Netprobe](../../reference/glossary.md#netprobe) (see [Netprobe Packages with a Java Runtime](#netprobe-packages-with-a-java-runtime)), [Licence Daemon](../../reference/glossary.md#licence-daemon), Web Server and the other components that you use. Keep the version in use and the previous version, so that you can go back to it.
 

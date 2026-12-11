@@ -452,7 +452,7 @@ Technology attributes are less likely to be hierarchical. They represent a matri
 
     | Attribute        | Examples | Description                                                                                                                  |
     | ---------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------- |
-    | `INCIDENT`       | `True`   | Shows if an incident must be created when a critical severity is raised on this entity. See [Severities](./05-severities.md) |
+    | `INCIDENT`       | `True`   | Shows if an incident must be created when a critical severity is raised on this entity. See [Severities](../01-getting-started/03-severities.md) |
     | `SLA`            | `2h`     | Service Level Agreement for the entity                                                                                       |
     | `MAINTENANCE`    | `True`   | Indicates if the entity is currently under maintenance                                                                       |
     | `DECOMMISSIONED` | `True`   | Indicates if the entity has been decommissioned                                                                              |

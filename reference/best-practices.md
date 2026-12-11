@@ -10,7 +10,7 @@ This index lists every numbered best practice statement in the guides, grouped b
 
 ## Getting Started
 
-1. Use the `geneos` command in the `cordial` archive to manage Geneos components on traditional Linux server environments. ([BP-START-1](../guide/01-getting-started/04-getting-the-tools.md#bp-start-1))
+1. Use the `geneos` command in the `cordial` archive to manage Geneos components on traditional Linux server environments. ([BP-START-1](../guide/01-getting-started/05-getting-the-tools.md#bp-start-1))
 
    _Roles: Geneos Administrator, System Administrator_
 
@@ -196,35 +196,35 @@ This index lists every numbered best practice statement in the guides, grouped b
 
 ## Severities
 
-1. Define one meaning and one expected response for each severity across your whole estate, write it down, and apply it identically in every Include file. ([BP-SEV-1](../guide/04-planning/05-severities.md#bp-sev-1))
+1. Define one meaning and one expected response for each severity across your whole estate, write it down, and apply it identically in every Include file. ([BP-SEV-1](../guide/01-getting-started/03-severities.md#bp-sev-1))
 
    _Roles: Monitoring Engineer, Geneos Administrator_
 
-2. Set `critical` only for a condition that the person who receives it can act on and must act on. Use `warning` for anything that is useful to know but does not need immediate action. ([BP-SEV-2](../guide/04-planning/05-severities.md#bp-sev-2))
+2. Set `critical` only for a condition that the person who receives it can act on and must act on. Use `warning` for anything that is useful to know but does not need immediate action. ([BP-SEV-2](../guide/01-getting-started/03-severities.md#bp-sev-2))
 
    _Roles: Monitoring Engineer_
 
-3. Aim for an all green or grey view in normal operations. Treat every `critical` or `warning` that nobody actions as a defect to fix, tune, remove or snooze, and not as normal. ([BP-SEV-3](../guide/04-planning/05-severities.md#bp-sev-3))
+3. Aim for an all green or grey view in normal operations. Treat every `critical` or `warning` that nobody actions as a defect to fix, tune, remove or snooze, and not as normal. ([BP-SEV-3](../guide/01-getting-started/03-severities.md#bp-sev-3))
 
    _Roles: Monitoring Engineer, Operator_
 
-4. Use snooze, with a time limit or a condition chosen to match the reason, for anything that Operators must ignore for a period or until a change occurs. Record why and who snoozed it, and review snoozes regularly so that nobody uses them to hide problems. ([BP-SEV-4](../guide/04-planning/05-severities.md#bp-sev-4))
+4. Use snooze, with a time limit or a condition chosen to match the reason, for anything that Operators must ignore for a period or until a change occurs. Record why and who snoozed it, and review snoozes regularly so that nobody uses them to hide problems. ([BP-SEV-4](../guide/01-getting-started/03-severities.md#bp-sev-4))
 
    _Roles: Operator, Monitoring Engineer_
 
-5. Decide for each Dataview whether positive confirmation is needed. Set `ok` where it is, leave cells `undefined` where only exceptions matter, and monitor explicitly for checks that could fail silently so that `undefined` does not hide a failure. ([BP-SEV-5](../guide/04-planning/05-severities.md#bp-sev-5))
+5. Decide for each Dataview whether positive confirmation is needed. Set `ok` where it is, leave cells `undefined` where only exceptions matter, and monitor explicitly for checks that could fail silently so that `undefined` does not hide a failure. ([BP-SEV-5](../guide/01-getting-started/03-severities.md#bp-sev-5))
 
    _Roles: Monitoring Engineer_
 
-6. Escalate in steps with delays, from `warning` to `critical`, for conditions that can clear on their own. Go straight to `critical` only for conditions that are a failure when first seen. ([BP-SEV-6](../guide/04-planning/05-severities.md#bp-sev-6))
+6. Escalate in steps with delays, from `warning` to `critical`, for conditions that can clear on their own. Go straight to `critical` only for conditions that are a failure when first seen. ([BP-SEV-6](../guide/01-getting-started/03-severities.md#bp-sev-6))
 
    _Roles: Monitoring Engineer_
 
-7. Keep severity independent of business priority, and use attributes or Annotations to carry how important the entity is. ([BP-SEV-7](../guide/04-planning/05-severities.md#bp-sev-7))
+7. Keep severity independent of business priority, and use attributes or Annotations to carry how important the entity is. ([BP-SEV-7](../guide/01-getting-started/03-severities.md#bp-sev-7))
 
    _Roles: Monitoring Engineer, Geneos Administrator_
 
-8. Avoid mapping Geneos severities directly to Information Technology Infrastructure Library (ITIL) priorities. Pass the severity and the entity's attributes to your IT Service Management (ITSM) tool and let it derive impact, urgency and priority. ([BP-SEV-8](../guide/04-planning/05-severities.md#bp-sev-8))
+8. Avoid mapping Geneos severities directly to Information Technology Infrastructure Library (ITIL) priorities. Pass the severity and the entity's attributes to your IT Service Management (ITSM) tool and let it derive impact, urgency and priority. ([BP-SEV-8](../guide/01-getting-started/03-severities.md#bp-sev-8))
 
    _Roles: Monitoring Engineer, Geneos Administrator_
 

@@ -19,10 +19,10 @@ This page lists the work planned for the next releases of this guide, so that yo
 | Knowledge Base Articles and Annotations | Part 5: Configuration | New | Medium | Planned |
 | Dashboards: Active Console and Web Dashboard building, refactoring and templates (the scope is not agreed) | To be decided | New | Medium | Planned |
 | Database Logging: best practices (ITRS Analytics replaces most of the uses) | Part 6: Operations | New | Low | Planned |
-| Snoozing: how to suppress severities for a time without hiding real issues | Part 6: Operations, and Part 4: Planning, Severities | New | To be set | Planned |
+| Snoozing: how to suppress severities for a time without hiding real issues | Part 6: Operations, and Part 1: Severities | New | High | Planned |
 | Throttles and alert noise control: escalation, repeat intervals and alert hierarchies | Part 5: Configuration (with Alerting) | New | To be set | Planned |
 | Layer 4 (dashboards, end-to-end flows) and Layer 5 (analytics): rewrite the generic text | Part 4: Planning, Monitoring Layers | Update | To be set | Planned |
-| Use of the `undefined` severity in the source Dataviews of dashboards | Part 4: Planning, Severities | Update | To be set | Planned |
+| Use of the `undefined` severity in the source Dataviews of dashboards | Part 1: Severities | Update | To be set | Planned |
 | Self-Announcing and Floating Netprobes at scale: names, Types and cleanup | Part 2: Installation, and Part 6: Operations | New | To be set | Planned |
 | Samplers and plug-ins: Toolkit scripts, Gateway-SQL, FKM and Process | Part 5: Configuration | New | To be set | Planned |
 | Performance and sizing: Gateways, Netprobes, Dataviews and cells, and how to find overload | Part 6: Operations | New | To be set | Planned |

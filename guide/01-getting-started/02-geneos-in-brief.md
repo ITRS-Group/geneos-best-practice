@@ -47,6 +47,6 @@ These four terms appear in all of the guides. Read each definition once now. The
 
 * **Include file.** An [Include file](../../reference/glossary.md#include-file) holds a piece of Gateway configuration that you can share and reuse. This guide recommends that you build your configuration in layers with Include files.
 
-* **Severity.** [Severity](../04-planning/05-severities.md) shows whether an item is normal, needs attention or has failed. The user interfaces show it with a color. It moves up the tree of items to the place where an Operator sees it.
+* **Severity.** [Severity](./03-severities.md) shows whether an item is normal, needs attention or has failed. The user interfaces show it with a color. It moves up the tree of items to the place where an Operator sees it.
 
 You do not need to know these terms in detail to continue. Each guide introduces the terms that it needs.

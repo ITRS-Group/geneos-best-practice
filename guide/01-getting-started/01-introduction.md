@@ -34,7 +34,7 @@ The guide follows the life of a Geneos installation. Read it in order the first 
 
 | Section | What it covers |
 | ------- | -------------- |
-| [Getting Started](./02-geneos-in-brief.md) | Geneos in brief, a summary of best practice, and where to get the tools |
+| [Getting Started](./02-geneos-in-brief.md) | Geneos in brief, the meaning of severities, a summary of best practice, and where to get the tools |
 | [Installation](../02-installation/01-introduction.md) | Preparing hosts, installing the core components and the Netprobes |
 | [Security](../03-security/01-introduction.md) | Transport Layer Security (TLS) certificates, who can do what, and the security of the Netprobes |
 | [Planning](../04-planning/01-introduction.md) | Deciding what to monitor and how to name and describe it |

@@ -1,7 +1,10 @@
 # Geneos Best Practice Guide - Severities
 
 >[!NOTE]
->**Audience:** Monitoring Engineers, and Geneos Administrators who define the severity policy. Operators work with the results. See [Roles and Responsibilities](../../reference/roles-and-responsibilities.md).
+>**Audience:** Everyone who works with Geneos. Monitoring Engineers and Geneos Administrators define the severity policy. Operators work with the results. See [Roles and Responsibilities](../../reference/roles-and-responsibilities.md).
+
+>[!IMPORTANT]
+>Severity is the most important idea in Geneos monitoring. You must understand this chapter to get good results from Geneos. The chapters on planning, configuration and operations refer back to it. Read it before you go on.
 
 Severity is the signal that Operators act on. Every Dataview cell has a severity, and [Rules](../05-configuration/05-rules.md) set it. Operators see it, Actions and notifications act on it, and it rolls up to the [Managed Entity](../../reference/glossary.md#managed-entity). If a severity has different meanings on different Gateways, in different Include files or for different teams, Operators lose trust in it. Notifications become noise, and teams raise incidents for the wrong things.
 
@@ -76,7 +79,20 @@ Use snooze for an item that Operators must ignore, for a period or until a chang
 
 The snooze commands can combine conditions. The item is unsnoozed when the first condition is true. See the [Snooze](../../reference/glossary.md#snooze) glossary entry for the official documentation.
 
-You must know the effects of snooze. A snoozed item does not propagate its severity to its parents. The Event Ticker does not report its severity changes, and Actions and alerts do not run, so a snoozed `critical` does not raise an incident. For these reasons, give each snooze a limit and an owner, and review it later. ITRS provides settings to report the severity changes that automatically unsnooze an item, and to force Actions on snoozed items. Your administrators decide whether to use these settings.
+You must know the effects of snooze. A snoozed item does not propagate its severity to its parents. The Event Ticker does not report its severity changes, and Actions and alerts do not run, so a snoozed `critical` does not raise an incident. A snooze is therefore a decision to accept a risk, and the monitoring does not warn you while it lasts. Use these rules to snooze safely:
+
+* **Snooze the smallest item.** Snooze a cell, not the Dataview or the Managed Entity that contains it. A snooze on a Managed Entity also hides every new problem below it.
+
+* **Always give an end.** Choose a time, or a date and time, that matches the work. Avoid a manual snooze, which lasts until someone unsnoozes the item, because people forget it. When you snooze until the severity changes, add a time limit.
+
+* **Give a reason.** Write a comment that says why, who and when. Add a ticket number and the expected end. Set `requireSnoozeComments` on the Gateway, so that a snooze and an unsnooze cannot run without a comment. The Gateway logs the comments, and it can publish them to the database.
+
+* **Review the snoozes.** The snooze information of an item shows the time, the user, the comments and the options. Look at the snoozed items at each shift hand-over. Unsnooze an item when the reason has gone.
+
+* **Limit who can snooze.** Give the `execute` permission on the snooze commands only to the roles that must have it. See [Authentication](../03-security/03-authentication.md).
+
+<!-- CHECK: confirm with the ITRS product owner whether a snooze survives a Gateway restart in all cases, and whether the snooze effects on Actions, alerts and the Event Ticker apply to every item type. The ITRS documentation of the snooze commands does not state these effects. -->
+ give each snooze a limit and an owner, and review it later. ITRS provides settings to report the severity changes that automatically unsnooze an item, and to force Actions on snoozed items. Your administrators decide whether to use these settings.
 
 A severity-based snooze can behave in an unexpected way if the severity changes to `undefined`, because the item does not return to the attention of the Operator as you expect. Add a time limit to a severity condition when the item can become `undefined`.
 
@@ -122,7 +138,7 @@ Some conditions are a failure when first seen, such as a process that must alway
 >[!TIP]
 >**BP-SEV-7:** Keep severity independent of business priority, and use attributes or Annotations to carry how important the entity is.
 
-Severity describes the state of the monitored item. It does not describe how important the item is to the business. A `critical` on a test server is still a `critical`, but it must not get the same response as a `critical` on a production trading system. Avoid raising or lowering the severity to show this. Carry the importance in the entity, for example in the `ENVIRONMENT` and `CATEGORY` [attributes](04-entity-attributes.md), the `INCIDENT` and `SLA` attributes, or an [Annotation](../../reference/glossary.md#annotation). The notification and incident rules then use the importance together with the severity.
+Severity describes the state of the monitored item. It does not describe how important the item is to the business. A `critical` on a test server is still a `critical`, but it must not get the same response as a `critical` on a production trading system. Avoid raising or lowering the severity to show this. Carry the importance in the entity, for example in the `ENVIRONMENT` and `CATEGORY` [attributes](../04-planning/04-entity-attributes.md), the `INCIDENT` and `SLA` attributes, or an [Annotation](../../reference/glossary.md#annotation). The notification and incident rules then use the importance together with the severity.
 
 ### Severity and ITIL
 
@@ -136,7 +152,7 @@ The severity model of Geneos does not follow ITIL. For this reason, the guidance
 
 Avoid making `critical` mean P1, or `warning` mean P3. A one-to-one mapping loses information, and it overstates or understates the priority of many incidents. Instead, follow these steps:
 
-1. **Send the severity.** Send the severity to your ITSM tool as one input, together with the entity's [attributes](04-entity-attributes.md) and any [Annotations](../../reference/glossary.md#annotation).
+1. **Send the severity.** Send the severity to your ITSM tool as one input, together with the entity's [attributes](../04-planning/04-entity-attributes.md) and any [Annotations](../../reference/glossary.md#annotation).
 
 1. **Derive impact.** Use the attributes to derive impact. For example, `ENVIRONMENT`, `CATEGORY`, `APPLICATION` and `SLA` show what is affected and how much it matters. `INCIDENT` shows whether to raise a ticket.
 
@@ -150,6 +166,10 @@ Each system then does its own task. Geneos reports the state, and the ITSM tool 
 
 * [Rules](../05-configuration/05-rules.md): how to set severities, delays and escalation in a Rule.
 
-* [Entity Attributes](./04-entity-attributes.md): the attributes that carry importance and incident information.
+* [Monitoring Layers](../04-planning/02-monitoring-layers.md): how to avoid a `critical` at every layer for one cause.
+
+* [Operations and Maintenance](../06-operations/02-operations-and-maintenance.md): how to work with severities every day.
+
+* [Entity Attributes](../04-planning/04-entity-attributes.md): the attributes that carry importance and incident information.
 
 * [Glossary](../../reference/glossary.md#severity): the official definition of each severity.

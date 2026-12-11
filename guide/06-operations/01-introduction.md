@@ -3,6 +3,9 @@
 >[!NOTE]
 >**Audience:** Geneos Administrators, with System Administrators who provide the servers. Monitoring Engineers read the chapters about health and coverage. See [Roles and Responsibilities](../../reference/roles-and-responsibilities.md).
 
+>[!IMPORTANT]
+>Good operation depends on severities that Operators trust. Read [Severities](../01-getting-started/03-severities.md) first. It explains why a view must be green or grey in normal operation, and how to snooze an item without hiding a real fault.
+
 This section explains how to run a Geneos estate after the installation: the daily commands, the upgrades, and how to check that the monitoring itself works.
 
 ## The Questions That Each Chapter Answers
