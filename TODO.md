@@ -7,11 +7,20 @@ This page lists the work planned for the next releases of this guide, so that yo
 
 ## Planned Changes
 
-| Item | Chapter | Type | Status |
-|------|---------|------|--------|
-| *No items are listed yet.* | | | |
+| Item | Chapter | Type | Priority | Status |
+|------|---------|------|----------|--------|
+| ITRS Analytics: connections, gathering statistics before you publish live data, and monitoring the connections | Part 6: Operations | New | High | Planned |
+| Commands: how to define and use internal and external Commands, with the security effects, authentication and permissions | Part 5: Configuration | New | High | Planned |
+| Gateway Sharing: send selected data to another Gateway for aggregation (Layer 4 and Layer 5) | Part 5: Configuration | New | High | Planned |
+| Advanced Rules: history periods and dynamic thresholds (with ITRS Analytics) | Part 5: Configuration, Rules | Update | High | Planned |
+| Alerting: how to use the alerting system well, and the differences between Rules and Actions and Alerts and Effects | Part 5: Configuration | New | Medium | Planned |
+| Collection Agent: the settings and the self-monitoring | Part 2: Installation, and Part 6: Operations | New | Medium | Planned |
+| Dynamic Entities: how to map the data of the Collection Agent | Part 5: Configuration | New | Medium | Planned |
+| Knowledge Base Articles and Annotations | Part 5: Configuration | New | Medium | Planned |
+| Dashboards: Active Console and Web Dashboard building, refactoring and templates (the scope is not agreed) | To be decided | New | Medium | Planned |
+| Database Logging: best practices (ITRS Analytics replaces most of the uses) | Part 6: Operations | New | Low | Planned |
 
-The Type is **New** for a new chapter or section, and **Update** for a change to text that exists.
+The Type is **New** for a new chapter or section, and **Update** for a change to text that exists. The Priority is **High**, **Medium** or **Low**. The Chapter is where the text is likely to go.
 
 When a change is in a published version, we remove it from this list. The Document Control page records the change in the history of that version.
 
