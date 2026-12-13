@@ -29,7 +29,7 @@ The PDFs have the same text as the web site. Use them to read offline or to prin
 | [Part 4: Planning](./pdf/geneos-best-practice-04-planning.pdf?raw=true) | Monitoring layers, names, attributes and severities | 528 KB |
 | [Part 5: Configuration](./pdf/geneos-best-practice-05-configuration.pdf?raw=true) | Include files, variables, rules, version management and pipelines | 1.3 MB |
 | [Part 6: Operations](./pdf/geneos-best-practice-06-operations.pdf?raw=true) | Daily operation, upgrades, monitoring health and coverage | 622 KB |
-| [Reference](./pdf/geneos-best-practice-reference.pdf?raw=true) | Roles, glossary and the best practice index | 372 KB |
+| [Reference](./pdf/geneos-best-practice-reference.pdf?raw=true) | Roles, glossary and the best practice index | 373 KB |
 
 ## Upcoming Changes and Earlier Editions
 
@@ -43,6 +43,7 @@ The guide has one version for all chapters. The version, the date, the author an
 
 | Version | Date       | Author                          | Description |
 | ------- | ---------- | ------------------------------- | ----------- |
+| 2.0.1   | 2026-12-14 | ITRS Professional Services (PG) | Minor changes to the web site only. The content of the guide is not changed. |
 | 2.0     | 2026-12-11 | ITRS Professional Services (PG) | First unified edition. The earlier guides (version 1.x) are in [archived-guides](./archived-guides/). |
 
 Copyright 2026 ITRS Group. All Rights Reserved. This document is not company confidential. ITRS Professional Services writes and maintains it. It is a team publication, not an official ITRS Group publication.

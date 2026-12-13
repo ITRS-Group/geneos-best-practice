@@ -14,7 +14,7 @@
 // Links to files that are not in the site go to the repository on GitHub.
 // DARK_DIR holds a second set of diagrams for dark mode, in the same layout
 // (see darken-mermaid.cjs). Each page has a contents drawer, breadcrumbs, a
-// settings menu (theme, font, downloads), search (Pagefind runs afterwards,
+// Site menu (theme, font, downloads), search (Pagefind runs afterwards,
 // see build-site.sh), copy buttons on code blocks and a footer with the
 // version. README.md is not a page: index.html is the landing page.
 
@@ -28,6 +28,29 @@ const PDF_ASSETS = path.join(HERE, '..', 'pdf', 'assets');
 const REPO_URL = (process.env.SITE_REPO_URL || 'https://github.com/ITRS-Group/geneos-best-practice').replace(/\/$/, '');
 const BRANCH = process.env.SITE_BRANCH || 'main';
 const FONT_DIR = process.env.SITE_FONT_DIR || '/usr/local/share/fonts/barlow';
+
+// A diagram is an image, so the reader's browser cannot use the site font for its text.
+// A diagram that uses Barlow carries the font inside the SVG (only the faces it needs,
+// as data URLs), and the text then has the same widths as when the diagram was drawn.
+const DIAGRAM_FACES = [
+  { file: 'Barlow-Regular.ttf', weight: 400, style: 'normal', needed: () => true },
+  { file: 'Barlow-Bold.ttf', weight: 700, style: 'normal', needed: (svg) => /font-weight:\s*(bold|[6-9]00)|<strong|<b>/i.test(svg) },
+  { file: 'Barlow-Italic.ttf', weight: 400, style: 'italic', needed: (svg) => /font-style:\s*italic|<em|<i>/i.test(svg) },
+];
+
+function embedDiagramFont(svg, fontDir = FONT_DIR) {
+  if (!/font-family:[^;}]*Barlow/i.test(svg) || /@font-face/.test(svg)) return svg;
+  const rules = DIAGRAM_FACES.filter((face) => face.needed(svg) && fs.existsSync(path.join(fontDir, face.file))).map((face) => {
+    const data = fs.readFileSync(path.join(fontDir, face.file)).toString('base64');
+    return `@font-face{font-family:Barlow;font-weight:${face.weight};font-style:${face.style};src:url(data:font/ttf;base64,${data}) format("truetype");}`;
+  });
+  if (!rules.length) return svg;
+  return svg.replace('<style>', `<style>${rules.join('')}`);
+}
+
+function copyDiagram(from, to) {
+  fs.writeFileSync(to, embedDiagramFont(fs.readFileSync(from, 'utf8')));
+}
 
 const ALERTS = {
   note: ['Note', 'M0 8a8 8 0 1 1 16 0A8 8 0 0 1 0 8Zm8-6.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13ZM6.5 7.75A.75.75 0 0 1 7.25 7h1a.75.75 0 0 1 .75.75v2.75h.25a.75.75 0 0 1 0 1.5h-2a.75.75 0 0 1 0-1.5h.25v-2h-.25a.75.75 0 0 1-.75-.75ZM8 6a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z'],
@@ -391,7 +414,7 @@ function renderBody(doc, ctx) {
       return -1;
     })();
     const meta = toks[openIdx]?.meta;
-    const link = meta?.anchor ? `<a class="anchor" href="#${meta.anchor}" aria-label="Link to this section">#</a>` : '';
+    const link = meta?.anchor ? `<a class="anchor" href="#${meta.anchor}" aria-label="Link to this section">${icon('link', 18)}</a>` : '';
     const closing = defaultRule ? defaultRule(toks, idx, options, environment, self) : self.renderToken(toks, idx, options);
     return link + closing;
   };
@@ -424,11 +447,15 @@ const ICONS = {
   download: '<path d="M7.25 1h1.5v6.9l2.2-2.2 1.1 1.1L8 10.6 3.95 6.8l1.1-1.1 2.2 2.2V1ZM2 13h12v1.5H2V13Z"/>',
   copy: '<path d="M0 6.75C0 5.78.78 5 1.75 5h1.5v1.5h-1.5a.25.25 0 0 0-.25.25v7.5c0 .14.11.25.25.25h7.5a.25.25 0 0 0 .25-.25v-1.5H11v1.5A1.75 1.75 0 0 1 9.25 16h-7.5A1.75 1.75 0 0 1 0 14.25v-7.5ZM5 1.75C5 .78 5.78 0 6.75 0h7.5C15.22 0 16 .78 16 1.75v7.5A1.75 1.75 0 0 1 14.25 11h-7.5A1.75 1.75 0 0 1 5 9.25v-7.5Zm1.75-.25a.25.25 0 0 0-.25.25v7.5c0 .14.11.25.25.25h7.5a.25.25 0 0 0 .25-.25v-7.5a.25.25 0 0 0-.25-.25h-7.5Z"/>',
   check: '<path d="M13.78 4.22a.75.75 0 0 1 0 1.06l-7.25 7.25a.75.75 0 0 1-1.06 0L2.22 9.28a.75.75 0 0 1 1.06-1.06L6 10.94l6.72-6.72a.75.75 0 0 1 1.06 0Z"/>',
+  // The chain used for heading links on docs.itrsgroup.com (24 x 24, see VIEWBOXES).
+  link: '<path d="M3.9 12c0-1.71 1.39-3.1 3.1-3.1h4V7H7c-2.76 0-5 2.24-5 5s2.24 5 5 5h4v-1.9H7c-1.71 0-3.1-1.39-3.1-3.1zM8 13h8v-2H8v2zm9-6h-4v1.9h4c1.71 0 3.1 1.39 3.1 3.1s-1.39 3.1-3.1 3.1h-4V17h4c2.76 0 5-2.24 5-5s-2.24-5-5-5z"/>',
   file: '<path d="M2 1.75C2 .78 2.78 0 3.75 0h6.59c.46 0 .9.18 1.23.51l2.92 2.92c.33.33.51.77.51 1.23v9.59A1.75 1.75 0 0 1 13.25 16h-9.5A1.75 1.75 0 0 1 2 14.25V1.75Zm1.75-.25a.25.25 0 0 0-.25.25v12.5c0 .14.11.25.25.25h9.5a.25.25 0 0 0 .25-.25V6h-2.75A1.75 1.75 0 0 1 9 4.25V1.5H3.75Zm6.75.06v2.69c0 .14.11.25.25.25h2.69L10.5 1.56Z"/>',
 };
 
+const VIEWBOXES = { link: '0 0 24 24' };
+
 function icon(name, size = 16) {
-  return `<svg class="icon" viewBox="0 0 16 16" width="${size}" height="${size}" aria-hidden="true" fill="currentColor">${ICONS[name]}</svg>`;
+  return `<svg class="icon" viewBox="${VIEWBOXES[name] || '0 0 16 16'}" width="${size}" height="${size}" aria-hidden="true" fill="currentColor">${ICONS[name]}</svg>`;
 }
 
 const GENEOS_DOCS_URL = 'https://docs.itrsgroup.com/docs/geneos/current/index.html';
@@ -454,7 +481,7 @@ function formatSize(bytes) {
 // Runs before the page is drawn, so that the saved theme, font and drawer
 // state are in place without a flash. The defaults are in the style sheet, so
 // the page also works without JavaScript.
-const HEAD_SCRIPT = `(function(){var r=document.documentElement;r.classList.remove('no-js');r.classList.add('js');try{var s=localStorage;var t=s.getItem('gbp-theme')||'system';r.dataset.themePref=t;r.dataset.theme=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';r.dataset.font=s.getItem('gbp-font')||'barlow';var w=matchMedia('(min-width: 1000px)').matches;var d=s.getItem('gbp-drawer');if(w&&d==='closed')r.classList.add('drawer-closed');if(!w&&sessionStorage.getItem('gbp-keep')==='1'){sessionStorage.removeItem('gbp-keep');r.classList.add('drawer-shown');}}catch(e){r.dataset.theme='light';}})();`;
+const HEAD_SCRIPT = `(function(){var r=document.documentElement;r.classList.remove('no-js');r.classList.add('js');try{var s=localStorage;var t=s.getItem('gbp-theme')||'system';r.dataset.themePref=t;r.dataset.theme=t==='dark'||(t==='system'&&matchMedia('(prefers-color-scheme: dark)').matches)?'dark':'light';r.dataset.font=s.getItem('gbp-font')||'barlow';var z=parseInt(s.getItem('gbp-zoom'),10);var f=1,m=1;if(z>=80&&z<=140){m=z/100;f=1+(m-1)/2;r.style.setProperty('--zoom',z/100);r.style.setProperty('--zoom-chrome',f);}var w=matchMedia('(min-width: 1000px)').matches;if(w){var d=s.getItem('gbp-drawer'),o=s.getItem('gbp-on-page'),l=d?d==='open':innerWidth-300*f>=780*m,q=o?o==='open':innerWidth-540*f>=960*m;if(l&&q&&innerWidth-540*f<860*m){if(!d&&o)l=false;else if(d&&!o)q=false;}if(l)r.classList.add('drawer-open');if(q)r.classList.add('on-page-open');if(d)r.classList.add('drawer-saved');if(o)r.classList.add('on-page-saved');}else if(sessionStorage.getItem('gbp-keep')==='1'){sessionStorage.removeItem('gbp-keep');r.classList.add('drawer-shown');}}catch(e){r.dataset.theme='light';}})();`;
 
 function headHtml({ doc, up, title, description, rootUrl }) {
   return `<meta charset="utf-8">
@@ -500,15 +527,19 @@ function headerHtml({ doc, up, config, ctx }) {
   <a class="version-pill" href="${up('document-control.html')}" title="Version and status of this guide. Open the document control page.">${escapeHtml(versionLabel(config))}</a>
   <span class="top-actions">
     <button class="top-btn" id="search-open" type="button" aria-label="Search the guide" title="Search ( / )">${icon('search')}<span class="top-btn-text">Search</span><kbd>/</kbd></button>
-    <button class="top-btn" id="settings-open" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="settings" aria-label="Settings and downloads" title="Settings and downloads">${icon('gear')}<span class="top-btn-text">Settings</span></button>
+    <button class="top-btn" id="settings-open" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="settings" aria-label="Site settings and downloads" title="Site settings and downloads">${icon('gear')}<span class="top-btn-text">Site</span></button>
   </span>
-  <div class="menu" id="settings" role="dialog" aria-label="Settings and downloads" hidden>
+  <div class="menu" id="settings" role="dialog" aria-label="Site settings and downloads" hidden>
     <div class="seg" role="group" aria-label="Theme" data-setting="theme"><span class="seg-label">Theme</span>
       <button type="button" data-value="system">System</button><button type="button" data-value="light">Light</button><button type="button" data-value="dark">Dark</button>
     </div>
     <div class="seg" role="group" aria-label="Font" data-setting="font"><span class="seg-label">Font</span>
       <button type="button" data-value="barlow">Barlow</button><button type="button" data-value="system">System</button>
     </div>
+    <div class="seg seg-range" role="group" aria-label="Text size"><label class="seg-label" for="zoom-range">Text size</label>
+      <input type="range" id="zoom-range" min="80" max="140" step="5" value="100" title="Make the text of the page smaller or larger. You can also pinch the text, or hold Ctrl and use the mouse wheel."><output id="zoom-out" for="zoom-range">100%</output>
+    </div>
+    <p class="menu-reset"><button type="button" id="settings-reset" title="Forget the saved theme, font, text size and drawer choices">Reset to defaults</button></p>
     <p class="menu-title">Download</p>
     <ul class="menu-links">
 ${menuLinks}
@@ -519,10 +550,11 @@ ${all}
 <dialog id="search-dialog" aria-label="Search"><button class="dialog-close" id="search-close" type="button" aria-label="Close search">&times;</button><div id="search"></div></dialog>`;
 }
 
-function footerHtml({ config, up }) {
+function footerHtml({ config, up, downloads = false }) {
+  const note = downloads ? ' To download the PDFs or the Markdown source of a chapter, use the Site button at the top of the page.' : '';
   return `<footer class="site-foot">
   <p class="foot-title"><a href="${up('index.html')}">${escapeHtml(config.title)}</a> <a class="foot-version" href="${up('document-control.html')}">${escapeHtml(versionLabel(config))}</a> <span class="foot-date">${escapeHtml(config.date)}</span></p>
-  <p class="foot-text">${escapeHtml(config.copyright)} ${disclaimerHtml(config, { inline: true })}</p>
+  <p class="foot-text">${escapeHtml(config.copyright)} ${disclaimerHtml(config, { inline: true })}${note}</p>
 </footer>`;
 }
 
@@ -545,7 +577,10 @@ function drawerHtml({ doc, nav, up }) {
 ${items}
     </ol>
   </nav>
-  <button class="ribbon" id="drawer-toggle" type="button" aria-controls="drawer" aria-expanded="true" title="Show or hide the contents">${icon('chevron', 14)}<span>Contents</span></button>
+  <div class="ribbon-wrap">
+    <button class="ribbon" id="drawer-toggle" type="button" aria-controls="drawer" aria-expanded="true" title="Show or hide the contents">${icon('chevron', 14)}<span>Contents</span></button>
+    <button class="ribbon-x" id="drawer-reset" type="button" aria-label="Use the default for Contents" title="Forget your choice and use the default for Contents">&times;</button>
+  </div>
 </aside>
 <div class="scrim" id="scrim" hidden></div>`;
 }
@@ -565,9 +600,15 @@ function pageHtml({ doc, body, nav, config, ctx, prev, next, rootUrl }) {
   const toc = doc.headings.filter((h) => h.level === 2 || h.level === 3);
   const tocHtml =
     toc.length > 1
-      ? `<nav class="on-page" aria-label="On this page"><p>On this page</p><ul>${toc
-          .map((h) => `<li class="l${h.level}"><a href="#${h.slug}">${escapeHtml(h.text)}</a></li>`)
-          .join('')}</ul></nav>`
+      ? `<aside class="on-page" id="on-page" aria-label="On this page">
+  <nav class="on-page-inner" aria-label="On this page"><p>On this page</p><ul>${toc
+    .map((h) => `<li class="l${h.level}"><a href="#${h.slug}">${escapeHtml(h.text)}</a></li>`)
+    .join('')}</ul></nav>
+  <div class="ribbon-wrap ribbon-wrap-right">
+    <button class="ribbon ribbon-right" id="on-page-toggle" type="button" aria-controls="on-page" aria-expanded="false" title="Show or hide the headings of this page">${icon('chevron', 14)}<span>On this page</span></button>
+    <button class="ribbon-x" id="on-page-reset" type="button" aria-label="Use the default for On this page" title="Forget your choice and use the default for On this page">&times;</button>
+  </div>
+</aside>`
       : '';
 
   const links = downloadLinks({ doc, ctx, up, config });
@@ -575,9 +616,6 @@ function pageHtml({ doc, body, nav, config, ctx, prev, next, rootUrl }) {
   const printNote = `<p class="print-note">This is the web version of the guide. For a printed copy, use the PDF of ${
     section ? `this section (${escapeHtml(sectionPdfName(doc.group.key))})` : 'the guide'
   } or the whole guide (geneos-best-practice-guide.pdf), from ${escapeHtml(ctx.siteUrl)}/#downloads</p>`;
-  const markdown = doc.group && !doc.virtual ? `<a href="${up(doc.relative)}" download>Download this chapter (Markdown)</a>` : '';
-  const pdf = section ? `<a href="${section.href}" download>Download ${escapeHtml(doc.group.title)} (PDF)</a>` : '';
-  const book = ctx.pdfs.has('book') ? `<a href="${up('pdf/geneos-best-practice-guide.pdf')}" download>Download the whole guide (PDF)</a>` : '';
 
   const pagerLink = (target, kind) =>
     `<a class="${kind}" href="${up(target.out)}" rel="${kind === 'prev' ? 'prev' : 'next'}" title="${escapeHtml(target.title)}"><span class="dir">${kind === 'prev' ? 'Previous' : 'Next'}</span><strong>${escapeHtml(target.title)}</strong><small>${
@@ -593,7 +631,7 @@ function pageHtml({ doc, body, nav, config, ctx, prev, next, rootUrl }) {
 <head>
 ${headHtml({ doc, up, title: pageTitle, description: config.subtitle, rootUrl: root })}
 </head>
-<body class="has-drawer">
+<body class="has-drawer${tocHtml ? ' has-on-page' : ''}">
 ${headerHtml({ doc, up, config, ctx })}
 ${doc.group ? drawerHtml({ doc, nav, up }) : ''}
 <div class="layout">
@@ -605,12 +643,11 @@ ${doc.group ? drawerHtml({ doc, nav, up }) : ''}
 ${body}
       </article>
       ${pager}
-      <p class="page-links">${pdf} ${book} ${markdown}</p>
-      ${footerHtml({ config, up })}
+      ${footerHtml({ config, up, downloads: true })}
     </main>
-    ${tocHtml}
   </div>
 </div>
+${tocHtml}
 </body>
 </html>
 `;
@@ -635,7 +672,7 @@ function landingHtml({ doc, body, nav, config, ctx }) {
   <h3><a href="${up(group.docs[0].out)}">${escapeHtml(group.title)}</a></h3>
   <p>${escapeHtml(group.summary)}</p>
   <p class="card-meta">${group.docs.length} ${group.docs.length === 1 ? 'chapter' : 'chapters'}</p>
-  <p class="card-actions"><a class="btn small primary" href="${up(group.docs[0].out)}">Read online</a>${pdf}</p>
+  ${pdf ? `<p class="card-actions">${pdf}</p>` : ''}
 </li>`;
     })
     .join('\n');
@@ -654,7 +691,7 @@ function landingHtml({ doc, body, nav, config, ctx }) {
   const downloads = ctx.pdfs.size
     ? `<section class="downloads" id="downloads">
   <h2>Download the guide</h2>
-  <p>Prefer to read offline or to print? Every part is also a PDF, built from the same text as this site. Each chapter page also offers its Markdown source from the settings menu.</p>
+  <p>Prefer to read offline or to print? Every part is also a PDF, built from the same text as this site. Each chapter page also offers its Markdown source from the Site menu.</p>
   ${bookCard}
 </section>`
     : '';
@@ -794,10 +831,11 @@ function main(argv) {
   for (const image of ctx.images) {
     const target = path.join(out, image);
     fs.mkdirSync(path.dirname(target), { recursive: true });
-    fs.copyFileSync(path.join(root, image), target);
+    if (image.endsWith('.svg')) copyDiagram(path.join(root, image), target);
+    else fs.copyFileSync(path.join(root, image), target);
   }
   for (const image of ctx.darkImages) {
-    fs.copyFileSync(path.join(ctx.darkDir, image), path.join(out, darkName(image)));
+    copyDiagram(path.join(ctx.darkDir, image), path.join(out, darkName(image)));
   }
 
   fs.copyFileSync(path.join(PDF_ASSETS, 'itrs-logo.svg'), path.join(out, 'assets', 'itrs-logo.svg'));
@@ -834,4 +872,4 @@ function main(argv) {
 
 if (require.main === module) main(process.argv.slice(2));
 
-module.exports = { parsePrompts, installFenceRule, disclaimerHtml, svgSize, convertAlertTokens, resolveHref, outputPath, versionLabel, formatSize, darkName };
+module.exports = { embedDiagramFont, parsePrompts, installFenceRule, disclaimerHtml, svgSize, convertAlertTokens, resolveHref, outputPath, versionLabel, formatSize, darkName };

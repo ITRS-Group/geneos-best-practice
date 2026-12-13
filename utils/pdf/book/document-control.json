@@ -1,6 +1,6 @@
 {
-  "version": "2.0",
-  "date": "2026-12-11",
+  "version": "2.0.1",
+  "date": "2026-12-14",
   "status": "",
   "copyright": "Copyright 2026 ITRS Group. All Rights Reserved.",
   "authors": [
@@ -10,6 +10,12 @@
   "disclaimer": "This document is written and maintained by ITRS Professional Services. Read it together with the ITRS Geneos product documentation.",
   "confidentiality": "This document is not company confidential.",
   "history": [
+    {
+      "version": "2.0.1",
+      "date": "2026-12-14",
+      "author": "ITRS Professional Services (PG)",
+      "notes": "Minor changes to the web site only. The content of the guide is not changed. The web site has a drawer for \"On this page\" and a text size control, and the Site menu can reset the saved settings. Diagrams use the Barlow font."
+    },
     {
       "version": "2.0",
       "date": "2026-12-11",

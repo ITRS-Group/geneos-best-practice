@@ -1,6 +1,6 @@
-// Behavior of the site: settings menu, contents drawer, search, copy buttons
+// Behavior of the site: settings menu (with reset to defaults), text size, contents drawer, search, copy buttons
 // and the highlight in the "On this page" list. The theme, font and drawer
-// state are set before the page is drawn by a small script in each page.
+// states are set before the page is drawn by a small script in each page.
 (function () {
   'use strict';
   var doc = document;
@@ -37,6 +37,67 @@
     menu.hidden = true;
     menuButton.setAttribute('aria-expanded', 'false');
   }
+  // ---- Text size: a zoom of the page text, apart from the browser zoom, saved as gbp-zoom.
+  // A slider in the menu, Ctrl and the mouse wheel (a trackpad pinch is sent the same
+  // way), and a two finger pinch on the text. The range is small on purpose.
+  var ZMIN = 80;
+  var ZMAX = 140;
+  var zoomRange = doc.getElementById('zoom-range');
+  var zoomOut = doc.getElementById('zoom-out');
+  var chromeZoom = 1; // the bar and the drawers zoom at half the rate of the text
+  var zoomNow = parseInt(store.get('gbp-zoom'), 10);
+  if (!(zoomNow >= ZMIN && zoomNow <= ZMAX)) zoomNow = 100;
+  function applyZoom(value, save) {
+    zoomNow = Math.max(ZMIN, Math.min(ZMAX, value));
+    var shown = Math.round(zoomNow);
+    chromeZoom = 1 + (shown / 100 - 1) / 2;
+    root.style.setProperty('--zoom', String(shown / 100));
+    root.style.setProperty('--zoom-chrome', String(chromeZoom));
+    if (zoomRange) zoomRange.value = String(shown);
+    if (zoomOut) zoomOut.textContent = shown + '%';
+    if (save) store.set('gbp-zoom', String(shown));
+    // The drawers change width, so the room for the text changes.
+    if (typeof panels !== 'undefined' && wide.matches) { layoutDrawers(); sync(); }
+  }
+  applyZoom(zoomNow, false);
+  if (zoomRange) zoomRange.addEventListener('input', function () { applyZoom(parseInt(zoomRange.value, 10), true); });
+  var content = doc.getElementById('content');
+  if (content) {
+    // A mouse wheel notch is a step of 5%. A trackpad pinch sends many small turns.
+    content.addEventListener('wheel', function (event) {
+      if (!event.ctrlKey) return;
+      event.preventDefault();
+      var step = event.deltaMode === 1 || Math.abs(event.deltaY) >= 50 ? (event.deltaY < 0 ? 5 : -5) : -event.deltaY * 0.5;
+      applyZoom(zoomNow + step, true);
+    }, { passive: false });
+    var pinch = null;
+    var spread = function (t) { return Math.hypot(t[0].clientX - t[1].clientX, t[0].clientY - t[1].clientY); };
+    content.addEventListener('touchstart', function (event) {
+      pinch = event.touches.length === 2 ? { from: spread(event.touches), zoom: zoomNow } : null;
+    }, { passive: true });
+    content.addEventListener('touchmove', function (event) {
+      if (!pinch || event.touches.length !== 2 || !pinch.from) return;
+      event.preventDefault();
+      applyZoom(pinch.zoom * spread(event.touches) / pinch.from, false);
+    }, { passive: false });
+    var endPinch = function (event) {
+      if (pinch && event.touches.length < 2) { pinch = null; applyZoom(zoomNow, true); }
+    };
+    content.addEventListener('touchend', endPinch);
+    content.addEventListener('touchcancel', endPinch);
+  }
+
+  // Forget every saved choice (theme, font and both drawers) and go back to the defaults.
+  function resetSettings() {
+    try {
+      ['gbp-theme', 'gbp-font', 'gbp-zoom', 'gbp-drawer', 'gbp-on-page'].forEach(function (key) { localStorage.removeItem(key); });
+    } catch (e) { /* private mode */ }
+    applyTheme('system');
+    applyFont('barlow');
+    applyZoom(100, false);
+    restoreAll();
+    markPressed();
+  }
   if (menu && menuButton) {
     markPressed();
     menuButton.addEventListener('click', function (event) {
@@ -47,6 +108,7 @@
     });
     menu.addEventListener('click', function (event) {
       event.stopPropagation();
+      if (event.target.closest('#settings-reset')) { resetSettings(); return; }
       var button = event.target.closest('button[data-value]');
       if (!button) return;
       var setting = button.parentElement.dataset.setting;
@@ -57,52 +119,123 @@
     doc.addEventListener('click', closeMenu);
   }
 
-  // ---- Contents drawer. Wide screens: open unless the reader closed it (remembered).
-  // Narrow screens: closed unless the reader opened it (not remembered).
-  var toggle = doc.getElementById('drawer-toggle');
+  // ---- Contents drawer (left) and "On this page" drawer (right).
+  // From 1000px the drawers push the page. The reader's choice for each one (open or
+  // closed) is saved in localStorage and used on every page. With no saved choice,
+  // Contents is open and "On this page" is open only when both fit. Choosing one
+  // drawer can hide the other if the text would get too narrow (see layoutDrawers).
+  // Below 1000px a drawer covers the page, is closed unless the reader opened it,
+  // is not saved, and opening one closes the other.
   var scrim = doc.getElementById('scrim');
-  function drawerOpen() {
-    return wide.matches ? !root.classList.contains('drawer-closed') : root.classList.contains('drawer-shown');
+  var panels = {
+    left: { toggle: doc.getElementById('drawer-toggle'), key: 'gbp-drawer', open: 'drawer-open', shown: 'drawer-shown' },
+    right: { toggle: doc.getElementById('on-page-toggle'), key: 'gbp-on-page', open: 'on-page-open', shown: 'on-page-shown' },
+  };
+  function isOpen(p) {
+    return wide.matches ? root.classList.contains(p.open) : root.classList.contains(p.shown);
   }
-  function showDrawer(open) {
+  function setOpen(p, open) {
     if (wide.matches) {
-      root.classList.toggle('drawer-closed', !open);
-      store.set('gbp-drawer', open ? 'open' : 'closed');
+      store.set(p.key, open ? 'open' : 'closed');
+      layoutDrawers();
     } else {
-      root.classList.toggle('drawer-shown', open);
+      root.classList.toggle(p.shown, open);
     }
-    sync();
+  }
+  // From 1000px the open state of both drawers comes from the saved choices and the
+  // width alone, so it is the same on every page. A drawer with no saved choice is
+  // open by default (Contents when the text keeps 780px, "On this page" when both
+  // fit). If the reader has chosen one drawer and both would leave too little width for the text, the one
+  // with no saved choice is hidden. It comes back when the other one is closed.
+  // Keep the numbers the same as in the script in the head of each page.
+  function layoutDrawers() {
+    var style = getComputedStyle(root);
+    var leftW = (parseInt(style.getPropertyValue('--drawer-w'), 10) || 300) * chromeZoom;
+    var rightW = (parseInt(style.getPropertyValue('--on-page-w'), 10) || 240) * chromeZoom;
+    var savedL = store.get(panels.left.key);
+    var savedR = store.get(panels.right.key);
+    // The text needs 860px (CSS pixels of the page text) with both drawers and 780px with
+    // Contents alone, so at a text zoom it needs that times the zoom on the screen.
+    // "On this page" opens by default with 100px to spare.
+    var zoom = Math.round(zoomNow) / 100;
+    var room = window.innerWidth - leftW - rightW;
+    var openL = wide.matches && (savedL ? savedL === 'open' : window.innerWidth - leftW >= 780 * zoom);
+    var openR = wide.matches && (savedR ? savedR === 'open' : room >= 960 * zoom);
+    if (openL && openR && room < 860 * zoom) {
+      if (!savedL && savedR) openL = false;
+      else if (savedL && !savedR) openR = false;
+    }
+    root.classList.remove(panels.left.shown, panels.right.shown);
+    root.classList.toggle(panels.left.open, openL);
+    root.classList.toggle(panels.right.open, openR);
+    root.classList.toggle('drawer-saved', !!savedL);
+    root.classList.toggle('on-page-saved', !!savedR);
   }
   function sync() {
-    if (!toggle) return;
-    var open = drawerOpen();
-    toggle.setAttribute('aria-expanded', String(open));
-    if (scrim) scrim.hidden = wide.matches || !open;
+    var cover = false;
+    Object.keys(panels).forEach(function (name) {
+      var p = panels[name];
+      if (!p.toggle) return;
+      var open = isOpen(p);
+      p.toggle.setAttribute('aria-expanded', String(open));
+      if (open && !wide.matches) cover = true;
+    });
+    if (scrim) scrim.hidden = !cover;
   }
-  if (toggle) {
-    toggle.addEventListener('click', function () { showDrawer(!drawerOpen()); });
-    if (scrim) scrim.addEventListener('click', function () { showDrawer(false); });
-    var change = function () {
-      root.classList.remove('drawer-shown');
-      root.classList.toggle('drawer-closed', wide.matches && store.get('gbp-drawer') === 'closed');
-      sync();
-    };
-    if (wide.addEventListener) wide.addEventListener('change', change);
-    // On a narrow screen, choosing another section opens its first chapter, and the drawer
-    // stays open on that page so that the reader can choose a chapter. Choosing a chapter,
-    // or clicking away from the drawer, closes it.
-    doc.querySelectorAll('#drawer a.sec-link').forEach(function (link) {
-      link.addEventListener('click', function () {
-        if (!wide.matches) { try { sessionStorage.setItem('gbp-keep', '1'); } catch (e) { /* private mode */ } }
-      });
+  function show(name, open) {
+    var p = panels[name];
+    var other = panels[name === 'left' ? 'right' : 'left'];
+    setOpen(p, open);
+    // Two covering drawers would overlap, so opening one closes the other.
+    if (open && !wide.matches && other.toggle) setOpen(other, false);
+    sync();
+  }
+  function closeCovers() {
+    Object.keys(panels).forEach(function (name) {
+      var p = panels[name];
+      if (p.toggle && !wide.matches && isOpen(p)) setOpen(p, false);
     });
     sync();
   }
+  Object.keys(panels).forEach(function (name) {
+    var p = panels[name];
+    if (!p.toggle) return;
+    p.toggle.addEventListener('click', function () { show(name, !isOpen(p)); });
+  });
+  // The small x under a ribbon forgets the saved choice for that drawer.
+  [['drawer-reset', 'left'], ['on-page-reset', 'right']].forEach(function (pair) {
+    var button = doc.getElementById(pair[0]);
+    if (!button) return;
+    button.addEventListener('click', function () {
+      try { localStorage.removeItem(panels[pair[1]].key); } catch (e) { /* private mode */ }
+      restoreAll();
+    });
+  });
+  function restoreAll() { layoutDrawers(); sync(); }
+  // A resize below 1000px (a phone's address bar, for example) must not close a drawer.
+  window.addEventListener('resize', function () { if (wide.matches) restoreAll(); });
+  if (wide.addEventListener) wide.addEventListener('change', restoreAll);
+  if (scrim) scrim.addEventListener('click', closeCovers);
+  // On a narrow screen, choosing another section opens its first chapter, and the drawer
+  // stays open on that page so that the reader can choose a chapter. Choosing a chapter,
+  // or clicking away from the drawer, closes it.
+  doc.querySelectorAll('#drawer a.sec-link').forEach(function (link) {
+    link.addEventListener('click', function () {
+      if (!wide.matches) { try { sessionStorage.setItem('gbp-keep', '1'); } catch (e) { /* private mode */ } }
+    });
+  });
+  // Choosing a heading in a covering "On this page" drawer closes it.
+  doc.querySelectorAll('#on-page a').forEach(function (link) {
+    link.addEventListener('click', function () {
+      if (!wide.matches && isOpen(panels.right)) show('right', false);
+    });
+  });
+  sync();
 
   doc.addEventListener('keydown', function (event) {
     if (event.key === 'Escape') {
       closeMenu();
-      if (toggle && !wide.matches && drawerOpen()) showDrawer(false);
+      closeCovers();
     }
   });
 

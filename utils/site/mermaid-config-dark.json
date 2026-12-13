@@ -1,12 +1,13 @@
 {
-  "fontFamily": "Arial, Helvetica, sans-serif",
+  "fontFamily": "Barlow, \"Open Sans\", sans-serif",
   "htmlLabels": false,
   "flowchart": {
     "htmlLabels": false,
     "padding": 12
   },
   "themeVariables": {
-    "fontFamily": "Arial, Helvetica, sans-serif",
+    "fontFamily": "Barlow, \"Open Sans\", sans-serif",
     "edgeLabelBackground": "#0c1022"
-  }
+  },
+  "themeCSS": "text, tspan, span, p, div { font-family: Barlow, \"Open Sans\", sans-serif; }"
 }
