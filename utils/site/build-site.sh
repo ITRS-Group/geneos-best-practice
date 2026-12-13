@@ -15,14 +15,16 @@ mkdir -p "$sources"
 cp -a "$work"/. "$sources"/
 printf '%s\n' '{ "args": ["--no-sandbox"] }' > "$staging/puppeteer.json"
 
-# Diagrams are drawn to fit the text in the font that the converter has, but
-# the reader's browser draws the text in its own font, so a font that is only
-# on one of the two makes labels spill out of their boxes. Arial has the same
-# widths as the Liberation Sans in this image (and Helvetica on Mac), so every
-# diagram uses it. mermaid-config.json sets it for the diagrams that set no
-# font, and the lines below replace the font that some diagrams set themselves.
+# Diagrams are drawn to fit the text in the font that the converter has. This image has
+# Barlow, so every diagram uses it, as the rest of the site does. A diagram is an image,
+# so the reader's browser cannot use the site font for it. site.cjs puts the Barlow faces
+# that a diagram needs inside its SVG, and the text has the same widths as when it was
+# drawn. Open Sans is the fallback. mermaid-config.json sets the font for the diagrams that
+# set none (and its themeCSS sets it on the text of the diagram types that ignore the
+# font setting, such as block diagrams), and the lines below replace the font that
+# some diagrams set themselves.
 grep -rl --include='*.md' 'fontFamily' "$sources/guide" "$sources/reference" | while IFS= read -r source; do
-    sed -i -E 's/"fontFamily": "[^"]*"/"fontFamily": "Arial, Helvetica, sans-serif"/g' "$source"
+    sed -i -E 's/"fontFamily": "[^"]*"/"fontFamily": "Barlow, \\"Open Sans\\", sans-serif"/g' "$source"
 done
 mermaid_config=/app/site/mermaid-config.json
 mermaid_config_dark=/app/site/mermaid-config-dark.json

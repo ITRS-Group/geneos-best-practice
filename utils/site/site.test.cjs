@@ -3,7 +3,7 @@
 const test = require('node:test');
 const assert = require('node:assert');
 const MarkdownIt = require('markdown-it');
-const { parsePrompts, installFenceRule, disclaimerHtml, svgSize, convertAlertTokens, outputPath, versionLabel, formatSize, darkName } = require('./site.cjs');
+const { embedDiagramFont, parsePrompts, installFenceRule, disclaimerHtml, svgSize, convertAlertTokens, outputPath, versionLabel, formatSize, darkName } = require('./site.cjs');
 const { darken } = require('./darken-mermaid.cjs');
 
 function render(source) {
@@ -111,4 +111,22 @@ test('the copy button is only for code, and prompts are not copied', () => {
   assert.match(html, /data-copy-text="geneos ls"/);
   assert.match(html, /<span class="prompt prompt-user"[^>]*>\$ <\/span>geneos ls/);
   assert.match(html, /\nname\n/);
+});
+
+test('a diagram that uses Barlow carries the faces it needs, and only those', () => {
+  const fs = require('node:fs');
+  const os = require('node:os');
+  const path = require('node:path');
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'fonts-'));
+  for (const name of ['Barlow-Regular.ttf', 'Barlow-Bold.ttf', 'Barlow-Italic.ttf']) fs.writeFileSync(path.join(dir, name), name);
+  const plain = '<svg><style>#a{font-family:"Barlow", Arial;}</style></svg>';
+  const out = embedDiagramFont(plain, dir);
+  assert.match(out, /@font-face\{font-family:Barlow;font-weight:400/);
+  assert.doesNotMatch(out, /font-weight:700/);
+  assert.match(embedDiagramFont('<svg><style>#a{font-family:Barlow;}</style><g style="font-weight: bold"></g></svg>', dir), /font-weight:700/);
+  // A diagram in another font, or one that already has the font, is not changed.
+  const other = '<svg><style>#a{font-family:Arial;}</style></svg>';
+  assert.strictEqual(embedDiagramFont(other, dir), other);
+  assert.strictEqual(embedDiagramFont(out, dir), out);
+  fs.rmSync(dir, { recursive: true });
 });
