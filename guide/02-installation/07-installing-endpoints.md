@@ -49,7 +49,7 @@ The System Administrator prepares these items before the installation starts. Th
 
 * **Operating system.** Use a supported version and architecture. The Geneos Compatibility Matrix lists the supported versions.
 
-* **Package.** Get the Netprobe package for the approved Geneos version. Use your local software archives. See [Software Archives](./05-software-repository.md). Production servers cannot download it. Use the standard package. Use the smaller minimal package only if you do not need the Collection Agent and its plugins.
+* **Package.** Get the Netprobe package for the approved Geneos version. Use your local software archives. See [Software Archives](./05-software-repository.md). Production servers cannot download it. Use the standard package. Use the smaller minimal package only if you do not need the Collection Agent and its plugins. From Geneos 7.13.0, you can also choose a package with a bundled Java runtime. See [Choose the Package](#choose-the-package).
 
 * **Administrative access.** You need administrative access to the server. On Linux, this is root through `sudo`. On Windows, this is a local Administrator account.
 
@@ -131,11 +131,29 @@ Each version stays in its own directory, so an upgrade does not overwrite the pr
 >[!NOTE]
 >This section describes installation with standard system tools, such as the RPM or `tar.gz` package and `systemd`. If you installed the Netprobe with the method in the previous section, go to [Securing the Connection](#securing-the-connection).
 
-ITRS supplies the Linux Netprobe as an RPM package and as a `tar.gz` package. Both packages contain the same Netprobe. Use the RPM package if your standards permit it. The operating system package database then records the installed version. Use the `tar.gz` package if your organization does not permit third-party RPM packages.
+ITRS supplies the Linux Netprobe as an RPM package and as a `tar.gz` package. Both packages contain the same Netprobe. With an RPM package, the operating system package database records the installed version.
 
-ITRS supplies one generic package for 64-bit Linux. From Geneos 7.11.2, this package also covers Red Hat Enterprise Linux (RHEL) 8. Do not rename a package to make it fit a different release.
+In the command blocks of this section, a command that only shows or checks something is optional. An optional command starts with `# ` and follows a line that starts with `# Optional:`. It does nothing until you remove the `# `. The other commands are necessary.
 
-Use a consistent layout. It makes upgrades and rollback simpler:
+### Choose the Package
+
+The commands in this section use Geneos 7.13.0. Replace `<VERSION>` with the version that you approved. A package name has this form: `geneos-netprobe-<TYPE>[-jre]-<VERSION>[-<PLATFORM>]-linux-x64.<rpm or tar.gz>`. You make three choices:
+
+* **Type.** The `standard` package has the Collection Agent and its plugins. The `minimal` package is smaller and does not have them.
+
+* **Java runtime.** From Geneos 7.13.0, each package is also available with `-jre` in the name, for example `geneos-netprobe-standard-jre-7.13.0-linux-x64.rpm`. This package has a Java 21 runtime (Eclipse Temurin) in the `jre` directory of the Netprobe. The Netprobe finds the runtime there. The package is about 160 MB larger. Use it if the host has no Java and a plugin needs Java. The `-jre` RPM conflicts with the plain RPM of the same version. Install only one of them on a host.
+
+* **Platform.** The generic package, for example `geneos-netprobe-standard-7.13.0-linux-x64.rpm`, runs on RHEL 8, 9 and 10. The download portal also has builds with `-el9-` or `-el10-` after the version, for example `geneos-netprobe-standard-7.13.0-el9-linux-x64.rpm`. On RHEL 9 and RHEL 10, use the build for your release. These builds needed no extra library in a test on a basic installation. The generic package needs an extra library on RHEL 9. See [Check the Libraries and the Version](#check-the-libraries-and-the-version).
+
+  For RHEL 8, use the generic package from Geneos 7.11.2. Before that release, ITRS supplied a separate RHEL 8 package (`-el8-`). The last one is 7.11.1. Do not rename a package to make it fit a different release.
+
+For ARM (`aarch64`) servers, ITRS supplies the RHEL 9 and RHEL 10 builds as `tar.gz` packages only.
+
+Use the RPM package if your standards permit it. Use the `tar.gz` package if your distribution does not use RPM, or if your organization does not permit third-party RPM packages. Do the steps for one method: RPM or `tar.gz`. The steps after the two methods are the same for both.
+
+### Plan the Layout
+
+Use a consistent layout for both methods. It makes upgrades and rollback simpler:
 
 * **Versions.** Install each version in its own directory, for example `/opt/itrs/geneos/<VERSION>/netprobe`. Run the Netprobe through a fixed link, for example `/opt/itrs/netprobe-current`. Change the link at each upgrade.
 
@@ -145,7 +163,123 @@ Use a consistent layout. It makes upgrades and rollback simpler:
 
 * **Working files.** Use one working directory and one log file for each Netprobe. Name them with the port number. Then you can run several Netprobes on one host without conflicts.
 
-Install every shared library that the Netprobe needs. To check, run `ldd` on the Netprobe program. The command must not show `not found` for any library. On RHEL 8, Netprobe versions before 7.12.1 also need the `libnsl` package.
+### Install from RPM
+
+The RPM package installs each version into its own directory, `/opt/itrs/geneos/<VERSION>/netprobe`. The ITRS documentation also describes a local `yum` repository. You can use it if you have one.
+
+#### Get and Check the RPM Package
+
+Copy the package to the server. Keep it for a rollback. The ITRS RPM packages have no signature. The `rpm -K` command can report only that the digests are correct (`digests OK`). It does not show where the package came from. Compare the SHA-256 value of the file with the value that you recorded when you downloaded it. Or follow your software validation policy:
+
+```bash
+sudo install -d -m 0755 /opt/itrs/rpms
+sudo cp geneos-netprobe-standard-<VERSION>-linux-x64.rpm /opt/itrs/rpms/
+cd /opt/itrs/rpms
+rpm -K geneos-netprobe-standard-<VERSION>-linux-x64.rpm
+# Optional: show the package details and the path of the Netprobe program
+# rpm -qip geneos-netprobe-standard-<VERSION>-linux-x64.rpm
+# rpm -qlp geneos-netprobe-standard-<VERSION>-linux-x64.rpm | grep 'netprobe.linux_64$'
+```
+
+#### Install the Package
+
+Install the package and set the fixed link. If the package uses a different directory, find it with the optional `rpm -ql` command. Use that directory in the link. To install a `-jre` package or an `-el9-` or `-el10-` build, use its file name in the same commands:
+
+```bash
+sudo dnf install -y /opt/itrs/rpms/geneos-netprobe-standard-<VERSION>-linux-x64.rpm
+sudo ln -sfn /opt/itrs/geneos/<VERSION>/netprobe /opt/itrs/netprobe-current
+# Optional: show the installed package, its directory and the link
+# rpm -qa 'geneos-netprobe*'
+# rpm -ql $(rpm -qa 'geneos-netprobe*') | grep 'netprobe.linux_64$'
+# ls -l /opt/itrs/netprobe-current/netprobe.linux_64
+```
+
+#### Install in Another Directory
+
+An RPM installs into `/opt/itrs/geneos/<VERSION>` by default. You can change this directory with the `rpm` command. The `dnf` command has no option for this. The prefix of the package is the directory of the version, so give the full path with the version:
+
+```bash
+sudo rpm -ivh --prefix=/srv/itrs/geneos/<VERSION> \
+    /opt/itrs/rpms/geneos-netprobe-standard-<VERSION>-linux-x64.rpm
+sudo ln -sfn /srv/itrs/geneos/<VERSION>/netprobe /opt/itrs/netprobe-current
+# Optional: show the directory that the package used
+# rpm -ql geneos-netprobe | grep 'netprobe.linux_64$'
+```
+
+The optional command shows the directory that the package used. To check that a package can move, run `rpm -qp --queryformat '%{PREFIXES}\n' <FILE>`. The command shows the default directory if the package can move. It shows `(none)` if the package cannot move.
+
+Use the new directory in the link. Give the `--prefix` option for each version that you install. Do not change the files of the package by hand, because `rpm` then reports them as modified. The fixed link `/opt/itrs/netprobe-current` is not part of the package. You can put it in any directory, but the unit file must use the same path. Another method is to mount a file system at `/opt/itrs/geneos`.
+
+#### Keep More Than One Version
+
+The `standard` RPM of every version has the same package name, `geneos-netprobe`. The package manager treats a new version in these ways:
+
+* **`dnf install` or `dnf upgrade`.** A different version replaces the installed version. The command also removes the directory of the old version. Only one version remains.
+
+* **`rpm -ivh`.** A different version is added to the installed version. Each version stays in its own directory. To remove a version that you do not need, use `rpm -e`. To list the installed versions, use `rpm -qa 'geneos-netprobe*'`.
+
+* **The `-jre` package.** This is a different package, `geneos-netprobe-standard-jre`. You can install it with a plain package of another version, for example `-jre` 7.13.0 with plain 7.12.2. It conflicts with the plain package of the same version. In this case, `dnf install` stops and suggests `--allowerasing`. This option removes the plain package and installs the `-jre` package. Use it only when you want to change the form of the same version. See [Upgrading and Rolling Back an RPM Installation](#upgrading-and-rolling-back-an-rpm-installation).
+
+Each Netprobe runs one version. You can keep two versions at the same time, for example to move many Netprobes one by one. Install the second version with `rpm -ivh`. Use a separate link for each group of Netprobes, for example `/opt/itrs/netprobe-current` and `/opt/itrs/netprobe-next`. For the Netprobes that use the second link, use a drop-in file that changes `ExecStart`.
+
+### Install from tar.gz
+
+With the `tar.gz` package, you create the directory of the version and set the ownership yourself. The package database does not record the installation. Record the version and the method, as [Verifying the Installation](#verifying-the-installation) describes.
+
+#### Get and Check the tar.gz Package
+
+The operating system cannot check a signature of a `tar.gz` package. Compare its SHA-256 value with the value that you recorded when you downloaded it:
+
+```bash
+sudo install -d -m 0755 /opt/itrs/packages
+sudo cp geneos-netprobe-standard-<VERSION>-linux-x64.tar.gz /opt/itrs/packages/
+cd /opt/itrs/packages
+sha256sum geneos-netprobe-standard-<VERSION>-linux-x64.tar.gz
+# Optional: list the first files of the package
+# tar -tzf geneos-netprobe-standard-<VERSION>-linux-x64.tar.gz | head -20
+```
+
+#### Unpack the Package
+
+Unpack each version into its own directory. Do not unpack over an older version. This does not remove the old files, and it leaves nothing for a rollback. The option `--no-same-owner` makes root the owner of the files. Then make the files read-only for other users, set the SELinux labels and set the link. The `restorecon` command is in the `policycoreutils` package. On a host without SELinux, omit that command:
+
+```bash
+sudo install -d -m 0755 /opt/itrs/geneos/<VERSION>
+sudo tar -xzf /opt/itrs/packages/geneos-netprobe-standard-<VERSION>-linux-x64.tar.gz \
+    -C /opt/itrs/geneos/<VERSION> --no-same-owner
+sudo chown -R root:root /opt/itrs/geneos/<VERSION>
+sudo chmod -R go-w /opt/itrs/geneos/<VERSION>
+sudo restorecon -R /opt/itrs/geneos/<VERSION>
+sudo ln -sfn /opt/itrs/geneos/<VERSION>/netprobe /opt/itrs/netprobe-current
+# Optional: show the directory that has the Netprobe program
+# sudo find /opt/itrs/geneos/<VERSION> -name netprobe.linux_64 -type f
+```
+
+The Netprobe program is normally in `/opt/itrs/geneos/<VERSION>/netprobe`. If the package uses a different directory, find it with the optional `find` command. Use that directory in the link. Keep the package in `/opt/itrs/packages` until you accept the next upgrade.
+
+### Check the Libraries and the Version
+
+Do this check after you install the Netprobe with either method. The Netprobe needs shared libraries. The first command must show nothing. If it shows `not found`, install the missing library with `dnf`. The optional commands show the version and the options of this build:
+
+```bash
+LD_LIBRARY_PATH=/opt/itrs/netprobe-current/lib64 \
+    ldd /opt/itrs/netprobe-current/netprobe.linux_64 | grep 'not found'
+# Optional: show the version and the options of this build
+# LD_LIBRARY_PATH=/opt/itrs/netprobe-current/lib64 \
+#     /opt/itrs/netprobe-current/netprobe.linux_64 -version
+# LD_LIBRARY_PATH=/opt/itrs/netprobe-current/lib64 \
+#     /opt/itrs/netprobe-current/netprobe.linux_64 -help
+```
+
+The ITRS documentation lists these libraries for RHEL 9 and RHEL 10: `openssl-libs`, `libxcrypt`, `glibc` and `zlib`. Normally, these are already installed. A test with Geneos 7.13.0 on basic installations gave these results:
+
+* **RHEL 9 and RHEL 10, `-el9-` and `-el10-` builds.** No library was missing.
+
+* **RHEL 9, generic package.** The library `libcrypt.so.1` was missing, and `ldd` showed `not found`. The `libxcrypt-compat` package has this library. Install it with `dnf`.
+
+* **RHEL 8, generic package.** No library was missing.
+
+The dedicated RHEL 8 package for 7.11.1 and earlier needs the `libnsl` package. A generic package before 7.12.1 also needs it. From 7.12.1, the package includes the library.
 
 ### Create the Service Account and Directories
 
@@ -231,18 +365,21 @@ Each setting does this:
 With `Type=simple`, `systemd` reports the service as started when the process starts. It does not wait for the port. Check that the port is open and that the Netprobe writes to its log file.
 
 >[!NOTE]
->This unit file does not send the Netprobe logs to `systemd`. The Netprobe writes them directly to the file that `LOG_FILENAME` names. The `journalctl` command does not show them. Read the file directly, for example with `tail -f`.
+>This unit file does not send the Netprobe logs to `systemd`. The Netprobe writes them directly to the file that `LOG_FILENAME` names. The `journalctl` command shows only the start and stop events of the service. Read the log file directly, for example with `tail -f`.
 
 Enable and start the Netprobe. Then check it:
 
 ```bash
 sudo systemctl daemon-reload
-sudo systemd-analyze verify netprobe@7036.service
 sudo systemctl enable --now netprobe@7036.service
-systemctl status netprobe@7036.service --no-pager
-sudo ss -lntp 'sport = :7036'
-sudo tail -n 50 /var/log/geneos/netprobe_7036.log
+# Optional: check the unit file, the service, the port and the log. See Verifying the Installation
+# sudo systemd-analyze verify netprobe@7036.service
+# systemctl status netprobe@7036.service --no-pager
+# sudo ss -lntp 'sport = :7036'
+# sudo tail -n 50 /var/log/geneos/netprobe_7036.log
 ```
+
+The option `-secure-port` is available from Geneos 7.12. For earlier releases, use `-port %i -secure`. This older form also works in later releases. Do not use `-secure` and `-secure-port` together. To see the options of your build, use `-help`. See also the [Netprobe command-line options](https://docs.itrsgroup.com/docs/geneos/current/collection/netprobe/configuration/netprobe-command-line-options/index.html).
 
 If a host must run without TLS as an agreed exception, use `-port %i` instead of `-secure-port %i`. Remove the two certificate options. Record the exception.
 
@@ -354,12 +491,13 @@ This is an example of a Linux installation layout. Root owns the program files a
 ```text
 /opt/itrs
 ├── geneos
-│   ├── 7.11.2
+│   ├── 7.12.2
 │   │   └── netprobe                  program files, owned by root
-│   └── 7.12.2
+│   └── 7.13.0
 │       └── netprobe
-├── netprobe-current ->  /opt/itrs/geneos/7.12.2/netprobe
-└── packages                          previous packages, kept for rollback
+├── netprobe-current ->  /opt/itrs/geneos/7.13.0/netprobe
+├── rpms                              previous RPM packages, kept for rollback (RPM)
+└── packages                          previous tar.gz packages, kept for rollback (tar.gz)
 
 /etc/geneos/netprobe                  configuration, readable by the service account
 ├── netprobe.env                      settings shared by all Netprobes on the host
@@ -421,9 +559,84 @@ Do each upgrade in an approved change window. Upgrade one host first. Check that
 
 Before an upgrade, do these tasks. Record the installed version. Make a backup of the configuration. Include the service definition and, on Windows, the registry key. Keep the previous package for a rollback. Then follow the steps for your platform:
 
-* **Linux.** Install the new version in a new directory next to the old version. Check it. Stop the service. Change the link to the new directory. Start the service. To roll back, change the link to the old directory.
+* **Linux.** Install the new version in a new directory next to the old version. Check it. Stop the service. Change the link to the new directory. Start the service. To roll back, change the link to the old directory. The next two sections give the commands.
 
 * **Windows.** Run the new installer with the same options as the original installation. Check the settings. Set again any setting that the installer did not keep. To roll back, restore the backed-up folder and the registry key.
+
+### Upgrading and Rolling Back an RPM Installation
+
+Record the state and back up the configuration and the unit file. Stop all the Netprobes, upgrade the package and set the link. Keep the previous RPM in `/opt/itrs/rpms`:
+
+```bash
+rpm -qa 'geneos-netprobe*' | tee /tmp/netprobe-before.txt
+readlink -f /opt/itrs/netprobe-current | tee -a /tmp/netprobe-before.txt
+sudo tar -czf /root/netprobe-config-$(date +%Y%m%d%H%M%S).tgz \
+    /etc/geneos/netprobe /etc/systemd/system/netprobe@*
+sudo cp geneos-netprobe-standard-<NEW_VERSION>-linux-x64.rpm /opt/itrs/rpms/
+sudo systemctl stop 'netprobe@*.service'
+sudo dnf upgrade -y /opt/itrs/rpms/geneos-netprobe-standard-<NEW_VERSION>-linux-x64.rpm
+sudo ln -sfn /opt/itrs/geneos/<NEW_VERSION>/netprobe /opt/itrs/netprobe-current
+# Optional: show the directory that the new package used
+# rpm -ql $(rpm -qa 'geneos-netprobe*') | grep 'netprobe.linux_64$'
+sudo systemctl start netprobe@7036.service
+```
+
+Start every other instance in the same way. Then do the checks in [Verifying the Installation](#verifying-the-installation).
+
+The `dnf upgrade` command removes the directory of the old version. Until you set the link again, `/opt/itrs/netprobe-current` points to a directory that does not exist. You cannot roll back with a link change, because the old directory is gone. To roll back, use `dnf downgrade` with the RPM that you kept. Then set the link to the previous version. This also works from a generic package to the dedicated RHEL 8 package of 7.11.1.
+
+An upgrade does not keep changes in the Java runtime of an older `-jre` version, for example an imported certificate. Make these changes again in the new version.
+
+To keep the old directory, install the new version with `rpm -ivh` instead of `dnf upgrade`. Then set the link. Both versions stay installed, and you can roll back with only a link change. After you accept the upgrade, remove the old version with `rpm -e`. To roll back after `dnf upgrade`, do these steps:
+
+```bash
+sudo systemctl stop 'netprobe@*.service'
+sudo dnf downgrade -y /opt/itrs/rpms/geneos-netprobe-standard-<PREVIOUS_VERSION>-linux-x64.rpm
+sudo ln -sfn /opt/itrs/geneos/<PREVIOUS_VERSION>/netprobe /opt/itrs/netprobe-current
+sudo systemctl start netprobe@7036.service
+```
+
+If you changed the configuration files during the upgrade, restore them from the backup. Run `sudo systemctl daemon-reload` before you start the service.
+
+A package with a Java runtime and a package without one are different packages. The `dnf upgrade` command cannot change from one form to the other, and `rpm -Uvh` stops with a conflict if the version is the same. To change the form, use one of these methods:
+
+* **Change the form and the version.** Install the new package with `dnf install`. The two packages are installed side by side, because they have different versions. Set the link to the new version. When you accept the change, remove the old package with `dnf remove`.
+
+* **Change the form of the same version.** Stop the Netprobes. Install the new package with `dnf install --allowerasing`. The command removes the old package and installs the new package in the same directory. Then start the Netprobes.
+
+### Upgrading and Rolling Back a `tar.gz` Installation
+
+Unpack and check the new version while the current Netprobe runs. The outage then covers only the stop, the link change and the start:
+
+```bash
+readlink -f /opt/itrs/netprobe-current | tee /tmp/netprobe-before.txt
+sudo cp geneos-netprobe-standard-<NEW_VERSION>-linux-x64.tar.gz /opt/itrs/packages/
+sha256sum /opt/itrs/packages/geneos-netprobe-standard-<NEW_VERSION>-linux-x64.tar.gz
+sudo install -d -m 0755 /opt/itrs/geneos/<NEW_VERSION>
+sudo tar -xzf /opt/itrs/packages/geneos-netprobe-standard-<NEW_VERSION>-linux-x64.tar.gz \
+    -C /opt/itrs/geneos/<NEW_VERSION> --no-same-owner
+sudo chown -R root:root /opt/itrs/geneos/<NEW_VERSION>
+sudo chmod -R go-w /opt/itrs/geneos/<NEW_VERSION>
+sudo restorecon -R /opt/itrs/geneos/<NEW_VERSION>
+LD_LIBRARY_PATH=/opt/itrs/geneos/<NEW_VERSION>/netprobe/lib64 \
+    ldd /opt/itrs/geneos/<NEW_VERSION>/netprobe/netprobe.linux_64 | grep 'not found'
+```
+
+In this layout, the configuration, the certificates, the working directories and the logs are outside the installation directory. Do not copy them. If someone added local files to the old installation directory, copy these files to the new directory. Then switch to the new version:
+
+```bash
+sudo systemctl stop 'netprobe@*.service'
+sudo ln -sfn /opt/itrs/geneos/<NEW_VERSION>/netprobe /opt/itrs/netprobe-current
+sudo systemctl start netprobe@7036.service
+```
+
+To roll back, set the link to the previous directory. The file `/tmp/netprobe-before.txt` has its name. Do not remove the previous directory and package until you accept the upgrade. Before you remove a directory, use `readlink -f /opt/itrs/netprobe-current` to check that the link does not point to it.
+
+```bash
+sudo systemctl stop 'netprobe@*.service'
+sudo ln -sfn /opt/itrs/geneos/<PREVIOUS_VERSION>/netprobe /opt/itrs/netprobe-current
+sudo systemctl start netprobe@7036.service
+```
 
 If you manage the Netprobe with the `geneos` command, see [Upgrades and Releases](../06-operations/03-upgrades-and-releases.md) for the equivalent commands.
 

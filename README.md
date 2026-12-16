@@ -22,14 +22,14 @@ The PDFs have the same text as the web site. Use them to read offline or to prin
 
 | Download | Contents | Size |
 |----------|----------|------|
-| [Whole guide](./pdf/geneos-best-practice-guide.pdf?raw=true) | All six parts and the reference | 3.9 MB |
-| [Part 1: Getting Started](./pdf/geneos-best-practice-01-getting-started.pdf?raw=true) | How to use this guide, what Geneos is, what severities mean and how to get the tools | 334 KB |
-| [Part 2: Installation](./pdf/geneos-best-practice-02-installation.pdf?raw=true) | Hosts, licensing, software archives, core components and Netprobes | 687 KB |
-| [Part 3: Security](./pdf/geneos-best-practice-03-security.pdf?raw=true) | TLS certificates, authentication and Netprobe security | 469 KB |
-| [Part 4: Planning](./pdf/geneos-best-practice-04-planning.pdf?raw=true) | Monitoring layers, names, attributes and severities | 528 KB |
-| [Part 5: Configuration](./pdf/geneos-best-practice-05-configuration.pdf?raw=true) | Include files, variables, rules, version management and pipelines | 1.3 MB |
-| [Part 6: Operations](./pdf/geneos-best-practice-06-operations.pdf?raw=true) | Daily operation, upgrades, monitoring health and coverage | 622 KB |
-| [Reference](./pdf/geneos-best-practice-reference.pdf?raw=true) | Roles, glossary and the best practice index | 373 KB |
+| [Whole guide](./pdf/geneos-best-practice-guide.pdf?raw=true) | All six parts and the reference | 4.0 MB |
+| [Part 1: Getting Started](./pdf/geneos-best-practice-01-getting-started.pdf?raw=true) | How to use this guide, what Geneos is, what severities mean and how to get the tools | 335 KB |
+| [Part 2: Installation](./pdf/geneos-best-practice-02-installation.pdf?raw=true) | Hosts, licensing, software archives, core components and Netprobes | 786 KB |
+| [Part 3: Security](./pdf/geneos-best-practice-03-security.pdf?raw=true) | TLS certificates, authentication and Netprobe security | 471 KB |
+| [Part 4: Planning](./pdf/geneos-best-practice-04-planning.pdf?raw=true) | Monitoring layers, names, attributes and severities | 530 KB |
+| [Part 5: Configuration](./pdf/geneos-best-practice-05-configuration.pdf?raw=true) | Include files, variables, rules, version management and pipelines | 1.4 MB |
+| [Part 6: Operations](./pdf/geneos-best-practice-06-operations.pdf?raw=true) | Daily operation, upgrades, monitoring health and coverage | 624 KB |
+| [Reference](./pdf/geneos-best-practice-reference.pdf?raw=true) | Roles, glossary and the best practice index | 374 KB |
 
 ## Upcoming Changes and Earlier Editions
 
@@ -43,6 +43,7 @@ The guide has one version for all chapters. The version, the date, the author an
 
 | Version | Date       | Author                          | Description |
 | ------- | ---------- | ------------------------------- | ----------- |
+| 2.0.2   | 2026-12-16 | ITRS Professional Services (PG) | Installing Netprobes: RPM and `tar.gz` installation, with upgrade and rollback commands. |
 | 2.0.1   | 2026-12-14 | ITRS Professional Services (PG) | Minor changes to the web site only. The content of the guide is not changed. |
 | 2.0     | 2026-12-11 | ITRS Professional Services (PG) | First unified edition. The earlier guides (version 1.x) are in [archived-guides](./archived-guides/). |
 

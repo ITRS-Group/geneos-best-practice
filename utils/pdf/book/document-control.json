@@ -1,6 +1,6 @@
 {
-  "version": "2.0.1",
-  "date": "2026-12-14",
+  "version": "2.0.2",
+  "date": "2026-12-16",
   "status": "",
   "copyright": "Copyright 2026 ITRS Group. All Rights Reserved.",
   "authors": [
@@ -10,6 +10,12 @@
   "disclaimer": "This document is written and maintained by ITRS Professional Services. Read it together with the ITRS Geneos product documentation.",
   "confidentiality": "This document is not company confidential.",
   "history": [
+    {
+      "version": "2.0.2",
+      "date": "2026-12-16",
+      "author": "ITRS Professional Services (PG)",
+      "notes": "Installing Netprobes (Part 2): the chapter has separate sections to install from an RPM package and from a tar.gz package, with the commands for Geneos 7.13.0. It adds the packages with a Java runtime (-jre) and the builds for RHEL 9 and RHEL 10, installation in another directory, more than one version on a host, and upgrade and rollback with dnf and rpm. The optional check commands are marked. We tested the commands on RHEL 8, 9 and 10 images, and the service file under systemd."
+    },
     {
       "version": "2.0.1",
       "date": "2026-12-14",
